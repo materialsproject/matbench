@@ -3688,7 +3688,14 @@ task, including the training and testing splits for each fold.</p>
 <span class="normal">788</span>
 <span class="normal">789</span>
 <span class="normal">790</span>
-<span class="normal">791</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">MatbenchTask</span><span class="p">(</span><span class="n">MSONable</span><span class="p">,</span> <span class="n">MSONable2File</span><span class="p">):</span>
+<span class="normal">791</span>
+<span class="normal">792</span>
+<span class="normal">793</span>
+<span class="normal">794</span>
+<span class="normal">795</span>
+<span class="normal">796</span>
+<span class="normal">797</span>
+<span class="normal">798</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">MatbenchTask</span><span class="p">(</span><span class="n">MSONable</span><span class="p">,</span> <span class="n">MSONable2File</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""The core interface for running a Matbench task and recording its results.</span>
 
 <span class="sd">    MatbenchTask handles creating training/validation and testing sets, as</span>
@@ -4087,25 +4094,32 @@ task, including the training and testing splits for each fold.</p>
                     <span class="n">ci</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">((</span><span class="n">pred_l</span><span class="o">.</span><span class="n">ravel</span><span class="p">(),</span> <span class="n">pred_u</span><span class="o">.</span><span class="n">ravel</span><span class="p">()))</span><span class="o">.</span><span class="n">T</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
                     <span class="n">ci</span> <span class="o">=</span> <span class="p">[</span><span class="nb">tuple</span><span class="p">(</span><span class="n">c</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">ci</span><span class="p">]</span>
 
-                <span class="k">if</span> <span class="n">std</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-                    <span class="c1"># std calculated and stored iff ci is symmetric within tol</span>
-                    <span class="n">pred_l</span><span class="p">,</span> <span class="n">pred_u</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hsplit</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">ci</span><span class="p">),</span> <span class="mi">2</span><span class="p">)</span>
-                    <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="o">-</span><span class="n">pred_l</span><span class="p">,</span> <span class="n">pred_u</span><span class="p">):</span>
-                        <span class="n">high_p</span> <span class="o">=</span> <span class="mf">0.95</span>
-                        <span class="c1"># convert from two-tail to one-tail probabilities for</span>
-                        <span class="c1"># compatibility with `ppf`</span>
-                        <span class="c1"># https://stackoverflow.com/a/29562808/13697228</span>
-                        <span class="n">high_p</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">high_p</span><span class="p">)</span> <span class="o">/</span> <span class="mf">2.0</span>
-                        <span class="n">std</span> <span class="o">=</span> <span class="p">(</span><span class="n">pred_u</span> <span class="o">-</span> <span class="n">pred_l</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">stats</span><span class="o">.</span><span class="n">norm</span><span class="o">.</span><span class="n">ppf</span><span class="p">(</span><span class="n">high_p</span><span class="p">))</span>
-                    <span class="k">else</span><span class="p">:</span>
-                        <span class="n">std</span> <span class="o">=</span> <span class="p">[</span><span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">ci</span><span class="p">)</span>
-
                 <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">ci</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">split_ids</span><span class="p">):</span>
                     <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
                         <span class="sa">f</span><span class="s2">"""Confidence interval outputs (derived from standard</span>
 <span class="s2">                         deviations if `std` was supplied) must be the same</span>
 <span class="s2">                         length as the inputs! </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">ci</span><span class="p">)</span><span class="si">}</span><span class="s2"> != </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">split_ids</span><span class="p">)</span><span class="si">}</span><span class="s2">"""</span>
                     <span class="p">)</span>
+
+                <span class="k">if</span> <span class="n">std</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="c1"># std calculated and stored iff ci is symmetric around</span>
+                    <span class="c1"># predictions within tol</span>
+                    <span class="n">ci_arr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">ci</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+                    <span class="n">pred_l</span><span class="p">,</span> <span class="n">pred_u</span> <span class="o">=</span> <span class="n">ci_arr</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">ci_arr</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span>
+                    <span class="n">preds</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">predictions</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+                    <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">pred_u</span> <span class="o">&gt;=</span> <span class="n">pred_l</span><span class="p">)</span> <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span>
+                        <span class="n">preds</span> <span class="o">-</span> <span class="n">pred_l</span><span class="p">,</span> <span class="n">pred_u</span> <span class="o">-</span> <span class="n">preds</span>
+                    <span class="p">):</span>
+                        <span class="n">high_p</span> <span class="o">=</span> <span class="mf">0.95</span>
+                        <span class="c1"># convert from two-tail to one-tail probabilities for</span>
+                        <span class="c1"># compatibility with `ppf`</span>
+                        <span class="c1"># https://stackoverflow.com/a/29562808/13697228</span>
+                        <span class="n">high_p</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">high_p</span><span class="p">)</span> <span class="o">/</span> <span class="mf">2.0</span>
+                        <span class="n">std</span> <span class="o">=</span> <span class="p">(</span>
+                            <span class="p">(</span><span class="n">pred_u</span> <span class="o">-</span> <span class="n">pred_l</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">stats</span><span class="o">.</span><span class="n">norm</span><span class="o">.</span><span class="n">ppf</span><span class="p">(</span><span class="n">high_p</span><span class="p">))</span>
+                        <span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="n">std</span> <span class="o">=</span> <span class="p">[</span><span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">ci</span><span class="p">)</span>
 
                 <span class="n">ids_to_uncertainties</span> <span class="o">=</span> <span class="p">{</span>
                     <span class="n">split_ids</span><span class="p">[</span><span class="n">i</span><span class="p">]:</span> <span class="p">{</span><span class="s2">"ci_lower"</span><span class="p">:</span> <span class="n">p</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s2">"ci_upper"</span><span class="p">:</span> <span class="n">p</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="s2">"std"</span><span class="p">:</span> <span class="n">s</span><span class="p">}</span>
@@ -4849,21 +4863,21 @@ run .load() before running .get_*_data() methods.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>matbench/task.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">476</span>
-<span class="normal">477</span>
-<span class="normal">478</span>
-<span class="normal">479</span>
-<span class="normal">480</span>
-<span class="normal">481</span>
-<span class="normal">482</span>
-<span class="normal">483</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">483</span>
 <span class="normal">484</span>
 <span class="normal">485</span>
 <span class="normal">486</span>
 <span class="normal">487</span>
 <span class="normal">488</span>
 <span class="normal">489</span>
-<span class="normal">490</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">as_dict</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="normal">490</span>
+<span class="normal">491</span>
+<span class="normal">492</span>
+<span class="normal">493</span>
+<span class="normal">494</span>
+<span class="normal">495</span>
+<span class="normal">496</span>
+<span class="normal">497</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">as_dict</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Return a MatbenchTask object as a dictionary.</span>
 
 <span class="sd">    Required method from MSONAble.</span>
@@ -5628,7 +5642,14 @@ docstring.</p>
 <span class="normal">471</span>
 <span class="normal">472</span>
 <span class="normal">473</span>
-<span class="normal">474</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">record</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">fold_number</span><span class="p">,</span> <span class="n">predictions</span><span class="p">,</span> <span class="n">ci</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">std</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">params</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="normal">474</span>
+<span class="normal">475</span>
+<span class="normal">476</span>
+<span class="normal">477</span>
+<span class="normal">478</span>
+<span class="normal">479</span>
+<span class="normal">480</span>
+<span class="normal">481</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">record</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">fold_number</span><span class="p">,</span> <span class="n">predictions</span><span class="p">,</span> <span class="n">ci</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">std</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">params</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Record the test data as well as parameters about the model</span>
 <span class="sd">    trained on this fold.</span>
 
@@ -5714,25 +5735,32 @@ docstring.</p>
                 <span class="n">ci</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">((</span><span class="n">pred_l</span><span class="o">.</span><span class="n">ravel</span><span class="p">(),</span> <span class="n">pred_u</span><span class="o">.</span><span class="n">ravel</span><span class="p">()))</span><span class="o">.</span><span class="n">T</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
                 <span class="n">ci</span> <span class="o">=</span> <span class="p">[</span><span class="nb">tuple</span><span class="p">(</span><span class="n">c</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">ci</span><span class="p">]</span>
 
-            <span class="k">if</span> <span class="n">std</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-                <span class="c1"># std calculated and stored iff ci is symmetric within tol</span>
-                <span class="n">pred_l</span><span class="p">,</span> <span class="n">pred_u</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hsplit</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">ci</span><span class="p">),</span> <span class="mi">2</span><span class="p">)</span>
-                <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="o">-</span><span class="n">pred_l</span><span class="p">,</span> <span class="n">pred_u</span><span class="p">):</span>
-                    <span class="n">high_p</span> <span class="o">=</span> <span class="mf">0.95</span>
-                    <span class="c1"># convert from two-tail to one-tail probabilities for</span>
-                    <span class="c1"># compatibility with `ppf`</span>
-                    <span class="c1"># https://stackoverflow.com/a/29562808/13697228</span>
-                    <span class="n">high_p</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">high_p</span><span class="p">)</span> <span class="o">/</span> <span class="mf">2.0</span>
-                    <span class="n">std</span> <span class="o">=</span> <span class="p">(</span><span class="n">pred_u</span> <span class="o">-</span> <span class="n">pred_l</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">stats</span><span class="o">.</span><span class="n">norm</span><span class="o">.</span><span class="n">ppf</span><span class="p">(</span><span class="n">high_p</span><span class="p">))</span>
-                <span class="k">else</span><span class="p">:</span>
-                    <span class="n">std</span> <span class="o">=</span> <span class="p">[</span><span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">ci</span><span class="p">)</span>
-
             <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">ci</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">split_ids</span><span class="p">):</span>
                 <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
                     <span class="sa">f</span><span class="s2">"""Confidence interval outputs (derived from standard</span>
 <span class="s2">                     deviations if `std` was supplied) must be the same</span>
 <span class="s2">                     length as the inputs! </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">ci</span><span class="p">)</span><span class="si">}</span><span class="s2"> != </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">split_ids</span><span class="p">)</span><span class="si">}</span><span class="s2">"""</span>
                 <span class="p">)</span>
+
+            <span class="k">if</span> <span class="n">std</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="c1"># std calculated and stored iff ci is symmetric around</span>
+                <span class="c1"># predictions within tol</span>
+                <span class="n">ci_arr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">ci</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+                <span class="n">pred_l</span><span class="p">,</span> <span class="n">pred_u</span> <span class="o">=</span> <span class="n">ci_arr</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">ci_arr</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span>
+                <span class="n">preds</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">predictions</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">pred_u</span> <span class="o">&gt;=</span> <span class="n">pred_l</span><span class="p">)</span> <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span>
+                    <span class="n">preds</span> <span class="o">-</span> <span class="n">pred_l</span><span class="p">,</span> <span class="n">pred_u</span> <span class="o">-</span> <span class="n">preds</span>
+                <span class="p">):</span>
+                    <span class="n">high_p</span> <span class="o">=</span> <span class="mf">0.95</span>
+                    <span class="c1"># convert from two-tail to one-tail probabilities for</span>
+                    <span class="c1"># compatibility with `ppf`</span>
+                    <span class="c1"># https://stackoverflow.com/a/29562808/13697228</span>
+                    <span class="n">high_p</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">high_p</span><span class="p">)</span> <span class="o">/</span> <span class="mf">2.0</span>
+                    <span class="n">std</span> <span class="o">=</span> <span class="p">(</span>
+                        <span class="p">(</span><span class="n">pred_u</span> <span class="o">-</span> <span class="n">pred_l</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">stats</span><span class="o">.</span><span class="n">norm</span><span class="o">.</span><span class="n">ppf</span><span class="p">(</span><span class="n">high_p</span><span class="p">))</span>
+                    <span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">std</span> <span class="o">=</span> <span class="p">[</span><span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">ci</span><span class="p">)</span>
 
             <span class="n">ids_to_uncertainties</span> <span class="o">=</span> <span class="p">{</span>
                 <span class="n">split_ids</span><span class="p">[</span><span class="n">i</span><span class="p">]:</span> <span class="p">{</span><span class="s2">"ci_lower"</span><span class="p">:</span> <span class="n">p</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s2">"ci_upper"</span><span class="p">:</span> <span class="n">p</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="s2">"std"</span><span class="p">:</span> <span class="n">s</span><span class="p">}</span>
@@ -5879,14 +5907,7 @@ Returns:
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>matbench/task.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">492</span>
-<span class="normal">493</span>
-<span class="normal">494</span>
-<span class="normal">495</span>
-<span class="normal">496</span>
-<span class="normal">497</span>
-<span class="normal">498</span>
-<span class="normal">499</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">499</span>
 <span class="normal">500</span>
 <span class="normal">501</span>
 <span class="normal">502</span>
@@ -5928,7 +5949,14 @@ Returns:
 <span class="normal">538</span>
 <span class="normal">539</span>
 <span class="normal">540</span>
-<span class="normal">541</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">validate</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="normal">541</span>
+<span class="normal">542</span>
+<span class="normal">543</span>
+<span class="normal">544</span>
+<span class="normal">545</span>
+<span class="normal">546</span>
+<span class="normal">547</span>
+<span class="normal">548</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">validate</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Validate a task after all folds have been recorded.</span>
 
 <span class="sd">    There are a few requirements for a task to be validated:</span>
