@@ -1,0 +1,93 @@
+{
+  "status": "passed",
+  "task": "matbench_expt_gap",
+  "verified_utc": "2026-11-20T06:29:59.207758+00:00",
+  "config_sha256": "8baffeaaf60b67fa20cdf9b24bdbb4e6cbf4f5d861e7a8725c0fc8f5d4ec991a",
+  "results_sha256": "22ac6cd70ef2c3e54fdc1ed290d6b6a934f2ff81e1674a395669a620e243039e",
+  "runner_sha256": "b759565e70007aeaf232fddb63eebed8bd25e60c6843911ac64af37afe6cf743",
+  "dataset_sha256": "0d6fd81180875bdc900ff99b24630d26e1b8a9df10fe45f9e2d66a6b24ed8ac3",
+  "official_splits_sha256": "56b453b2ddf7fa7ee88c429f505e90860bbef070d66d25e5e429382ff27335ca",
+  "official_test_samples": 4604,
+  "folds": [
+    {
+      "fold": 0,
+      "training_samples": 3314,
+      "validation_samples": 369,
+      "test_samples": 921,
+      "best_epoch": 41,
+      "validation_mae_eV": 0.495924715217213,
+      "test_mae_eV": 0.44294224116753034,
+      "test_rmse_eV": 0.9370444751331657,
+      "checkpoint_prediction_max_abs_difference_eV": 0.0,
+      "checkpoint_sha256": "e690c6eb3efca9404430e3e2f00dd4d1019255f4e921be34e0db77db89e1a6cb",
+      "checks_passed": true
+    },
+    {
+      "fold": 1,
+      "training_samples": 3314,
+      "validation_samples": 369,
+      "test_samples": 921,
+      "best_epoch": 79,
+      "validation_mae_eV": 0.36155510098630494,
+      "test_mae_eV": 0.4585162897374032,
+      "test_rmse_eV": 0.9509644677639898,
+      "checkpoint_prediction_max_abs_difference_eV": 0.0,
+      "checkpoint_sha256": "defa63837c9f8898792c177e83a67af2b7c116a1330a5577a768815d399c69b0",
+      "checks_passed": true
+    },
+    {
+      "fold": 2,
+      "training_samples": 3314,
+      "validation_samples": 369,
+      "test_samples": 921,
+      "best_epoch": 95,
+      "validation_mae_eV": 0.4470654276586807,
+      "test_mae_eV": 0.47019256337069537,
+      "test_rmse_eV": 1.1110475117350092,
+      "checkpoint_prediction_max_abs_difference_eV": 0.0,
+      "checkpoint_sha256": "75f762ddbee9240a45340d3b96904342e67e3b31971375ea28d987298389f174",
+      "checks_passed": true
+    },
+    {
+      "fold": 3,
+      "training_samples": 3314,
+      "validation_samples": 369,
+      "test_samples": 921,
+      "best_epoch": 83,
+      "validation_mae_eV": 0.4288253474558595,
+      "test_mae_eV": 0.43524838293543594,
+      "test_rmse_eV": 1.002779026732524,
+      "checkpoint_prediction_max_abs_difference_eV": 0.0,
+      "checkpoint_sha256": "e26d0988d66dccef7a7a37a267c74ff55af420dae2c101660a5114c31e7faa9d",
+      "checks_passed": true
+    },
+    {
+      "fold": 4,
+      "training_samples": 3315,
+      "validation_samples": 369,
+      "test_samples": 920,
+      "best_epoch": 97,
+      "validation_mae_eV": 0.41852097613378597,
+      "test_mae_eV": 0.4023042978359305,
+      "test_rmse_eV": 0.86012388866217,
+      "checkpoint_prediction_max_abs_difference_eV": 0.0,
+      "checkpoint_sha256": "e7ea272bf17ea883ccef861aeeea46da5c4e75ddbf3ca49f87ce0c8ea2d1826b",
+      "checks_passed": true
+    }
+  ],
+  "mean_fold_mae_eV": 0.4418407550093991,
+  "std_fold_mae_eV": 0.023193544718167508,
+  "pooled_out_of_fold_mae_eV": 0.44184934242407614,
+  "pooled_out_of_fold_rmse_eV": 0.9759530864186455,
+  "checks": [
+    "Matbench readback validation",
+    "source/config/dataset/official split fingerprints",
+    "complete nonoverlapping seeded training/validation/test partitions",
+    "official test IDs and complete single coverage of 4604 samples",
+    "100-epoch history and earliest minimum-validation checkpoint",
+    "training-only checkpoint normalizer",
+    "checkpoint forward-pass reproduction",
+    "submission prediction identity",
+    "independent per-fold and aggregate MAE/RMSE"
+  ]
+}
