@@ -252,6 +252,54 @@ class TestMatbenchTask(unittest.TestCase):
 
         self._test_record(uq_type="ci")
 
+    def test_record_ci_symmetry_around_predictions(self):
+        # Symmetric 95% CIs around non-zero predictions should recover scalar float
+        # stds, while intervals not symmetric around predictions should store None.
+        mbt = MatbenchTask("matbench_steels", autoload=False)
+        fold_ids = mbt.validation["fold_0"].test
+        n_test = len(fold_ids)
+        df = pd.DataFrame(
+            {
+                "composition": ["Fe"] * n_test,
+                "yield strength": np.linspace(100.0, 2000.0, n_test),
+            },
+            index=fold_ids,
+        )
+        mbt.df = df
+
+        z_95 = 1.959963984540054
+        preds = np.linspace(5.0, 50.0, n_test)
+        expected_stds = np.linspace(0.5, 2.5, n_test)
+        symmetric_ci = [
+            (float(p - z_95 * s), float(p + z_95 * s))
+            for p, s in zip(preds, expected_stds)
+        ]
+        mbt.record(0, preds, ci=symmetric_ci)
+        unc = mbt.results["fold_0"]["uncertainty"]
+        for sample_id, expected_std in zip(fold_ids, expected_stds):
+            recorded_std = unc[sample_id]["std"]
+            self.assertIsInstance(recorded_std, float)
+            self.assertAlmostEqual(recorded_std, float(expected_std), places=6)
+        json.dumps(mbt.as_dict())
+
+        # (-z, +z) is asymmetric around non-zero predictions and must not yield std.
+        mbt_asym = MatbenchTask("matbench_steels", autoload=False)
+        mbt_asym.df = df
+        mbt_asym.record(0, [1.0] * n_test, ci=[(-z_95, z_95)] * n_test)
+        for sample_id in fold_ids:
+            self.assertIsNone(
+                mbt_asym.results["fold_0"]["uncertainty"][sample_id]["std"]
+            )
+
+        # Inverted bounds (lower > upper) must not yield negative std.
+        mbt_inv = MatbenchTask("matbench_steels", autoload=False)
+        mbt_inv.df = df
+        mbt_inv.record(0, [10.0] * n_test, ci=[(10.0 + z_95, 10.0 - z_95)] * n_test)
+        for sample_id in fold_ids:
+            self.assertIsNone(
+                mbt_inv.results["fold_0"]["uncertainty"][sample_id]["std"]
+            )
+
     def test_validate_uncertainty_all_or_no_folds(self):
         # uncertainty must be recorded for either all folds or none of them
         def record_folds(folds_with_std):
