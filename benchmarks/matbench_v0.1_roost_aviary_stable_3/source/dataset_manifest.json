@@ -1,0 +1,80 @@
+{
+  "matbench_dielectric": {
+    "filename": "matbench_dielectric.json.gz",
+    "sha256": "83befa09bc2ec2f4b6143afc413157827a90e5e2e42c1eb507ccfa01bf26a1d6",
+    "n_samples": 4764,
+    "url": "https://ml.materialsproject.org/projects/matbench_dielectric.json.gz"
+  },
+  "matbench_expt_gap": {
+    "filename": "matbench_expt_gap.json.gz",
+    "sha256": "783e7d1461eb83b00b2f2942da4b95fda5e58a0d1ae26b581c24cf8a82ca75b2",
+    "n_samples": 4604,
+    "url": "https://ml.materialsproject.org/projects/matbench_expt_gap.json.gz"
+  },
+  "matbench_expt_is_metal": {
+    "filename": "matbench_expt_is_metal.json.gz",
+    "sha256": "8f2a4f9bacdcbc5c2c73615629ee7986f09d39bed40ba7db52b61b2889730887",
+    "n_samples": 4921,
+    "url": "https://ml.materialsproject.org/projects/matbench_expt_is_metal.json.gz"
+  },
+  "matbench_glass": {
+    "filename": "matbench_glass.json.gz",
+    "sha256": "36beb654e2a463ee2a6572105bea0ca2961eee7c7b26a25377bff2c3b338e53a",
+    "n_samples": 5680,
+    "url": "https://ml.materialsproject.org/projects/matbench_glass.json.gz"
+  },
+  "matbench_jdft2d": {
+    "filename": "matbench_jdft2d.json.gz",
+    "sha256": "26057dc4524e193e32abffb296ce819b58b6e11d1278cae329a2f97817a4eddf",
+    "n_samples": 636,
+    "url": "https://ml.materialsproject.org/projects/matbench_jdft2d.json.gz"
+  },
+  "matbench_log_gvrh": {
+    "filename": "matbench_log_gvrh.json.gz",
+    "sha256": "098af941f4c663270f1fe21abf20ffad6fb85ecbfcba5786ceac03983ac29da7",
+    "n_samples": 10987,
+    "url": "https://ml.materialsproject.org/projects/matbench_log_gvrh.json.gz"
+  },
+  "matbench_log_kvrh": {
+    "filename": "matbench_log_kvrh.json.gz",
+    "sha256": "44b113ddb7e23aa18731a62c74afa7e5aa654199e0db5f951c8248a00955c9cd",
+    "n_samples": 10987,
+    "url": "https://ml.materialsproject.org/projects/matbench_log_kvrh.json.gz"
+  },
+  "matbench_mp_e_form": {
+    "filename": "matbench_mp_e_form.json.gz",
+    "sha256": "dedcb1d4ba2e3e50dbdd45ba5bc647a00e9c2bcf8f8bf556dc8e92caa39eb21f",
+    "n_samples": 132752,
+    "url": "https://ml.materialsproject.org/projects/matbench_mp_e_form.json.gz"
+  },
+  "matbench_mp_gap": {
+    "filename": "matbench_mp_gap.json.gz",
+    "sha256": "58b65746bd88329986ed66031a2ac1369c7c522f7bc9f9081528e07097c2c057",
+    "n_samples": 106113,
+    "url": "https://ml.materialsproject.org/projects/matbench_mp_gap.json.gz"
+  },
+  "matbench_mp_is_metal": {
+    "filename": "matbench_mp_is_metal.json.gz",
+    "sha256": "9a028ed5750a4c76ca36e9f3c8d48fe0bf3fb21b76ec2289e58ae7048d527919",
+    "n_samples": 106113,
+    "url": "https://ml.materialsproject.org/projects/matbench_mp_is_metal.json.gz"
+  },
+  "matbench_perovskites": {
+    "filename": "matbench_perovskites.json.gz",
+    "sha256": "4641e2417f8ec8b50096d2230864468dfa08278dc9d257c327f65d0305278483",
+    "n_samples": 18928,
+    "url": "https://ml.materialsproject.org/projects/matbench_perovskites.json.gz"
+  },
+  "matbench_phonons": {
+    "filename": "matbench_phonons.json.gz",
+    "sha256": "4db551f21ec5f577e6202725f10e34dfc509aa7df3a6bdaac497da7f6dbbb9b3",
+    "n_samples": 1265,
+    "url": "https://ml.materialsproject.org/projects/matbench_phonons.json.gz"
+  },
+  "matbench_steels": {
+    "filename": "matbench_steels.json.gz",
+    "sha256": "473bc4957b2ea5e6465aef84bc29bb48ac34db27d69ea4ec5f508745c6fae252",
+    "n_samples": 312,
+    "url": "https://ml.materialsproject.org/projects/matbench_steels.json.gz"
+  }
+}

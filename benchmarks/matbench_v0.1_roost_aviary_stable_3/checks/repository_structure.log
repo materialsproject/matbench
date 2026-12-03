@@ -1,0 +1,413 @@
+
+[2026-12-01T14:44:46.906755+00:00] /home/p16/Documents/Codex/2026-11-20/kan/work/.venv312/bin/python -m unittest scripts.test_submission
+Running test in benchmark dir: /home/p16/Documents/Codex/2026-11-20/kan/work/matbench/scripts/../benchmarks
+Running test locally? False
+.Running test in benchmark dir: /home/p16/Documents/Codex/2026-11-20/kan/work/matbench/scripts/../benchmarks
+Running test locally? False
+checking benchmark /home/p16/Documents/Codex/2026-11-20/kan/work/matbench/scripts/../benchmarks/matbench_v0.1_coGN
+2026-12-01 22:44:48 INFO     Initialized benchmark 'matbench_v0.1' with 9 tasks:
+['matbench_dielectric',
+ 'matbench_jdft2d',
+ 'matbench_log_gvrh',
+ 'matbench_log_kvrh',
+ 'matbench_mp_e_form',
+ 'matbench_mp_gap',
+ 'matbench_mp_is_metal',
+ 'matbench_perovskites',
+ 'matbench_phonons']
+2026-12-01 22:44:48 WARNING  To add new data to this benchmark, the benchmark must be loaded with .load(). Alternatively, load individual tasks with MatbenchTask.load().
+results.json.gz file in /home/p16/Documents/Codex/2026-11-20/kan/work/matbench/scripts/../benchmarks/matbench_v0.1_coGN: valid (True), complete (False), recorded (True)
+checking benchmark /home/p16/Documents/Codex/2026-11-20/kan/work/matbench/scripts/../benchmarks/matbench_v0.1_darwin
+2026-12-01 22:44:49 INFO     Initialized benchmark 'matbench_v0.1' with 4 tasks:
+['matbench_expt_gap',
+ 'matbench_expt_is_metal',
+ 'matbench_glass',
+ 'matbench_steels']
+2026-12-01 22:44:49 WARNING  To add new data to this benchmark, the benchmark must be loaded with .load(). Alternatively, load individual tasks with MatbenchTask.load().
+results.json.gz file in /home/p16/Documents/Codex/2026-11-20/kan/work/matbench/scripts/../benchmarks/matbench_v0.1_darwin: valid (True), complete (False), recorded (True)
+checking benchmark /home/p16/Documents/Codex/2026-11-20/kan/work/matbench/scripts/../benchmarks/matbench_v0.1_cgcnnv2019
+2026-12-01 22:44:49 WARNING  Warning! Versions not matching: (data file has version 0.1.0, this package is 0.6).
+2026-12-01 22:44:49 INFO     Initialized benchmark 'matbench_v0.1' with 9 tasks:
+['matbench_dielectric',
+ 'matbench_jdft2d',
+ 'matbench_log_gvrh',
+ 'matbench_log_kvrh',
+ 'matbench_mp_e_form',
+ 'matbench_mp_gap',
+ 'matbench_mp_is_metal',
+ 'matbench_perovskites',
+ 'matbench_phonons']
+2026-12-01 22:44:49 WARNING  To add new data to this benchmark, the benchmark must be loaded with .load(). Alternatively, load individual tasks with MatbenchTask.load().
+results.json.gz file in /home/p16/Documents/Codex/2026-11-20/kan/work/matbench/scripts/../benchmarks/matbench_v0.1_cgcnnv2019: valid (True), complete (False), recorded (True)
+checking benchmark /home/p16/Documents/Codex/2026-11-20/kan/work/matbench/scripts/../benchmarks/matbench_v0.1_Ax_10_90_CrabNet_v1.2.7
+2026-12-01 22:44:49 WARNING  Warning! Versions not matching: (data file has version 0.5, this package is 0.6).
+2026-12-01 22:44:49 INFO     Initialized benchmark 'matbench_v0.1' with 1 tasks:
+['matbench_expt_gap']
+2026-12-01 22:44:49 WARNING  To add new data to this benchmark, the benchmark must be loaded with .load(). Alternatively, load individual tasks with MatbenchTask.load().
+results.json.gz file in /home/p16/Documents/Codex/2026-11-20/kan/work/matbench/scripts/../benchmarks/matbench_v0.1_Ax_10_90_CrabNet_v1.2.7: valid (True), complete (False), recorded (True)
+checking benchmark /home/p16/Documents/Codex/2026-11-20/kan/work/matbench/scripts/../benchmarks/matbench_v0.1_Atomic_Affine_QRF
+2026-12-01 22:44:49 INFO     Initialized benchmark 'matbench_v0.1' with 1 tasks:
+['matbench_steels']
+2026-12-01 22:44:49 WARNING  To add new data to this benchmark, the benchmark must be loaded with .load(). Alternatively, load individual tasks with MatbenchTask.load().
+results.json.gz file in /home/p16/Documents/Codex/2026-11-20/kan/work/matbench/scripts/../benchmarks/matbench_v0.1_Atomic_Affine_QRF: valid (True), complete (False), recorded (True)
+checking benchmark /home/p16/Documents/Codex/2026-11-20/kan/work/matbench/scripts/../benchmarks/matbench_v0.1_Finder_v1.2_composition
+2026-12-01 22:44:50 INFO     Initialized benchmark 'matbench_v0.1' with 8 tasks:
+['matbench_dielectric',
+ 'matbench_jdft2d',
+ 'matbench_log_gvrh',
+ 'matbench_log_kvrh',
+ 'matbench_mp_e_form',
+ 'matbench_mp_gap',
+ 'matbench_perovskites',
+ 'matbench_phonons']
+2026-12-01 22:44:50 WARNING  To add new data to this benchmark, the benchmark must be loaded with .load(). Alternatively, load individual tasks with MatbenchTask.load().
+results.json.gz file in /home/p16/Documents/Codex/2026-11-20/kan/work/matbench/scripts/../benchmarks/matbench_v0.1_Finder_v1.2_composition: valid (True), complete (False), recorded (True)
+checking benchmark /home/p16/Documents/Codex/2026-11-20/kan/work/matbench/scripts/../benchmarks/matbench_v0.1_modnet_v0.1.10
+2026-12-01 22:44:51 WARNING  Warning! Versions not matching: (data file has version 0.5, this package is 0.6).
+2026-12-01 22:44:51 INFO     Initialized benchmark 'matbench_v0.1' with 13 tasks:
+['matbench_dielectric',
+ 'matbench_expt_gap',
+ 'matbench_expt_is_metal',
+ 'matbench_glass',
+ 'matbench_jdft2d',
+ 'matbench_log_gvrh',
+ 'matbench_log_kvrh',
+ 'matbench_mp_e_form',
+ 'matbench_mp_gap',
+ 'matbench_mp_is_metal',
+ 'matbench_perovskites',
+ 'matbench_phonons',
+ 'matbench_steels']
+2026-12-01 22:44:51 WARNING  To add new data to this benchmark, the benchmark must be loaded with .load(). Alternatively, load individual tasks with MatbenchTask.load().
+results.json.gz file in /home/p16/Documents/Codex/2026-11-20/kan/work/matbench/scripts/../benchmarks/matbench_v0.1_modnet_v0.1.10: valid (True), complete (True), recorded (True)
+checking benchmark /home/p16/Documents/Codex/2026-11-20/kan/work/matbench/scripts/../benchmarks/matbench_v0.1_lattice_xgboost
+2026-12-01 22:44:52 WARNING  Warning! Versions not matching: (data file has version 0.5, this package is 0.6).
+2026-12-01 22:44:52 INFO     Initialized benchmark 'matbench_v0.1' with 1 tasks:
+['matbench_mp_e_form']
+2026-12-01 22:44:52 WARNING  To add new data to this benchmark, the benchmark must be loaded with .load(). Alternatively, load individual tasks with MatbenchTask.load().
+results.json.gz file in /home/p16/Documents/Codex/2026-11-20/kan/work/matbench/scripts/../benchmarks/matbench_v0.1_lattice_xgboost: valid (True), complete (False), recorded (True)
+checking benchmark /home/p16/Documents/Codex/2026-11-20/kan/work/matbench/scripts/../benchmarks/matbench_v0.1_roost_aviary_stable_3
+2026-12-01 22:44:52 INFO     Initialized benchmark 'matbench_v0.1' with 13 tasks:
+['matbench_dielectric',
+ 'matbench_expt_gap',
+ 'matbench_expt_is_metal',
+ 'matbench_glass',
+ 'matbench_jdft2d',
+ 'matbench_log_gvrh',
+ 'matbench_log_kvrh',
+ 'matbench_mp_e_form',
+ 'matbench_mp_gap',
+ 'matbench_mp_is_metal',
+ 'matbench_perovskites',
+ 'matbench_phonons',
+ 'matbench_steels']
+2026-12-01 22:44:53 WARNING  To add new data to this benchmark, the benchmark must be loaded with .load(). Alternatively, load individual tasks with MatbenchTask.load().
+results.json.gz file in /home/p16/Documents/Codex/2026-11-20/kan/work/matbench/scripts/../benchmarks/matbench_v0.1_roost_aviary_stable_3: valid (True), complete (True), recorded (True)
+checking benchmark /home/p16/Documents/Codex/2026-11-20/kan/work/matbench/scripts/../benchmarks/matbench_v0.1_Auto-sklearn
+2026-12-01 22:44:53 INFO     Initialized benchmark 'matbench_v0.1' with 1 tasks:
+['matbench_steels']
+2026-12-01 22:44:53 WARNING  To add new data to this benchmark, the benchmark must be loaded with .load(). Alternatively, load individual tasks with MatbenchTask.load().
+results.json.gz file in /home/p16/Documents/Codex/2026-11-20/kan/work/matbench/scripts/../benchmarks/matbench_v0.1_Auto-sklearn: valid (True), complete (False), recorded (True)
+checking benchmark /home/p16/Documents/Codex/2026-11-20/kan/work/matbench/scripts/../benchmarks/matbench_v0.1_alignn
+2026-12-01 22:44:53 WARNING  Warning! Versions not matching: (data file has version 0.5, this package is 0.6).
+2026-12-01 22:44:53 INFO     Initialized benchmark 'matbench_v0.1' with 9 tasks:
+['matbench_dielectric',
+ 'matbench_jdft2d',
+ 'matbench_log_gvrh',
+ 'matbench_log_kvrh',
+ 'matbench_mp_e_form',
+ 'matbench_mp_gap',
+ 'matbench_mp_is_metal',
+ 'matbench_perovskites',
+ 'matbench_phonons']
+2026-12-01 22:44:53 WARNING  To add new data to this benchmark, the benchmark must be loaded with .load(). Alternatively, load individual tasks with MatbenchTask.load().
+results.json.gz file in /home/p16/Documents/Codex/2026-11-20/kan/work/matbench/scripts/../benchmarks/matbench_v0.1_alignn: valid (True), complete (False), recorded (True)
+checking benchmark /home/p16/Documents/Codex/2026-11-20/kan/work/matbench/scripts/../benchmarks/matbench_v0.1_dummy
+2026-12-01 22:44:54 WARNING  Warning! Versions not matching: (data file has version 0.1.0, this package is 0.6).
+2026-12-01 22:44:54 INFO     Initialized benchmark 'matbench_v0.1' with 13 tasks:
+['matbench_dielectric',
+ 'matbench_expt_gap',
+ 'matbench_expt_is_metal',
+ 'matbench_glass',
+ 'matbench_jdft2d',
+ 'matbench_log_gvrh',
+ 'matbench_log_kvrh',
+ 'matbench_mp_e_form',
+ 'matbench_mp_gap',
+ 'matbench_mp_is_metal',
+ 'matbench_perovskites',
+ 'matbench_phonons',
+ 'matbench_steels']
+2026-12-01 22:44:54 WARNING  To add new data to this benchmark, the benchmark must be loaded with .load(). Alternatively, load individual tasks with MatbenchTask.load().
+results.json.gz file in /home/p16/Documents/Codex/2026-11-20/kan/work/matbench/scripts/../benchmarks/matbench_v0.1_dummy: valid (True), complete (True), recorded (True)
+checking benchmark /home/p16/Documents/Codex/2026-11-20/kan/work/matbench/scripts/../benchmarks/matbench_v0.1_modnet_v0.1.12
+2026-12-01 22:44:57 WARNING  Warning! Versions not matching: (data file has version 0.5, this package is 0.6).
+2026-12-01 22:44:57 INFO     Initialized benchmark 'matbench_v0.1' with 13 tasks:
+['matbench_dielectric',
+ 'matbench_expt_gap',
+ 'matbench_expt_is_metal',
+ 'matbench_glass',
+ 'matbench_jdft2d',
+ 'matbench_log_gvrh',
+ 'matbench_log_kvrh',
+ 'matbench_mp_e_form',
+ 'matbench_mp_gap',
+ 'matbench_mp_is_metal',
+ 'matbench_perovskites',
+ 'matbench_phonons',
+ 'matbench_steels']
+2026-12-01 22:44:57 WARNING  To add new data to this benchmark, the benchmark must be loaded with .load(). Alternatively, load individual tasks with MatbenchTask.load().
+results.json.gz file in /home/p16/Documents/Codex/2026-11-20/kan/work/matbench/scripts/../benchmarks/matbench_v0.1_modnet_v0.1.12: valid (True), complete (True), recorded (True)
+checking benchmark /home/p16/Documents/Codex/2026-11-20/kan/work/matbench/scripts/../benchmarks/matbench_v0.1_AlchemBERT
+2026-12-01 22:44:58 INFO     Initialized benchmark 'matbench_v0.1' with 13 tasks:
+['matbench_dielectric',
+ 'matbench_expt_gap',
+ 'matbench_expt_is_metal',
+ 'matbench_glass',
+ 'matbench_jdft2d',
+ 'matbench_log_gvrh',
+ 'matbench_log_kvrh',
+ 'matbench_mp_e_form',
+ 'matbench_mp_gap',
+ 'matbench_mp_is_metal',
+ 'matbench_perovskites',
+ 'matbench_phonons',
+ 'matbench_steels']
+2026-12-01 22:44:58 WARNING  To add new data to this benchmark, the benchmark must be loaded with .load(). Alternatively, load individual tasks with MatbenchTask.load().
+results.json.gz file in /home/p16/Documents/Codex/2026-11-20/kan/work/matbench/scripts/../benchmarks/matbench_v0.1_AlchemBERT: valid (True), complete (True), recorded (True)
+checking benchmark /home/p16/Documents/Codex/2026-11-20/kan/work/matbench/scripts/../benchmarks/matbench_v0.1_matformer
+2026-12-01 22:44:59 INFO     Initialized benchmark 'matbench_v0.1' with 1 tasks:
+['matbench_mp_is_metal']
+2026-12-01 22:44:59 WARNING  To add new data to this benchmark, the benchmark must be loaded with .load(). Alternatively, load individual tasks with MatbenchTask.load().
+results.json.gz file in /home/p16/Documents/Codex/2026-11-20/kan/work/matbench/scripts/../benchmarks/matbench_v0.1_matformer: valid (True), complete (False), recorded (True)
+checking benchmark /home/p16/Documents/Codex/2026-11-20/kan/work/matbench/scripts/../benchmarks/matbench_v0.1_automatminer_expressv2020
+2026-12-01 22:44:59 WARNING  Warning! Versions not matching: (data file has version 0.1.0, this package is 0.6).
+2026-12-01 22:44:59 INFO     Initialized benchmark 'matbench_v0.1' with 13 tasks:
+['matbench_dielectric',
+ 'matbench_expt_gap',
+ 'matbench_expt_is_metal',
+ 'matbench_glass',
+ 'matbench_jdft2d',
+ 'matbench_log_gvrh',
+ 'matbench_log_kvrh',
+ 'matbench_mp_e_form',
+ 'matbench_mp_gap',
+ 'matbench_mp_is_metal',
+ 'matbench_perovskites',
+ 'matbench_phonons',
+ 'matbench_steels']
+2026-12-01 22:44:59 WARNING  To add new data to this benchmark, the benchmark must be loaded with .load(). Alternatively, load individual tasks with MatbenchTask.load().
+results.json.gz file in /home/p16/Documents/Codex/2026-11-20/kan/work/matbench/scripts/../benchmarks/matbench_v0.1_automatminer_expressv2020: valid (True), complete (True), recorded (True)
+checking benchmark /home/p16/Documents/Codex/2026-11-20/kan/work/matbench/scripts/../benchmarks/matbench_v0.1_XStack
+2026-12-01 22:45:00 INFO     Initialized benchmark 'matbench_v0.1' with 4 tasks:
+['matbench_expt_gap',
+ 'matbench_expt_is_metal',
+ 'matbench_glass',
+ 'matbench_steels']
+2026-12-01 22:45:00 WARNING  To add new data to this benchmark, the benchmark must be loaded with .load(). Alternatively, load individual tasks with MatbenchTask.load().
+results.json.gz file in /home/p16/Documents/Codex/2026-11-20/kan/work/matbench/scripts/../benchmarks/matbench_v0.1_XStack: valid (True), complete (False), recorded (True)
+checking benchmark /home/p16/Documents/Codex/2026-11-20/kan/work/matbench/scripts/../benchmarks/matbench_v0.1_RudraNet
+2026-12-01 22:45:00 INFO     Initialized benchmark 'matbench_v0.1' with 1 tasks:
+['matbench_steels']
+2026-12-01 22:45:00 WARNING  To add new data to this benchmark, the benchmark must be loaded with .load(). Alternatively, load individual tasks with MatbenchTask.load().
+results.json.gz file in /home/p16/Documents/Codex/2026-11-20/kan/work/matbench/scripts/../benchmarks/matbench_v0.1_RudraNet: valid (True), complete (False), recorded (True)
+checking benchmark /home/p16/Documents/Codex/2026-11-20/kan/work/matbench/scripts/../benchmarks/matbench_v0.1_gptchem
+2026-12-01 22:45:00 INFO     Initialized benchmark 'matbench_v0.1' with 4 tasks:
+['matbench_expt_gap',
+ 'matbench_expt_is_metal',
+ 'matbench_glass',
+ 'matbench_steels']
+2026-12-01 22:45:00 WARNING  To add new data to this benchmark, the benchmark must be loaded with .load(). Alternatively, load individual tasks with MatbenchTask.load().
+results.json.gz file in /home/p16/Documents/Codex/2026-11-20/kan/work/matbench/scripts/../benchmarks/matbench_v0.1_gptchem: valid (True), complete (False), recorded (True)
+checking benchmark /home/p16/Documents/Codex/2026-11-20/kan/work/matbench/scripts/../benchmarks/matbench_v0.1_composition_gbm
+2026-12-01 22:45:00 INFO     Initialized benchmark 'matbench_v0.1' with 1 tasks:
+['matbench_glass']
+2026-12-01 22:45:00 WARNING  To add new data to this benchmark, the benchmark must be loaded with .load(). Alternatively, load individual tasks with MatbenchTask.load().
+results.json.gz file in /home/p16/Documents/Codex/2026-11-20/kan/work/matbench/scripts/../benchmarks/matbench_v0.1_composition_gbm: valid (True), complete (False), recorded (True)
+checking benchmark /home/p16/Documents/Codex/2026-11-20/kan/work/matbench/scripts/../benchmarks/matbench_v0.1_coNGN
+2026-12-01 22:45:00 INFO     Initialized benchmark 'matbench_v0.1' with 9 tasks:
+['matbench_dielectric',
+ 'matbench_jdft2d',
+ 'matbench_log_gvrh',
+ 'matbench_log_kvrh',
+ 'matbench_mp_e_form',
+ 'matbench_mp_gap',
+ 'matbench_mp_is_metal',
+ 'matbench_perovskites',
+ 'matbench_phonons']
+2026-12-01 22:45:01 WARNING  To add new data to this benchmark, the benchmark must be loaded with .load(). Alternatively, load individual tasks with MatbenchTask.load().
+results.json.gz file in /home/p16/Documents/Codex/2026-11-20/kan/work/matbench/scripts/../benchmarks/matbench_v0.1_coNGN: valid (True), complete (False), recorded (True)
+checking benchmark /home/p16/Documents/Codex/2026-11-20/kan/work/matbench/scripts/../benchmarks/matbench_v0.1_RFLR
+2026-12-01 22:45:01 WARNING  Warning! Versions not matching: (data file has version 0.5, this package is 0.6).
+2026-12-01 22:45:01 INFO     Initialized benchmark 'matbench_v0.1' with 1 tasks:
+['matbench_steels']
+2026-12-01 22:45:01 WARNING  To add new data to this benchmark, the benchmark must be loaded with .load(). Alternatively, load individual tasks with MatbenchTask.load().
+results.json.gz file in /home/p16/Documents/Codex/2026-11-20/kan/work/matbench/scripts/../benchmarks/matbench_v0.1_RFLR: valid (True), complete (False), recorded (True)
+checking benchmark /home/p16/Documents/Codex/2026-11-20/kan/work/matbench/scripts/../benchmarks/matbench_v0.1_SchNet_kgcnn_v2.1.0
+2026-12-01 22:45:01 INFO     Initialized benchmark 'matbench_v0.1' with 9 tasks:
+['matbench_dielectric',
+ 'matbench_jdft2d',
+ 'matbench_log_gvrh',
+ 'matbench_log_kvrh',
+ 'matbench_mp_e_form',
+ 'matbench_mp_gap',
+ 'matbench_mp_is_metal',
+ 'matbench_perovskites',
+ 'matbench_phonons']
+2026-12-01 22:45:02 WARNING  To add new data to this benchmark, the benchmark must be loaded with .load(). Alternatively, load individual tasks with MatbenchTask.load().
+results.json.gz file in /home/p16/Documents/Codex/2026-11-20/kan/work/matbench/scripts/../benchmarks/matbench_v0.1_SchNet_kgcnn_v2.1.0: valid (True), complete (False), recorded (True)
+checking benchmark /home/p16/Documents/Codex/2026-11-20/kan/work/matbench/scripts/../benchmarks/matbench_v0.1_Finder_v1.2_structure
+2026-12-01 22:45:02 INFO     Initialized benchmark 'matbench_v0.1' with 8 tasks:
+['matbench_dielectric',
+ 'matbench_jdft2d',
+ 'matbench_log_gvrh',
+ 'matbench_log_kvrh',
+ 'matbench_mp_e_form',
+ 'matbench_mp_gap',
+ 'matbench_perovskites',
+ 'matbench_phonons']
+2026-12-01 22:45:02 WARNING  To add new data to this benchmark, the benchmark must be loaded with .load(). Alternatively, load individual tasks with MatbenchTask.load().
+results.json.gz file in /home/p16/Documents/Codex/2026-11-20/kan/work/matbench/scripts/../benchmarks/matbench_v0.1_Finder_v1.2_structure: valid (True), complete (False), recorded (True)
+checking benchmark /home/p16/Documents/Codex/2026-11-20/kan/work/matbench/scripts/../benchmarks/matbench_v0.1_MegNet_kgcnn_v2.1.0
+2026-12-01 22:45:03 INFO     Initialized benchmark 'matbench_v0.1' with 9 tasks:
+['matbench_dielectric',
+ 'matbench_jdft2d',
+ 'matbench_log_gvrh',
+ 'matbench_log_kvrh',
+ 'matbench_mp_e_form',
+ 'matbench_mp_gap',
+ 'matbench_mp_is_metal',
+ 'matbench_perovskites',
+ 'matbench_phonons']
+2026-12-01 22:45:03 WARNING  To add new data to this benchmark, the benchmark must be loaded with .load(). Alternatively, load individual tasks with MatbenchTask.load().
+results.json.gz file in /home/p16/Documents/Codex/2026-11-20/kan/work/matbench/scripts/../benchmarks/matbench_v0.1_MegNet_kgcnn_v2.1.0: valid (True), complete (False), recorded (True)
+checking benchmark /home/p16/Documents/Codex/2026-11-20/kan/work/matbench/scripts/../benchmarks/matbench_v0.1_DimeNetPP_kgcnn_v2.1.0
+2026-12-01 22:45:04 INFO     Initialized benchmark 'matbench_v0.1' with 9 tasks:
+['matbench_dielectric',
+ 'matbench_jdft2d',
+ 'matbench_log_gvrh',
+ 'matbench_log_kvrh',
+ 'matbench_mp_e_form',
+ 'matbench_mp_gap',
+ 'matbench_mp_is_metal',
+ 'matbench_perovskites',
+ 'matbench_phonons']
+2026-12-01 22:45:04 WARNING  To add new data to this benchmark, the benchmark must be loaded with .load(). Alternatively, load individual tasks with MatbenchTask.load().
+results.json.gz file in /home/p16/Documents/Codex/2026-11-20/kan/work/matbench/scripts/../benchmarks/matbench_v0.1_DimeNetPP_kgcnn_v2.1.0: valid (True), complete (False), recorded (True)
+checking benchmark /home/p16/Documents/Codex/2026-11-20/kan/work/matbench/scripts/../benchmarks/matbench_v0.1_Ax_CrabNet_v1.2.1
+2026-12-01 22:45:04 WARNING  Warning! Versions not matching: (data file has version 0.5, this package is 0.6).
+2026-12-01 22:45:04 INFO     Initialized benchmark 'matbench_v0.1' with 1 tasks:
+['matbench_expt_gap']
+2026-12-01 22:45:04 WARNING  To add new data to this benchmark, the benchmark must be loaded with .load(). Alternatively, load individual tasks with MatbenchTask.load().
+results.json.gz file in /home/p16/Documents/Codex/2026-11-20/kan/work/matbench/scripts/../benchmarks/matbench_v0.1_Ax_CrabNet_v1.2.1: valid (True), complete (False), recorded (True)
+checking benchmark /home/p16/Documents/Codex/2026-11-20/kan/work/matbench/scripts/../benchmarks/matbench_v0.1_alignn_v2.0
+2026-12-01 22:45:05 INFO     Initialized benchmark 'matbench_v0.1' with 9 tasks:
+['matbench_dielectric',
+ 'matbench_jdft2d',
+ 'matbench_log_gvrh',
+ 'matbench_log_kvrh',
+ 'matbench_mp_e_form',
+ 'matbench_mp_gap',
+ 'matbench_mp_is_metal',
+ 'matbench_perovskites',
+ 'matbench_phonons']
+2026-12-01 22:45:05 WARNING  To add new data to this benchmark, the benchmark must be loaded with .load(). Alternatively, load individual tasks with MatbenchTask.load().
+results.json.gz file in /home/p16/Documents/Codex/2026-11-20/kan/work/matbench/scripts/../benchmarks/matbench_v0.1_alignn_v2.0: valid (True), complete (False), recorded (True)
+checking benchmark /home/p16/Documents/Codex/2026-11-20/kan/work/matbench/scripts/../benchmarks/matbench_v0.1_TabPFN_HYD
+2026-12-01 22:45:05 INFO     Initialized benchmark 'matbench_v0.1' with 1 tasks:
+['matbench_steels']
+2026-12-01 22:45:05 WARNING  To add new data to this benchmark, the benchmark must be loaded with .load(). Alternatively, load individual tasks with MatbenchTask.load().
+results.json.gz file in /home/p16/Documents/Codex/2026-11-20/kan/work/matbench/scripts/../benchmarks/matbench_v0.1_TabPFN_HYD: valid (True), complete (False), recorded (True)
+checking benchmark /home/p16/Documents/Codex/2026-11-20/kan/work/matbench/scripts/../benchmarks/matbench_v0.1_CrabNet_v1.2.1
+2026-12-01 22:45:05 WARNING  Warning! Versions not matching: (data file has version 0.5, this package is 0.6).
+2026-12-01 22:45:05 INFO     Initialized benchmark 'matbench_v0.1' with 1 tasks:
+['matbench_expt_gap']
+2026-12-01 22:45:05 WARNING  To add new data to this benchmark, the benchmark must be loaded with .load(). Alternatively, load individual tasks with MatbenchTask.load().
+results.json.gz file in /home/p16/Documents/Codex/2026-11-20/kan/work/matbench/scripts/../benchmarks/matbench_v0.1_CrabNet_v1.2.1: valid (True), complete (False), recorded (True)
+checking benchmark /home/p16/Documents/Codex/2026-11-20/kan/work/matbench/scripts/../benchmarks/matbench_v0.1_roost_aviary_1.2.1
+2026-12-01 22:45:05 INFO     Initialized benchmark 'matbench_v0.1' with 1 tasks:
+['matbench_expt_gap']
+2026-12-01 22:45:05 WARNING  To add new data to this benchmark, the benchmark must be loaded with .load(). Alternatively, load individual tasks with MatbenchTask.load().
+results.json.gz file in /home/p16/Documents/Codex/2026-11-20/kan/work/matbench/scripts/../benchmarks/matbench_v0.1_roost_aviary_1.2.1: valid (True), complete (False), recorded (True)
+checking benchmark /home/p16/Documents/Codex/2026-11-20/kan/work/matbench/scripts/../benchmarks/matbench_v0.1_DeeperGATGNN
+2026-12-01 22:45:05 INFO     Initialized benchmark 'matbench_v0.1' with 8 tasks:
+['matbench_dielectric',
+ 'matbench_jdft2d',
+ 'matbench_log_gvrh',
+ 'matbench_log_kvrh',
+ 'matbench_mp_e_form',
+ 'matbench_mp_gap',
+ 'matbench_perovskites',
+ 'matbench_phonons']
+2026-12-01 22:45:05 WARNING  To add new data to this benchmark, the benchmark must be loaded with .load(). Alternatively, load individual tasks with MatbenchTask.load().
+results.json.gz file in /home/p16/Documents/Codex/2026-11-20/kan/work/matbench/scripts/../benchmarks/matbench_v0.1_DeeperGATGNN: valid (True), complete (False), recorded (True)
+checking benchmark /home/p16/Documents/Codex/2026-11-20/kan/work/matbench/scripts/../benchmarks/matbench_v0.1_TPOT
+2026-12-01 22:45:06 INFO     Initialized benchmark 'matbench_v0.1' with 1 tasks:
+['matbench_steels']
+2026-12-01 22:45:06 WARNING  To add new data to this benchmark, the benchmark must be loaded with .load(). Alternatively, load individual tasks with MatbenchTask.load().
+results.json.gz file in /home/p16/Documents/Codex/2026-11-20/kan/work/matbench/scripts/../benchmarks/matbench_v0.1_TPOT: valid (True), complete (False), recorded (True)
+checking benchmark /home/p16/Documents/Codex/2026-11-20/kan/work/matbench/scripts/../benchmarks/matbench_v0.1_rf
+2026-12-01 22:45:06 WARNING  Warning! Versions not matching: (data file has version 0.1.0, this package is 0.6).
+2026-12-01 22:45:06 INFO     Initialized benchmark 'matbench_v0.1' with 13 tasks:
+['matbench_dielectric',
+ 'matbench_expt_gap',
+ 'matbench_expt_is_metal',
+ 'matbench_glass',
+ 'matbench_jdft2d',
+ 'matbench_log_gvrh',
+ 'matbench_log_kvrh',
+ 'matbench_mp_e_form',
+ 'matbench_mp_gap',
+ 'matbench_mp_is_metal',
+ 'matbench_perovskites',
+ 'matbench_phonons',
+ 'matbench_steels']
+2026-12-01 22:45:06 WARNING  To add new data to this benchmark, the benchmark must be loaded with .load(). Alternatively, load individual tasks with MatbenchTask.load().
+results.json.gz file in /home/p16/Documents/Codex/2026-11-20/kan/work/matbench/scripts/../benchmarks/matbench_v0.1_rf: valid (True), complete (True), recorded (True)
+checking benchmark /home/p16/Documents/Codex/2026-11-20/kan/work/matbench/scripts/../benchmarks/matbench_v0.1_Ax_SAASBO_CrabNet_v1.2.7
+2026-12-01 22:45:06 WARNING  Warning! Versions not matching: (data file has version 0.5, this package is 0.6).
+2026-12-01 22:45:06 INFO     Initialized benchmark 'matbench_v0.1' with 1 tasks:
+['matbench_expt_gap']
+2026-12-01 22:45:06 WARNING  To add new data to this benchmark, the benchmark must be loaded with .load(). Alternatively, load individual tasks with MatbenchTask.load().
+results.json.gz file in /home/p16/Documents/Codex/2026-11-20/kan/work/matbench/scripts/../benchmarks/matbench_v0.1_Ax_SAASBO_CrabNet_v1.2.7: valid (True), complete (False), recorded (True)
+checking benchmark /home/p16/Documents/Codex/2026-11-20/kan/work/matbench/scripts/../benchmarks/matbench_v0.1_roost_aviary_tuned_3
+2026-12-01 22:45:06 INFO     Initialized benchmark 'matbench_v0.1' with 1 tasks:
+['matbench_expt_gap']
+2026-12-01 22:45:06 WARNING  To add new data to this benchmark, the benchmark must be loaded with .load(). Alternatively, load individual tasks with MatbenchTask.load().
+results.json.gz file in /home/p16/Documents/Codex/2026-11-20/kan/work/matbench/scripts/../benchmarks/matbench_v0.1_roost_aviary_tuned_3: valid (True), complete (False), recorded (True)
+checking benchmark /home/p16/Documents/Codex/2026-11-20/kan/work/matbench/scripts/../benchmarks/matbench_v0.1_GN-OA
+2026-12-01 22:45:07 INFO     Initialized benchmark 'matbench_v0.1' with 1 tasks:
+['matbench_mp_e_form']
+2026-12-01 22:45:07 WARNING  To add new data to this benchmark, the benchmark must be loaded with .load(). Alternatively, load individual tasks with MatbenchTask.load().
+results.json.gz file in /home/p16/Documents/Codex/2026-11-20/kan/work/matbench/scripts/../benchmarks/matbench_v0.1_GN-OA: valid (True), complete (False), recorded (True)
+checking benchmark /home/p16/Documents/Codex/2026-11-20/kan/work/matbench/scripts/../benchmarks/matbench_v0.1_CrabNet
+2026-12-01 22:45:07 WARNING  Warning! Versions not matching: (data file has version 0.2, this package is 0.6).
+2026-12-01 22:45:07 INFO     Initialized benchmark 'matbench_v0.1' with 10 tasks:
+['matbench_dielectric',
+ 'matbench_expt_gap',
+ 'matbench_jdft2d',
+ 'matbench_log_gvrh',
+ 'matbench_log_kvrh',
+ 'matbench_perovskites',
+ 'matbench_phonons',
+ 'matbench_steels',
+ 'matbench_mp_gap',
+ 'matbench_mp_e_form']
+2026-12-01 22:45:07 WARNING  To add new data to this benchmark, the benchmark must be loaded with .load(). Alternatively, load individual tasks with MatbenchTask.load().
+results.json.gz file in /home/p16/Documents/Codex/2026-11-20/kan/work/matbench/scripts/../benchmarks/matbench_v0.1_CrabNet: valid (True), complete (False), recorded (True)
+checking benchmark /home/p16/Documents/Codex/2026-11-20/kan/work/matbench/scripts/../benchmarks/matbench_v0.1_TabPFN_HYD_FT_JDFT2D
+2026-12-01 22:45:07 INFO     Initialized benchmark 'matbench_v0.1' with 1 tasks:
+['matbench_jdft2d']
+2026-12-01 22:45:07 WARNING  To add new data to this benchmark, the benchmark must be loaded with .load(). Alternatively, load individual tasks with MatbenchTask.load().
+results.json.gz file in /home/p16/Documents/Codex/2026-11-20/kan/work/matbench/scripts/../benchmarks/matbench_v0.1_TabPFN_HYD_FT_JDFT2D: valid (True), complete (False), recorded (True)
+checking benchmark /home/p16/Documents/Codex/2026-11-20/kan/work/matbench/scripts/../benchmarks/matbench_v0.1_composition_ph_gbm
+2026-12-01 22:45:07 INFO     Initialized benchmark 'matbench_v0.1' with 2 tasks:
+['matbench_log_gvrh', 'matbench_log_kvrh']
+2026-12-01 22:45:07 WARNING  To add new data to this benchmark, the benchmark must be loaded with .load(). Alternatively, load individual tasks with MatbenchTask.load().
+results.json.gz file in /home/p16/Documents/Codex/2026-11-20/kan/work/matbench/scripts/../benchmarks/matbench_v0.1_composition_ph_gbm: valid (True), complete (False), recorded (True)
+.
+----------------------------------------------------------------------
+Ran 2 tests in 19.901s
+
+OK
+[2026-12-01T14:45:08.077208+00:00] exit_code=0

@@ -1,0 +1,16 @@
+# Observed Python 3.12.7; PyTorch build 2.12.0+cu126.
+# Full observed runtime/source fingerprints are in protocol.json.
+# Supplemental dependency pins are preserved from the baseline environment.
+torch==2.12.0
+numpy==2.4.4
+pandas==2.3.3
+pymatgen==2026.5.4
+pymatgen-core==2026.5.18
+scikit-learn==1.8.0
+matminer==0.10.1
+monty==2026.5.18
+scipy==1.17.1
+tensorboard==2.21.0
+wandb==0.31.1
+aviary-models @ git+https://github.com/CompRhys/aviary.git@3f4db21c2b807ebe993f02d8ba13aafbdd7e07a1
+matbench @ git+https://github.com/materialsproject/matbench.git@2d69448adcdad77c074ffb87619e17ac14366f39
