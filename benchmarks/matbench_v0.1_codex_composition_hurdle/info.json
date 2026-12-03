@@ -1,0 +1,21 @@
+{
+  "authors": "weihaoyang",
+  "algorithm": "Composition hurdle CatBoost",
+  "algorithm_long": "Fold-local CPU CatBoost ensemble on stoichiometric elemental fractions and Magpie composition features. A binary positive-gap model gates a conditional positive-gap regressor. The resulting expected gap is averaged equally with a direct regressor.",
+  "bibtex_refs": [
+    "@article{Dunn2020, title={Benchmarking materials property prediction methods: the Matbench test set and Automatminer reference algorithm}, author={Dunn, Alexander and Wang, Qi and Ganose, Alex and Dopp, Daniel and Jain, Anubhav}, journal={npj Computational Materials}, year={2020}, doi={10.1038/s41524-020-00406-3}}",
+    "@article{Ward2016, title={A general-purpose machine learning framework for predicting properties of inorganic materials}, author={Ward, Logan and Agrawal, Ankit and Choudhary, Alok and Wolverton, Christopher}, journal={npj Computational Materials}, year={2016}, doi={10.1038/npjcompumats.2016.28}}",
+    "@inproceedings{Prokhorenkova2018, title={CatBoost: unbiased boosting with categorical features}, author={Prokhorenkova, Liudmila and Gusev, Gleb and Vorobev, Aleksandr and Dorogush, Anna Veronika and Gulin, Andrey}, booktitle={Advances in Neural Information Processing Systems}, year={2018}}"
+  ],
+  "notes": "All five official folds. One fixed configuration, with no tuning against test fold labels. Code generated and run by OpenAI Codex.",
+  "requirements": {
+    "python": [
+      "catboost==1.2.10",
+      "matminer==0.10.1",
+      "numpy==2.5.5",
+      "pandas==2.3.3",
+      "pymatgen==2026.10.24",
+      "scikit-learn==1.9.1"
+    ]
+  }
+}
