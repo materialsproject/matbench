@@ -14,7 +14,7 @@ From the Matbench checkout root, with Python 3.12 and the replay dependencies:
 python -m pip install -e . -r benchmarks/matbench_v0.1_RudraNet/requirements.txt
 python benchmarks/matbench_v0.1_RudraNet/replay.py \
     --cache /path/to/triads-cache --output /path/to/replayed-results.json.gz
-python -m scripts.test_submission --submission matbench_v0.1_TRIADS
+python -m scripts.test_submission --submission matbench_v0.1_RudraNet
 ```
 
 The script runs inference on CPU. It retrieves the source at the pinned TRIADS
@@ -40,10 +40,15 @@ test IDs and recorded through Matbench.
   the 354-channel feature builder from the [V2 notebook](https://www.kaggle.com/code/rtx09x/exptgap-v2),
   and the 100K configuration with 16 cycles recorded in the
   [experiment log](https://github.com/Rtx09x/TRIADS/blob/47ebe22/archive/research_notes/expt_gap/experiment_log_v3.md).
-  The fold checkpoint tensors agree with the archived model dimensions. The
-  public bundle's top-level architecture metadata differs. The historical
-  seed-42 MAE was 0.3373 eV; the five-seed ensemble score of 0.3068 eV is a
-  separate result.
+  The public bundle's top-level configuration lists `d_attn=64` and
+  `d_hidden=96`, the same values used as defaults by the Hugging Face demo.
+  The original packaging step is unavailable, so the source of the metadata
+  mismatch is unverified. In each of the five saved fold states,
+  `tok_proj.0.weight` has shape `(40, 6)` and `pool.0.weight` has shape
+  `(72, 62)`. These shapes establish `d_attn=40` and `d_hidden=72`,
+  consistent with the archived run configuration. The replay uses those
+  dimensions and loads every fold with `strict=True`. The historical seed-42
+  MAE was 0.3373 eV. The five-seed ensemble scored 0.3068 eV.
 - **Phonons.** The checkpoint's nested configuration and tensors identify the
   eight-cycle dihedral model from the [V6 Order-3 notebook](https://www.kaggle.com/code/rtx09x/phonons-v6-new),
   which documented 41.26 cm⁻¹. Its saved target normalization matches the
