@@ -8,4 +8,4 @@ matminer==0.9.3
 gensim==4.3.3
 matplotlib==3.9.4
 tqdm==4.66.4
-requests==2.32.5
+requests==2.33.0
