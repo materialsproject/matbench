@@ -1,0 +1,25 @@
+{
+  "authors": "Vineet Tiwari, Aditya Srivastava, Manish Kumar",
+  "algorithm": "HermitCrab (3-seed ensemble)",
+  "algorithm_long": "HermitCrab is a composition-only CrabNet-style transformer that learns crystal-structure knowledge from a structure-based ALIGNN teacher during training, so it needs only the chemical formula at prediction time. The teacher is a fidelity-aware ALIGNN trained on multi-fidelity DFT band gaps (GGA/PBE/optB88vdW, TBmBJ, HSE06 and G0W0) from public databases. The student is pretrained on about 600k multi-fidelity DFT band-gap records and distilled from the teacher with a latent-alignment loss (weight 1.0) plus a contrastive loss (weight 0.5). For each Matbench fold it is then fine-tuned on the training split only, with checkpoints selected on a validation split carved from that training split; the test fold is never used for training or selection. The recorded predictions are the mean of three independently trained seeds (42, 43, 44); the per-sample standard deviation over seeds is recorded as uncertainty.",
+  "bibtex_refs": [
+    "@article{Wang2021crabnet, author = {Wang, Anthony Yu-Tung and Kauwe, Steven K. and Murdock, Ryan J. and Sparks, Taylor D.}, title = {Compositionally restricted attention-based network for materials property predictions}, journal = {npj Computational Materials}, volume = {7}, pages = {77}, year = {2021}, doi = {10.1038/s41524-021-00545-1}}",
+    "@article{Choudhary2021alignn, author = {Choudhary, Kamal and DeCost, Brian}, title = {Atomistic Line Graph Neural Network for improved materials property predictions}, journal = {npj Computational Materials}, volume = {7}, pages = {185}, year = {2021}, doi = {10.1038/s41524-021-00650-1}}",
+    "@unpublished{Tiwari2026hermitcrab, author = {Tiwari, Vineet and Srivastava, Aditya and Kumar, Manish}, title = {HermitCrab: fidelity-aware distillation of crystal-structure knowledge into a composition-only transformer for multi-fidelity band-gap prediction}, note = {Manuscript under review}, year = {2026}}"
+  ],
+  "notes": "Result: using the official Matbench v0.1 folds, the 3-seed ensemble reaches MAE 0.2858 eV (mean single-seed 0.2889 eV), which would place it second on the expt_gap leaderboard, statistically tied with Darwin (0.2865 eV; difference 0.0007 eV vs. fold sd 0.0096 eV). OVERLAP DISCLOSURE: the model is pretrained on public DFT band gaps (Materials Project, JARVIS-DFT 3D/2D, C2DB, SNUMAT, OQMD and a halide-perovskite set). No experimental band gaps are used, but 3,329 of the 4,604 test compositions (72.3%) appear in that DFT data with computed labels. We therefore also scored every leaderboard entry, from its own results.json.gz, on the 1,275 test compositions absent from all of our data: XStack 0.3069, TabPFN_HYD_Universal_FT 0.3189, Darwin 0.3243, HermitCrab 0.3247 eV (tied with Darwin, behind XStack and TabPFN). The paper's central claim does not rely on leaderboard rank: distillation beats an identical non-distilled control on all rows (0.2858 vs 0.3127 eV) and on the 1,275 unseen rows (0.3247 vs 0.3463 eV), and HermitCrab is the best CrabNet-family entry in both views (Ax/SAASBO CrabNet v1.2.7: 0.3310 all, 0.3551 unseen). If the maintainers prefer, we are willing to retrain with all matbench_expt_gap compositions removed from pretraining and resubmit. Seeds 42, 43, 44; the per-sample seed standard deviation is recorded as uncertainty. Code (data preparation, teacher, student, distillation, and the per-fold Matbench training in rubtsov/rubtsov_benchmark.py): https://github.com/vineettiwari-cmd/HermitCrab. Data, trained models and all per-fold predictions: https://doi.org/10.5281/zenodo.24919779. Environment: training used Python 3.10.21 with the packages listed in requirements (CUDA 12.1 builds of torch and dgl); results.json.gz was built and scored with matbench 0.6. Full conda environment: environment.yml in the code repository.",
+  "requirements": {
+    "python": [
+      "python==3.10.21",
+      "torch==2.1.0+cu121",
+      "dgl==2.1.0+cu121",
+      "alignn==2024.12.12",
+      "jarvis-tools==2026.6.12",
+      "numpy==1.26.4",
+      "pandas==2.3.3",
+      "pymatgen==2025.10.7",
+      "scikit-learn==1.7.2",
+      "matbench==0.6"
+    ]
+  }
+}
