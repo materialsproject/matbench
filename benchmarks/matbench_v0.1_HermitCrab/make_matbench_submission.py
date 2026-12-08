@@ -2,9 +2,9 @@
 """
 Builds the Matbench results file from the saved seed predictions.
 Only writes one file:
-    ~/Downloads/benchmarks/matbench_v0.1_<name>/results.json.gz
-Run from ~/material_discovery_gnn:
-    python3 make_matbench_submission.py --name HermitCrab
+    <out>/matbench_v0.1_<name>/results.json.gz      (default <out> = current folder)
+Run from the clean project folder made by hc_clean.py (it reads models/rubtsov/):
+    python3 make_matbench_submission.py --name HermitCrab --out <folder>
 
 It downloads the official matbench_expt_gap dataset (needed by matbench to
 record and score), checks every fold against the official split and targets,
@@ -17,8 +17,8 @@ from matbench.bench import MatbenchBenchmark
 ap = argparse.ArgumentParser()
 ap.add_argument("--name", required=True)
 ap.add_argument("--model", default="crabnet_final_best")
-ap.add_argument("--root", default="models/rubtsov")
-ap.add_argument("--out", default="~/Downloads/benchmarks")
+ap.add_argument("--root", default="models/rubtsov", help="per-fold predictions (relative to the current folder)")
+ap.add_argument("--out", default=".", help="folder in which matbench_v0.1_<name>/ is written")
 a = ap.parse_args()
 
 mb = MatbenchBenchmark(autoload=False, subset=["matbench_expt_gap"])

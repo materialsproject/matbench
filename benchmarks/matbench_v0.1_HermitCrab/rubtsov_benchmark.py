@@ -19,7 +19,10 @@ See RUBTSOV_PLAN.md for the reasoning. Four sub-commands:
 Environments: `prepare`, `student`, `report` run in alignn_train. `text` needs transformers>=4.48
 (ModernBERT); easiest in its own env -- see RUBTSOV_PLAN.md, step 0.
 
-Examples (from ~/material_discovery_gnn/scripts):
+Examples (from <project>/scripts). Matbench only, no other repository needed:
+    python3 ../rubtsov/rubtsov_benchmark.py prepare --ours
+    python3 ../rubtsov/rubtsov_benchmark.py student --bench matbench_expt_gap --init final_best_s42 --seed 42
+Full set of examples (SNUMAT and the text models need their repository):
     git clone https://github.com/korolewadim/multimat-modernbert ~/multimat-modernbert
     python3 ../rubtsov/rubtsov_benchmark.py prepare --repo ~/multimat-modernbert
     python3 ../rubtsov/rubtsov_benchmark.py text    --bench snumat_hse --seed 42           (rubtsov env)
@@ -40,7 +43,7 @@ warnings.filterwarnings("ignore", message="No Pauling electronegativity")
 import numpy as np
 import pandas as pd
 
-BASE_DEFAULT = os.path.expanduser("~/material_discovery_gnn")
+BASE_DEFAULT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # repository root (rubtsov/..)
 OUR_BENCHES = {"ours_t3": 2, "ours_t2": 1, "ours_t1": 0}
 TEXT_MODELS = {"korolewadim/multimat-modernbert": "imkt_modernbert", "m3rg-iitd/matscibert": "matscibert",
                "answerdotai/ModernBERT-base": "modernbert_base"}
@@ -109,11 +112,15 @@ def cmd_prepare(a):
     s2 = load_module(os.path.join(sd, "step2_align_crabnet_to_alignn.py"), "s2")
     base = s2.BASE_DIR
     root = bench_root(base)
+    # --repo (a clone of github.com/korolewadim/multimat-modernbert) is needed only for the SNUMAT
+    # benchmark and the text encoding used by their language models. Without it, only the
+    # Matbench folds (and our own benches) are written, without the text column; our student
+    # reads the formula column only, so its Matbench results are unaffected.
     en_path = os.path.join(a.repo, "ELECTRONEGATIVITIES.json") if a.repo else None
-    if not en_path or not os.path.exists(en_path):
+    if a.repo and not os.path.exists(en_path):
         sys.exit("--repo must point to a clone of github.com/korolewadim/multimat-modernbert "
                  "(needs ELECTRONEGATIVITIES.json and data/snumat_bg_hse)")
-    EN = json.load(open(en_path))
+    EN = json.load(open(en_path)) if a.repo else None
 
     # our training/validation compositions (all tiers) for the leakage flags
     print("[prepare] reading our splits for the leakage check ...")
@@ -139,9 +146,13 @@ def cmd_prepare(a):
         os.makedirs(d, exist_ok=True)
         for sp, df in parts.items():
             df = df.copy()
-            df["composition"] = to_text(df["formula"], EN)
-            bad = df["composition"].isna().sum()
-            df = df.dropna(subset=["composition", "label"]).reset_index(drop=True)
+            if EN is not None:
+                df["composition"] = to_text(df["formula"], EN)
+                bad = df["composition"].isna().sum()
+                df = df.dropna(subset=["composition", "label"]).reset_index(drop=True)
+            else:
+                bad = 0
+                df = df.dropna(subset=["label"]).reset_index(drop=True)
             df.to_csv(os.path.join(d, f"{sp}.csv"), index=False)
             msg = f"  {name}/{sp}: {len(df):,} rows" + (f" ({bad} unencodable dropped)" if bad else "")
             if "leak_free" in df:
@@ -149,14 +160,15 @@ def cmd_prepare(a):
                         f" | leak-free: {df['leak_free'].sum():,}")
             print(msg)
 
-    # 1. their SNUMAT-HSE split
-    sn = os.path.join(a.repo, "data", "snumat_bg_hse")
-    parts = {}
-    for sp in ("train", "val", "test"):
-        df = pd.read_csv(os.path.join(sn, f"{sp}.csv")).rename(columns={"prop": "label"})
-        df["row_id"] = np.arange(len(df))
-        parts[sp] = flags(df[["row_id", "formula", "label"]].copy())
-    write("snumat_hse", parts)
+    if a.repo:
+        # 1. their SNUMAT-HSE split
+        sn = os.path.join(a.repo, "data", "snumat_bg_hse")
+        parts = {}
+        for sp in ("train", "val", "test"):
+            df = pd.read_csv(os.path.join(sn, f"{sp}.csv")).rename(columns={"prop": "label"})
+            df["row_id"] = np.arange(len(df))
+            parts[sp] = flags(df[["row_id", "formula", "label"]].copy())
+        write("snumat_hse", parts)
 
     # 2. Matbench expt_gap, official 5-fold CV (KFold shuffle, random_state 18012019), 10 % of train as val
     if a.matbench:
@@ -175,6 +187,9 @@ def cmd_prepare(a):
             print(f"[prepare] matbench_expt_gap skipped ({e}); needs matminer + internet")
 
     # 3. our own Tier-3 / Tier-2 rows, exactly the rows and order step 2 evaluates
+    if not a.ours:
+        print(f"[prepare] written under {root}")
+        return
     rb = load_module(os.path.join(here(), "..", "baselines", "run_baselines.py"), "rb")
     data = rb.Data(s2)
     for name, k in OUR_BENCHES.items():
@@ -470,7 +485,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("prepare")
-    p.add_argument("--repo", required=True, help="clone of github.com/korolewadim/multimat-modernbert")
+    p.add_argument("--repo", default=None, help="clone of github.com/korolewadim/multimat-modernbert "
+                   "(only for the SNUMAT benchmark and the text models; not needed for Matbench)")
     p.add_argument("--matbench", action=argparse.BooleanOptionalAction, default=True)
     p.add_argument("--ours", nargs="*", default=["ours_t3", "ours_t2"])
     p.add_argument("--scripts_dir", default=None)
