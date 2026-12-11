@@ -1,0 +1,24 @@
+{
+  "authors": "liuxiaotong (liuxiaotong15)",
+  "algorithm": "RooSt-tuned(3)-stable",
+  "algorithm_long": "Composition-only Aviary RooSt on all 13 Matbench v0.1 tasks and 65 official folds, trained afresh under one native grouped-extrema repair and one training stability policy. Robust L1 applies a normalized sigma floor of 0.001 consistently in both terms; all candidates, including ordinary L1 and classification CE, use global gradient norm clipping at 1.0 with FP64 norm accumulation and finite-value guards. Structure inputs are reduced to elemental-composition graphs. Frozen validation-only candidate/epoch selection is followed by three-seed refits on each complete outer-training fold. Predictions or positive-class probabilities are averaged. No previous task weights, predictions or selections are imported. All 13 scores from the earlier mixed-profile run were already known; this exploratory rerun generalizes the numerical stability policy and reports every result regardless of improvement.",
+  "bibtex_refs": "@article{goodall2020predicting, title={Predicting materials properties without crystal structure: Deep representation learning from stoichiometry}, author={Goodall, Rhys E. A. and Lee, Alpha A.}, journal={Nature Communications}, volume={11}, pages={6280}, year={2020}, doi={10.1038/s41467-020-19964-7}}",
+  "notes": "Relates to #116. Local unpublished draft by liuxiaotong (liuxiaotong15). Every protocol-5 task is required and independently verified under the same scatter and training stability policies; older v2 or dielectric-only recovery results cannot substitute. Finite guards and clipping alter optimization; the robust sigma floor changes its objective. Prior all-13 test exposure is disclosed. Source/data hashes, plans, seeds, selection evidence and actual timings are retained. Concurrent task durations are not total elapsed time or GPU-hours. See README.md, prior_experiments.json, provenance.json, compute.json and verification reports. Packaging does not imply maintainer acceptance.",
+  "requirements": {
+    "python": [
+      "torch==2.12.0",
+      "numpy==2.4.4",
+      "pandas==2.3.3",
+      "pymatgen==2026.5.4",
+      "pymatgen-core==2026.5.18",
+      "scikit-learn==1.8.0",
+      "matminer==0.10.1",
+      "monty==2026.5.18",
+      "scipy==1.17.1",
+      "tensorboard==2.21.0",
+      "wandb==0.31.1",
+      "aviary-models @ git+https://github.com/CompRhys/aviary.git@3f4db21c2b807ebe993f02d8ba13aafbdd7e07a1",
+      "matbench @ git+https://github.com/materialsproject/matbench.git@2d69448adcdad77c074ffb87619e17ac14366f39"
+    ]
+  }
+}
