@@ -1,8 +1,17 @@
-# Label PRs by changed files (.github/labeler.yml). pull_request_target so fork
-# PRs can be labeled; it reads only the file list and never checks out PR code.
+# Add the new_benchmark label to open PRs that change benchmarks/** or any
+# results.json.gz. Runs on a schedule, not pull_request_target: GitHub blocks
+# pull_request_target on this public repo, and a scheduled run can still label
+# PRs from forks. It reads only file lists and never checks out PR code.
 name: labeler
 
-on: pull_request_target
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: labeler
+  cancel-in-progress: false
 
 jobs:
   label:
@@ -10,5 +19,21 @@ jobs:
     permissions:
       contents: read
       pull-requests: write
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      LABEL: new_benchmark
     steps:
-      - uses: actions/labeler@v7
+      - name: Label benchmark PRs
+        run: |
+          set -euo pipefail
+          gh pr list -R "$REPO" --state open --limit 500 --json number,labels \
+            --jq ".[] | select(all(.labels[]; .name != \"$LABEL\")) | .number" |
+          while read -r pr; do
+            if gh api --paginate "repos/$REPO/pulls/$pr/files" --jq '.[].filename' |
+                grep -qE '^benchmarks/|(^|/)results\.json\.gz$'; then
+              echo "PR #$pr: adding $LABEL"
+              gh pr edit "$pr" -R "$REPO" --add-label "$LABEL"
+            fi
+          done

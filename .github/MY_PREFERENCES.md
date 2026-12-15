@@ -306,10 +306,9 @@ over.
     that standard, not throwaway code.
   ```
 - `workflows/mergatron.yml`, "Create missing labels": `"new_benchmark"` is
-  added to the labels it creates. The repo's own `.github/labeler.yml` and
-  `.github/workflows/labeler.yml` add that label to PRs that change
-  `benchmarks/**` or `**/results.json.gz`. Mergatron doesn't make those two
-  files; keep them.
+  added to the labels it creates. The repo's own `.github/workflows/labeler.yml` adds that label,
+  every 30 minutes, to open PRs that change `benchmarks/**` or
+  `**/results.json.gz`. Mergatron doesn't make that file; keep it.
 - `workflows/mergatron.yml`, `workflows/mergatron_autofix.yml`,
   `workflows/mergatron_scan.yml`: `actions/checkout@v7` instead of the
   template's `@v4`. The repo's workflows already use `@v7`; Dependabot
