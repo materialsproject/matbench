@@ -1,0 +1,29 @@
+{
+  "authors": "Alexander LaVerdi",
+  "algorithm": "Baku-MACE-Physics-QRF",
+  "algorithm_long": "Physics-informed interatomic-potential + quantile random forest (QRF) models for matbench_phonons and matbench_jdft2d. Both tasks use the pretrained MACE-MP-0 universal interatomic potential (pretrained on MPtrj DFT energies, forces, and stresses; zero phonon or exfoliation target labels) solely to compute label-free physical observables per crystal structure: (1) for matbench_phonons, finite-displacement phonopy harmonic phonon frequencies/DOS statistics from MACE-MP-0 forces combined with 844 vibrational-physics structure descriptors and a log-split ExtraTrees quantile forest predicting forest-weighted raw medians (MAE-optimal); (2) for matbench_jdft2d, virtual 2D monolayer cleavage / re-stacking energy (E_mono - E_restacked) evaluated with MACE-MP-0 combined with analytical Hamaker vdW and layered-crystal geometric descriptors and QRF residual correction. All task-specific model choices were selected on inner CV inside training folds only.",
+  "bibtex_refs": [
+    "@article{Dunn2020,author={Alexander Dunn and Qi Wang and Alex Ganose and Daniel Dopp and Anubhav Jain},title={Benchmarking materials property prediction methods: the Matbench test set and Automatminer reference algorithm},journal={npj Computational Materials},volume={6},pages={138},year={2020},doi={10.1038/s41524-020-00406-3}}",
+    "@article{Batatia2024,author={Ilyes Batatia and Philipp Benner and Yuan Chiang and Alin M. Elena and D\u00e1vid P. Kov\u00e1cs and Janosh Riebesell and Xavier R. Advincula and Mark Asta and Matthew Avaylon and William J. Baldwin and Fabian Berger and Noam Bernstein and Arghya Bhowmik and Samuel M. Blau and Vlad C\u0103rare and James P. Darby and Sandip De and Flaviano Della Pia and Volker L. Deringer and Rokas Elijo\u0161ius and Zakariya El-Machachi and Fabio Falcioni and Edvin Fako and Andrea C. Ferrari and Annalena Genreith-Schriever and Janine George and Rhys E. A. Goodall and Clare P. Grey and Petr Grigorev and Shuang Han and Will Handley and Hendrik H. Heenen and Kersti Hermansson and Christian Holm and Jad Jaafar and Stephan Hofmann and Konstantin S. Jakob and Hyunwook Jung and Venkat Kapil and Aaron D. Kaplan and Nima Karimitari and James R. Kermode and Namu Kroupa and Jolla Kullgren and Matthew C. Kuner and Domantas Kuryla and Guoda Liepuoniute and Johannes T. Margraf and Ioan-Bogdan Magd\u0103u and Angelos Michaelides and J. Harry Moore and Aakash A. Naik and Samuel P. Niblett and Sam Walton Norwood and Niamh O'Neill and Christoph Ortner and Kristin A. Persson and Karsten Reuter and Andrew S. Rosen and Lars L. Schaaf and Christoph Schran and Benjamin X. Shi and Eric Sivonxay and Tam\u00e1s K. Stenczel and Viktor Svahn and Christopher Sutton and Thomas D. Swinburne and Jules Tilly and Cas van der Oord and Eszter Varga-Umbrich and Tejs Vegge and Martin Vondr\u00e1k and Yangshuai Wang and William C. Witt and Fabian Zills and G\u00e1bor Cs\u00e1nyi},title={A foundation model for atomistic materials chemistry},journal={arXiv preprint arXiv:2401.00096},year={2024}}"
+  ],
+  "notes": "TRANSPARENT PRETRAINING DISCLOSURE: Both tasks compute label-free physical observables using MACE-MP-0, a universal interatomic potential pretrained on MPtrj (Materials Project DFT relaxation trajectories: energies, forces, stresses \u2014 NO phonon frequency labels and NO 2D exfoliation energy labels, though MPtrj crystal structures overlap with Materials Project structures). Official 5-fold Matbench MAE: matbench_phonons = 20.047086 +/- 0.734763 cm^-1 (folds: 20.66569, 20.35462, 20.87388, 19.20377, 19.13748); matbench_jdft2d = 25.816276 +/- 8.575487 meV/atom (folds: 21.60889, 21.12285, 39.85247, 15.57514, 30.92204). For matbench_jdft2d, earlier exploratory v1-v4 runs were evaluated before v5 was frozen (chmod 444 + SHA256SUMS) and bit-exact reproduced. For matbench_phonons, v1 was selected via inner 5-fold CV inside outer training folds and run once on official folds. Results file is the exact matbench==0.6 JSON output wrapped in standard gzip.",
+  "requirements": {
+    "python": [
+      "matbench==0.6",
+      "matminer==0.10.1",
+      "mace-torch",
+      "phonopy",
+      "ase",
+      "torch",
+      "lightgbm==4.7.0",
+      "xgboost==3.4.1",
+      "catboost==1.2.10",
+      "scikit-learn==1.10.0",
+      "pymatgen==2026.10.24",
+      "scipy==1.18.1",
+      "numpy==2.5.5",
+      "pandas==2.3.3"
+    ],
+    "python_version": "3.12.3"
+  }
+}
