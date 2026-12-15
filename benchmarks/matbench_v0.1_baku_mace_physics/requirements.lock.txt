@@ -1,0 +1,14 @@
+ase
+catboost==1.2.10
+lightgbm==4.7.0
+mace-torch
+matbench==0.6
+matminer==0.10.1
+numpy==2.5.5
+pandas==2.3.3
+phonopy
+pymatgen==2026.10.24
+scikit-learn==1.10.0
+scipy==1.18.1
+torch
+xgboost==3.4.1
