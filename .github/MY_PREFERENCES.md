@@ -22,6 +22,7 @@ escalation contact first. Edit a line to change what the next run uses.
 repo = materialsproject/matbench
 mode = mayhem
 maintainer = @ardunn
+maintainer = @liuxiaotong15
 cron = weekly
 max-prs = 100
 mentions = on
@@ -77,6 +78,11 @@ over.
 - Scan the repo on a schedule and open issues (2026-12-14): "Yes"
 - How often the bot scans (2026-12-14): "monthly"
 - How many issues each scan may open (2026-12-14): "3"
+- Leakage threshold (2026-12-15): "minor suspicions of leakage should
+  not require maintainer review or anything. Only when the model is
+  sufficiently sure there is leakage should it say that and tag the
+  maintainer."
+- Maintainers (2026-12-15): "Include liuxiaotong15 as a maintainer."
 - Nothing else recorded: the October 2026 setup conversation wasn't saved.
   The setup options above that have no answer here (mode, maintainer,
   weekly sweep, 100 PRs per sweep, mentions, "@claude fix") and the changes
@@ -110,7 +116,8 @@ over.
 
   ```markdown
   - `benchmarks/*`: leaderboard submissions. Review each one under
-    "Benchmark submissions" below, then escalate with that review.
+    "Benchmark submissions" below. Escalate it only when that review finds
+    leakage (see there): for submissions, this replaces rule 1.
   - The evaluation machinery that keeps test data away from models:
     `matbench/task.py` (`get_train_and_val_data`, `get_test_data`,
     `include_target`, `record`, scoring), `matbench/bench.py`,
@@ -152,8 +159,13 @@ over.
 
   **Data leakage.** This is the most important check. Any information from a
   test fold must not reach the model for that fold, directly or indirectly.
-  Give a verdict: "no leakage found", "possible leakage", or "leakage
-  found", with the evidence for each point below.
+  Give a verdict: "leakage found" or "no leakage found", with the evidence
+  for each point below. Say "leakage found" only when you are sufficiently
+  sure: concrete evidence (file and line, or cell) that test information
+  reaches the model, or pretraining data known to contain the task's
+  materials or targets. A minor suspicion, a hunch, or a point you can't
+  confirm is not leakage: the verdict is "no leakage found", and the open
+  point becomes a question to the submitter inside the details.
   - Search the whole source in `gh pr diff`, notebook outputs included, for
     `get_test_data(`, `include_target`, `validation`, `folds_map`,
     `.test`, and direct loads of the full dataset (`load_dataset`,
@@ -184,9 +196,8 @@ over.
     contains the task's materials or their targets (or a close proxy, e.g. MP
     DFT energies for `matbench_mp_e_form`), the verdict is "leakage found".
     If the pretraining data is unstated or you can't tell whether it
-    overlaps, the verdict is at least "possible leakage", and ask the
-    submitter to name every dataset the model and its checkpoints were
-    trained on. Stating the overlap in `info.json` does not make it OK, and
+    overlaps, don't call it leakage: ask the submitter to name every
+    dataset the model and its checkpoints were trained on. Stating the overlap in `info.json` does not make it OK, and
     never call such a submission ready to merge. Say how strongly it likely
     affects the result. Only a pretraining set shown to exclude the task's
     materials (e.g. the test folds removed before pretraining) clears it.
@@ -202,8 +213,9 @@ over.
   - A large-language-model method may have seen the datasets in its training
     text. Say so if relevant.
   - Per-fold results that are near perfect (e.g. MAE near 0 or ROC-AUC near 1)
-    or much better on one fold than the others suggest leakage. Use the
-    scores in the PR, notebook outputs, or notes.
+    or much better on one fold than the others are a reason to look harder,
+    not leakage on their own. Use the scores in the PR, notebook outputs, or
+    notes.
 
   **Protocol and validity.**
   - Uses the folds Matbench defines; never re-splits, reshuffles, or drops
@@ -247,11 +259,15 @@ over.
     unpinned code or weights, `pickle` loading of untrusted files, shell
     commands.
 
-  Always escalate a benchmark submission (rule 1), in every mode, with this
-  review in the comment. Unlike other comments, give the full detail here.
-  Put the bottom line first: the leakage verdict, any protocol problems,
-  and what the submitter or maintainer must do. Put "possible leakage" or
-  "leakage found" in a `[!CAUTION]` alert. Then one part per heading
+  Post this review as one comment on every benchmark submission, in every
+  mode. Escalate (rule 1) only when the verdict is "leakage found", and put
+  that verdict in a `[!CAUTION]` alert. Otherwise don't escalate: no tag,
+  no review request, no `review requested` label, even though
+  `benchmarks/*` is a domain risk area and protected. The bot never merges
+  a submission (the guard refuses protected files); a maintainer does.
+  Unlike other comments, give the full detail here. Put the bottom line
+  first: the leakage verdict, any protocol problems, and what the submitter
+  or maintainer must do. Then one part per heading
   above, all inside the one collapsed `<details>` section:
   `.github/mergatron_comment.sh` refuses a comment with more than
   `max_comment_words` outside it. Ask the submitter directly about anything
