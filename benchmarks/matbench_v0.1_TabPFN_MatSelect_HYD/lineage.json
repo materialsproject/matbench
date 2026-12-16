@@ -1,0 +1,60 @@
+{
+  "verified_grid_size": 1206,
+  "outer_folds": 35,
+  "matched_checkpoint_and_schedules": true,
+  "ordered_recipe_sha256": "825fce150746b70e959c39b85a439b2bc78bff5b65fe06683b58b3465506f6ab",
+  "selected_indices": {
+    "phonons": [
+      481,
+      481,
+      135,
+      43,
+      81
+    ],
+    "dielectric": [
+      586,
+      542,
+      592,
+      543,
+      91
+    ],
+    "jdft2d": [
+      431,
+      11,
+      142,
+      437,
+      142
+    ],
+    "steels": [
+      1031,
+      291,
+      918,
+      181,
+      581
+    ],
+    "expt_gap": [
+      381,
+      481,
+      481,
+      981,
+      381
+    ],
+    "log_gvrh": [
+      241,
+      241,
+      291,
+      291,
+      241
+    ],
+    "log_kvrh": [
+      391,
+      591,
+      241,
+      341,
+      341
+    ]
+  },
+  "jdft2d_replayed_inner_recipe_scores": 6030,
+  "jdft2d_original_github_blob": "22ca9e25ffeeeda293641a697d1127010296c47f",
+  "limitations": "Selection replay on archived inner predictions. Historical fold 0 exposure remains disclosed. No retraining or new test inference."
+}

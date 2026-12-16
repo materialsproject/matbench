@@ -1,0 +1,25 @@
+{
+  "tasks": 9,
+  "folds": 45,
+  "unchanged_from_435": [
+    "matbench_jdft2d"
+  ],
+  "rows": 44156,
+  "unchanged_from_437": [
+    "matbench_dielectric",
+    "matbench_expt_gap",
+    "matbench_phonons"
+  ],
+  "original_result_sha256": {
+    "matbench_phonons": "a4a0d5625fe91635ed0172694335a1d82cc88cb6c43dd926a1c2aecf0b033207",
+    "matbench_dielectric": "2da6f93c74b33472573c3cd6a77c0c2476b9eb878ab4a2e9ff8480e53035a5e3",
+    "matbench_expt_gap": "baa0d5d2bb2a158e5033f925b277f01941642632af60776fafa788d87ca979de",
+    "matbench_jdft2d": "dae42e0af5c98cdd1c8502579beffb09cc7088e0f084981e73c78765a78060e4",
+    "matbench_steels": "25c927511d9fa0516f1d7a7b512335b17d2b1f41b7ea8d4847fca9e6ee50639a",
+    "matbench_log_gvrh": "b0bc8e08b2bd5a00cd3dbbf0274c18b4ec1dcd51f3f14811397a763ce31d2fe3",
+    "matbench_log_kvrh": "899ad2ea7d931d836b5fb80d7faa44aee59fa3a57c370cfb6ae591c017087085",
+    "matbench_expt_is_metal": "59a05b3d60d8a0f767f399eb198f425c09988f648b803b48fd4e2eda9ce6e424",
+    "matbench_glass": "1d0037b175d0399632524621d1257dfecdd1af1dfa68adc4bfbe97a6641f8718"
+  },
+  "merged_sha256": "ac30477687911b9ff28955c24e53fa26802b6d49f837b9b4db5d8aeb20fcfc82"
+}
