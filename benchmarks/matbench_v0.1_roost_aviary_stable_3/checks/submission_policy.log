@@ -1,0 +1,29 @@
+
+[2026-12-01T14:43:33.586332+00:00] /home/p16/Documents/Codex/2026-11-20/kan/work/.venv312/bin/python -m scripts.test_submission --submission matbench_v0.1_roost_aviary_stable_3
+2026-12-01 22:43:35 INFO     Initialized benchmark 'matbench_v0.1' with 13 tasks:
+['matbench_dielectric',
+ 'matbench_expt_gap',
+ 'matbench_expt_is_metal',
+ 'matbench_glass',
+ 'matbench_jdft2d',
+ 'matbench_log_gvrh',
+ 'matbench_log_kvrh',
+ 'matbench_mp_e_form',
+ 'matbench_mp_gap',
+ 'matbench_mp_is_metal',
+ 'matbench_perovskites',
+ 'matbench_phonons',
+ 'matbench_steels']
+2026-12-01 22:43:35 WARNING  To add new data to this benchmark, the benchmark must be loaded with .load(). Alternatively, load individual tasks with MatbenchTask.load().
+2026-12-01 22:43:35 INFO     Loading dataset 'matbench_expt_is_metal'...
+2026-12-01 22:43:35 INFO     Dataset 'matbench_expt_is_metal loaded.
+2026-12-01 22:43:35 INFO     Dataset 'matbench_expt_is_metal' unloaded.
+2026-12-01 22:43:35 INFO     Loading dataset 'matbench_glass'...
+2026-12-01 22:43:35 INFO     Dataset 'matbench_glass loaded.
+2026-12-01 22:43:36 INFO     Dataset 'matbench_glass' unloaded.
+2026-12-01 22:43:36 INFO     Loading dataset 'matbench_mp_is_metal'...
+2026-12-01 22:44:45 INFO     Dataset 'matbench_mp_is_metal loaded.
+2026-12-01 22:44:46 INFO     Dataset 'matbench_mp_is_metal' unloaded.
+Probability submission check passed: /home/p16/Documents/Codex/2026-11-20/kan/work/matbench/scripts/../benchmarks/matbench_v0.1_roost_aviary_stable_3/results.json.gz
+Validated 1 new or updated result file(s).
+[2026-12-01T14:44:46.906494+00:00] exit_code=0

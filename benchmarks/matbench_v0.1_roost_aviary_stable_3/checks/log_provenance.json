@@ -1,0 +1,15 @@
+{
+  "transformation": "Trailing spaces/tabs removed at line endings; line endings normalized to LF. All log lines and substantive content retained. Original byte-exact logs remain in the full automated experiment archive.",
+  "files": {
+    "repository_structure.log": {
+      "original_sha256": "0107fa56deaf45462c95e985dcb0a56c82ad1eab1f508b6e6ee2dcef4e4a6210",
+      "repository_copy_sha256": "ef2f2f54662cf7de23413661535f378cf543a19f4fb5f81f7a11eb7756e3a130",
+      "line_count": 413
+    },
+    "submission_policy.log": {
+      "original_sha256": "53f76bef07017a42f0034a1d83f4fed9b46ed850e62d9f11eb63050f0aecc79a",
+      "repository_copy_sha256": "e162e1dfda1212b7b968487586f3f7f4a15fa8d616229bec7e06692e87097107",
+      "line_count": 29
+    }
+  }
+}

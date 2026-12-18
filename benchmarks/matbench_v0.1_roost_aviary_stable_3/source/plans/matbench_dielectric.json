@@ -1,0 +1,276 @@
+{
+  "status": "frozen_before_uniform_stability_rerun",
+  "task": "matbench_dielectric",
+  "objective": "Evaluate one uniform stable RooSt procedure on all 13 Matbench tasks using only composition; fold-local automatic selection.",
+  "prior_run": {
+    "known_results": "Earlier expt_gap baseline/tuned and v1 results, all 12 successful v2 task results, and the complete dielectric-only recovery result were known before this v3 rerun. The v2 dielectric full refit failed numerically; its fresh recovery used a normalized sigma floor and global gradient clipping chosen from training-only overflow diagnostics. v3 applies that same stability policy to all 13 tasks, with the floor applying only to robust regression losses and clipping/finite guards applying to every candidate including ordinary L1 and cross-entropy. This changes the objective/optimization and is not an algebraically equivalent repair. Candidate grids, seeds, splits, budgets and ensemble size are unchanged. All v3 searches and refits start afresh; report every v3 result regardless of improvement, never choose the better old/new score. This is an explicitly disclosed follow-up benchmark, not an untouched-test experiment.",
+    "reuse_policy": "Every fold starts fresh search and three fresh refits. No historical weights, selections, optimizer states or predictions enter this protocol."
+  },
+  "evidence": {
+    "original_paper": "https://arxiv.org/html/1910.00617v4",
+    "paper_methods": {
+      "epochs": 250,
+      "optimizer": "Adam",
+      "learning_rate": 0.0003,
+      "weight_decay": 1e-06,
+      "batch_size": 128,
+      "ensemble_members": 10,
+      "output_hidden_units_as_current_official_code": [
+        1024,
+        512,
+        256,
+        128,
+        64
+      ],
+      "architecture_rationale": "Authors deliberately overparameterized the model for the OQMD training dataset; these capacities were reused across the paper's tasks, not selected specifically for this Matbench split.",
+      "typographical_note": "The arXiv HTML Methods say 126 for the fourth hidden layer; current official implementation uses 128. Use the actual implementation."
+    },
+    "official_example": "https://github.com/CompRhys/aviary/blob/3f4db21c2b807ebe993f02d8ba13aafbdd7e07a1/examples/roost-example.py",
+    "official_model": "https://github.com/CompRhys/aviary/blob/3f4db21c2b807ebe993f02d8ba13aafbdd7e07a1/aviary/roost/model.py",
+    "official_notebook": "https://github.com/CompRhys/aviary/blob/3f4db21c2b807ebe993f02d8ba13aafbdd7e07a1/examples/notebooks/Roost.ipynb"
+  },
+  "fixed_model_settings": {
+    "elem_embedding": "matscholar200",
+    "elem_fea_len": 64,
+    "n_graph": 3,
+    "elem_heads": 3,
+    "elem_gate": [
+      256
+    ],
+    "elem_msg": [
+      256
+    ],
+    "cry_heads": 3,
+    "cry_gate": [
+      256
+    ],
+    "cry_msg": [
+      256
+    ],
+    "optimizer": "AdamW",
+    "optimizer_note": "Keep the current Aviary/issue optimizer across candidates; this is a tuned Aviary RooSt submission, not a claim of exact paper replication.",
+    "weight_decay": 1e-06,
+    "batch_size": 128,
+    "scheduler": "constant_learning_rate",
+    "no_external_supervised_pretraining": true,
+    "no_target_clipping": true
+  },
+  "candidates": [
+    {
+      "id": "small_robust",
+      "trunk_hidden": [
+        128,
+        128
+      ],
+      "out_hidden": [
+        64,
+        64
+      ],
+      "learning_rate": 0.0003,
+      "robust": true,
+      "embedding_trainable": true
+    },
+    {
+      "id": "large_robust",
+      "trunk_hidden": [
+        1024,
+        512
+      ],
+      "out_hidden": [
+        256,
+        128,
+        64
+      ],
+      "learning_rate": 0.0003,
+      "robust": true,
+      "embedding_trainable": true
+    },
+    {
+      "id": "large_low_lr",
+      "trunk_hidden": [
+        1024,
+        512
+      ],
+      "out_hidden": [
+        256,
+        128,
+        64
+      ],
+      "learning_rate": 0.0001,
+      "robust": true,
+      "embedding_trainable": true
+    },
+    {
+      "id": "large_high_lr",
+      "trunk_hidden": [
+        1024,
+        512
+      ],
+      "out_hidden": [
+        256,
+        128,
+        64
+      ],
+      "learning_rate": 0.001,
+      "robust": true,
+      "embedding_trainable": true
+    },
+    {
+      "id": "large_l1",
+      "trunk_hidden": [
+        1024,
+        512
+      ],
+      "out_hidden": [
+        256,
+        128,
+        64
+      ],
+      "learning_rate": 0.0003,
+      "robust": false,
+      "embedding_trainable": true
+    },
+    {
+      "id": "large_frozen_embedding",
+      "trunk_hidden": [
+        1024,
+        512
+      ],
+      "out_hidden": [
+        256,
+        128,
+        64
+      ],
+      "learning_rate": 0.0003,
+      "robust": true,
+      "embedding_trainable": false
+    }
+  ],
+  "selection": {
+    "outer_folds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "independent_selection_in_each_outer_fold": true,
+    "inner_split": {
+      "validation_fraction": 0.1,
+      "seed_rule": "42 + outer_fold",
+      "source": "official outer-training samples only"
+    },
+    "candidate_model_seed_rule": "1701 + 1000 * outer_fold",
+    "stage_one_epochs": 100,
+    "stage_one_promote": 2,
+    "stage_one_ranking": "lowest sample-weighted validation MAE observed in epochs 1 through 100; tie breaks by declared candidate order",
+    "stage_two_total_epochs": 250,
+    "stage_two_rule": "Continue only the two selected candidates, retaining optimizer, RNG, dataloader RNG and normalizer states from epoch 100. No additional candidates.",
+    "final_selection": "lowest sample-weighted validation MAE across all 250 epochs of the two finalists; deterministic candidate-order ties",
+    "selected_epoch": "earliest epoch attaining the selected candidate's best validation MAE",
+    "failed_candidate_policy": "Non-finite loss/predictions fail that candidate and are logged, never silently replaced by a different trial. A fold must have two successful stage-one candidates to proceed.",
+    "outer_test_access": "No outer test targets or scores enter fitting, hyperparameter selection or refitting; final scores only after all five ensembles for the task complete."
+  },
+  "refit": {
+    "training_samples": "all samples from the official outer-training fold, including the former inner-validation samples",
+    "fresh_initialization": true,
+    "normalizer": "fit anew on the entire outer-training fold",
+    "epochs": "the selected inner-validation best_epoch, fixed before refit",
+    "checkpoint": "final refit epoch, no validation-based selection during refit",
+    "ensemble_members": 3,
+    "seed_rule": "10001 + 1000 * outer_fold + member_seed_offset",
+    "member_seed_offsets": [
+      0,
+      101,
+      211
+    ],
+    "aggregation": "unweighted arithmetic mean of three predictions in the official target unit"
+  },
+  "final_evaluation": {
+    "when": "only after all five folds have selection, three full-training refits, and verified prediction IDs",
+    "checks": [
+      "test IDs match official order",
+      "all predictions finite",
+      "4764 official samples appear once across five test folds",
+      "Matbench validate returns no errors",
+      "saved result readback succeeds",
+      "current submission check passes"
+    ],
+    "report": "Report all five folds from the uniform v3 policy and all 13 tasks regardless of performance relative to prior results; disclose previous test-score exposure."
+  },
+  "budget": {
+    "search_epochs_per_outer_fold_upper_bound": 900,
+    "search_epochs_all_folds_upper_bound": 4500,
+    "refit_epochs_all_folds_upper_bound": 3750,
+    "total_epochs_upper_bound": 8250,
+    "timing_required_before_launch": "Run full-fold-0 data smoke with two epochs per candidate, promote two to three, and three short refits, without any outer-test scoring. Measure concurrently using declared CPU/GPU lanes; keep formal budget unchanged.",
+    "device_status": "cpu, 4 threads; fixed before training and matched by checkpoint verification; no automatic fallback or task-specific stability settings.",
+    "fallback": "No automatic budget, seed, ensemble-size, device or hyperparameter changes after launch. Record failures and stop the affected task; preserve other completed results."
+  },
+  "input_type": "structure",
+  "task_type": "regression",
+  "target": "n",
+  "unit": "unitless",
+  "n_samples": 4764,
+  "raw_dataset_sha256": "83befa09bc2ec2f4b6143afc413157827a90e5e2e42c1eb507ccfa01bf26a1d6",
+  "input_conversion": "Composition strings are parsed as elemental fractions. Structure inputs contribute element_composition only, without lattice, coordinates or structural neighbors. Preserve every official row and polymorph; do not deduplicate.",
+  "numerical_repair": {
+    "fix_id": "aviary_grouped_extrema_native_v1",
+    "changed_reductions": [
+      "amax",
+      "max",
+      "amin",
+      "min"
+    ],
+    "unchanged_reductions": "delegated to the original segments.scatter_reduce",
+    "implementation": "torch.Tensor.scatter_reduce(include_self=False)",
+    "upstream_inplace_compatibility": "clone extrema input without detach, preserving backward values before upstream gate -= group_max",
+    "torch_version": "2.12.0+cu126",
+    "scope": "process-local aviary.segments.scatter_reduce; restored on context exit",
+    "requires_new_protocol": true,
+    "adapter_sha256": "e9d04df10fae69a44ca46206d5aeb126234ed7260ad9c36f4c9c39182af8aabf",
+    "segments_source_sha256": "68471c0a049dd26364d9f50a97775a74958c562423afbe974fbf759966de26e7",
+    "original_scatter_source_sha256": "470d2681cf1725e0bbe90485a08a21c196f2afc757fb51d3ca75fbb3a0672539"
+  },
+  "numerical_repair_sha256": "b24ad9ffcc313526656d841c8a1ac6460a4d6390e5dd7ed155e210733edea64b",
+  "training_stability": {
+    "policy_id": "roost_all_tasks_sigma_floor_global_clip_v1",
+    "scope": "all 13 Matbench v0.1 tasks; all search and refit trials",
+    "robust_l1": {
+      "sigma_floor_normalized": 0.001,
+      "effective_log_std": "clamp_min(raw_log_std, log(sigma_floor_normalized))",
+      "formula": "mean(sqrt(2)*abs(mean-target)*exp(-effective_log_std)+effective_log_std)",
+      "below_floor_log_std_gradient": "zero; torch.clamp_min boundary convention",
+      "applies_to": "all robust regression candidates; ordinary L1 and classification CE objectives unchanged"
+    },
+    "gradient_clipping": {
+      "applies_to": "all candidates, including ordinary L1 and classification CE",
+      "norm_type": 2.0,
+      "max_norm": 1.0,
+      "norm_dtype": "float64",
+      "coefficient": "min(1, max_norm/(global_norm+epsilon))",
+      "epsilon": 1e-06,
+      "timing": "after backward and finite raw-gradient check; before optimizer.step"
+    },
+    "finite_guards": [
+      "output",
+      "loss",
+      "raw_gradients",
+      "parameters_before_step",
+      "optimizer_state_before_step",
+      "parameters_after_step",
+      "optimizer_state_after_step"
+    ],
+    "failure_policy": "stop trial; never skip batch or sanitize non-finite values",
+    "changes_objective_and_optimization": true,
+    "requires_fresh_five_fold_training": true,
+    "torch_version": "2.12.0+cu126",
+    "source_sha256": "909b91ce676ca2fb411bee122e3e221c46029600ffab81d74b7a4f52acf0fa4f"
+  },
+  "training_stability_sha256": "db7c64fc48520cbc6892dea83123e6beeda5599eec74f57c7467a2e8f66679ba",
+  "execution": {
+    "device": "cpu",
+    "threads": 4
+  },
+  "training_stability_disclosure": "The same sigma floor 1e-3 (normalized robust regression only), global L2 gradient clip 1.0 with FP64 norm (all candidates), and per-step finite guards apply to every task. L1 and cross-entropy objectives are unchanged; their optimization is clipped. This is a substantive declared training policy, not a rare-event-only correction."
+}

@@ -1,0 +1,1415 @@
+{
+  "issue": "https://github.com/materialsproject/matbench/issues/116",
+  "issue_relation": "Relates to #116",
+  "authors": "liuxiaotong (liuxiaotong15)",
+  "public_status": "local_unpublished_draft",
+  "prior_test_exposure": "Earlier expt_gap baseline/tuned and v1 results, all 12 successful v2 task results, and the complete dielectric-only recovery result were known before this v3 rerun. The v2 dielectric full refit failed numerically; its fresh recovery used a normalized sigma floor and global gradient clipping chosen from training-only overflow diagnostics. v3 applies that same stability policy to all 13 tasks, with the floor applying only to robust regression losses and clipping/finite guards applying to every candidate including ordinary L1 and cross-entropy. This changes the objective/optimization and is not an algebraically equivalent repair. Candidate grids, seeds, splits, budgets and ensemble size are unchanged. All v3 searches and refits start afresh; report every v3 result regardless of improvement, never choose the better old/new score. This is an explicitly disclosed follow-up benchmark, not an untouched-test experiment.",
+  "prior_experiments_sha256": "307bcc96e17dbad7582bccd0405350a28c892324f3a76975782b8c9d993da4c3",
+  "baseline_results_sha256": "22ac6cd70ef2c3e54fdc1ed290d6b6a934f2ff81e1674a395669a620e243039e",
+  "baseline_mean_fold_mae_eV": 0.4418407550093991,
+  "historical_tuned_gap_results_sha256": "eb1e696faac91916d19e0b4bcb9b4d0759d2c65d1b7e12dab010adc73bfa253a",
+  "historical_scores_policy": "Historical context only. Every current score comes from a new v3 task; no best-of-old-and-new selection or fallback is permitted.",
+  "new_v3_task_count": 13,
+  "reused_prior_task_count": 0,
+  "numerical_repair": {
+    "fix_id": "aviary_grouped_extrema_native_v1",
+    "changed_reductions": [
+      "amax",
+      "max",
+      "amin",
+      "min"
+    ],
+    "unchanged_reductions": "delegated to the original segments.scatter_reduce",
+    "implementation": "torch.Tensor.scatter_reduce(include_self=False)",
+    "upstream_inplace_compatibility": "clone extrema input without detach, preserving backward values before upstream gate -= group_max",
+    "torch_version": "2.12.0+cu126",
+    "scope": "process-local aviary.segments.scatter_reduce; restored on context exit",
+    "requires_new_protocol": true,
+    "adapter_sha256": "e9d04df10fae69a44ca46206d5aeb126234ed7260ad9c36f4c9c39182af8aabf",
+    "segments_source_sha256": "68471c0a049dd26364d9f50a97775a74958c562423afbe974fbf759966de26e7",
+    "original_scatter_source_sha256": "470d2681cf1725e0bbe90485a08a21c196f2afc757fb51d3ca75fbb3a0672539"
+  },
+  "numerical_repair_sha256": "b24ad9ffcc313526656d841c8a1ac6460a4d6390e5dd7ed155e210733edea64b",
+  "training_stability": {
+    "policy_id": "roost_all_tasks_sigma_floor_global_clip_v1",
+    "scope": "all 13 Matbench v0.1 tasks; all search and refit trials",
+    "robust_l1": {
+      "sigma_floor_normalized": 0.001,
+      "effective_log_std": "clamp_min(raw_log_std, log(sigma_floor_normalized))",
+      "formula": "mean(sqrt(2)*abs(mean-target)*exp(-effective_log_std)+effective_log_std)",
+      "below_floor_log_std_gradient": "zero; torch.clamp_min boundary convention",
+      "applies_to": "all robust regression candidates; ordinary L1 and classification CE objectives unchanged"
+    },
+    "gradient_clipping": {
+      "applies_to": "all candidates, including ordinary L1 and classification CE",
+      "norm_type": 2.0,
+      "max_norm": 1.0,
+      "norm_dtype": "float64",
+      "coefficient": "min(1, max_norm/(global_norm+epsilon))",
+      "epsilon": 1e-06,
+      "timing": "after backward and finite raw-gradient check; before optimizer.step"
+    },
+    "finite_guards": [
+      "output",
+      "loss",
+      "raw_gradients",
+      "parameters_before_step",
+      "optimizer_state_before_step",
+      "parameters_after_step",
+      "optimizer_state_after_step"
+    ],
+    "failure_policy": "stop trial; never skip batch or sanitize non-finite values",
+    "changes_objective_and_optimization": true,
+    "requires_fresh_five_fold_training": true,
+    "torch_version": "2.12.0+cu126",
+    "source_sha256": "909b91ce676ca2fb411bee122e3e221c46029600ffab81d74b7a4f52acf0fa4f"
+  },
+  "training_stability_sha256": "db7c64fc48520cbc6892dea83123e6beeda5599eec74f57c7467a2e8f66679ba",
+  "uniform_training_stability": true,
+  "input_policy": "Elemental composition only, including structure-input tasks; no coordinates or lattice features.",
+  "classification_policy": "Three-member mean P(True), probability ROC AUC, no saved hard-label substitution.",
+  "models_included": false,
+  "original_run_paths": {
+    "schema_version": 1,
+    "input_fingerprint": "d4b85d69418afcd199669d41a2dc0199eafde85f0e999901cd0586fc1fe3c8b2",
+    "manifest_sha256": "64bf111b588f6074a24c98127b1e1e105e0fa361318a6f4797895fa3e3db69a6",
+    "tasks": {
+      "matbench_expt_gap": {
+        "checks_passed": true,
+        "new_v3_training": true,
+        "reused_existing_result": false,
+        "source_run_directory": "/home/p16/Documents/Codex/2026-11-20/kan/work/runs/roost_all_tasks_v3/matbench_expt_gap",
+        "protocol_version": 5,
+        "numerical_repair": {
+          "fix_id": "aviary_grouped_extrema_native_v1",
+          "changed_reductions": [
+            "amax",
+            "max",
+            "amin",
+            "min"
+          ],
+          "unchanged_reductions": "delegated to the original segments.scatter_reduce",
+          "implementation": "torch.Tensor.scatter_reduce(include_self=False)",
+          "upstream_inplace_compatibility": "clone extrema input without detach, preserving backward values before upstream gate -= group_max",
+          "torch_version": "2.12.0+cu126",
+          "scope": "process-local aviary.segments.scatter_reduce; restored on context exit",
+          "requires_new_protocol": true,
+          "adapter_sha256": "e9d04df10fae69a44ca46206d5aeb126234ed7260ad9c36f4c9c39182af8aabf",
+          "segments_source_sha256": "68471c0a049dd26364d9f50a97775a74958c562423afbe974fbf759966de26e7",
+          "original_scatter_source_sha256": "470d2681cf1725e0bbe90485a08a21c196f2afc757fb51d3ca75fbb3a0672539"
+        },
+        "numerical_repair_sha256": "b24ad9ffcc313526656d841c8a1ac6460a4d6390e5dd7ed155e210733edea64b",
+        "training_stability": {
+          "policy_id": "roost_all_tasks_sigma_floor_global_clip_v1",
+          "scope": "all 13 Matbench v0.1 tasks; all search and refit trials",
+          "robust_l1": {
+            "sigma_floor_normalized": 0.001,
+            "effective_log_std": "clamp_min(raw_log_std, log(sigma_floor_normalized))",
+            "formula": "mean(sqrt(2)*abs(mean-target)*exp(-effective_log_std)+effective_log_std)",
+            "below_floor_log_std_gradient": "zero; torch.clamp_min boundary convention",
+            "applies_to": "all robust regression candidates; ordinary L1 and classification CE objectives unchanged"
+          },
+          "gradient_clipping": {
+            "applies_to": "all candidates, including ordinary L1 and classification CE",
+            "norm_type": 2.0,
+            "max_norm": 1.0,
+            "norm_dtype": "float64",
+            "coefficient": "min(1, max_norm/(global_norm+epsilon))",
+            "epsilon": 1e-06,
+            "timing": "after backward and finite raw-gradient check; before optimizer.step"
+          },
+          "finite_guards": [
+            "output",
+            "loss",
+            "raw_gradients",
+            "parameters_before_step",
+            "optimizer_state_before_step",
+            "parameters_after_step",
+            "optimizer_state_after_step"
+          ],
+          "failure_policy": "stop trial; never skip batch or sanitize non-finite values",
+          "changes_objective_and_optimization": true,
+          "requires_fresh_five_fold_training": true,
+          "torch_version": "2.12.0+cu126",
+          "source_sha256": "909b91ce676ca2fb411bee122e3e221c46029600ffab81d74b7a4f52acf0fa4f"
+        },
+        "training_stability_sha256": "db7c64fc48520cbc6892dea83123e6beeda5599eec74f57c7467a2e8f66679ba",
+        "results_sha256": "45da6efbcfce4e21a6e0de122674bce3f79c1cfc1ee0f608b1cc4e3c336fb991",
+        "verification_sha256": "f0eb728f0206488bc083938e6791a50de38bb4b672e5fbf73ffd8845f0a93c74",
+        "protocol_sha256": "4af7712f6d5deb8c2b8f3fe74d7c9939733c2d032a5297bbdfdb50af92b91f5f",
+        "runner_sha256": "b34735bdeada6da7a06d6226e46809aac2c132fd5ff92c7a3decf56b74e9a3d5",
+        "plan_file_sha256": "6b1d0693c47ea7c7d7815d5b839cf81a225125f04a1bf2f3db0270ccc87fe4ac",
+        "declared_plan_sha256": "8a7936d9c6675d4266a8e5676ce205d6c80579310ea26cfe1cbfe58e16ba3e97",
+        "test_samples": 4604,
+        "input_type": "composition",
+        "task_type": "regression",
+        "unit": "eV",
+        "scores": {
+          "mae": {
+            "mean": 0.3901246118413441,
+            "max": 0.45476583860984454,
+            "min": 0.3661054189688918,
+            "std": 0.033223771854184396
+          },
+          "rmse": {
+            "mean": 0.8749944845679039,
+            "max": 0.9285202206936728,
+            "min": 0.8401391078449998,
+            "std": 0.030018387896141172
+          },
+          "mape": {
+            "mean": 0.377081501056752,
+            "max": 0.3901725708731601,
+            "min": 0.3666286552711723,
+            "std": 0.0082352645247215
+          },
+          "max_error": {
+            "mean": 6.776857726573944,
+            "max": 9.178401871522269,
+            "min": 5.564547189076742,
+            "std": 1.274005998607195
+          }
+        },
+        "raw_dataset_sha256": "783e7d1461eb83b00b2f2942da4b95fda5e58a0d1ae26b581c24cf8a82ca75b2"
+      },
+      "matbench_steels": {
+        "checks_passed": true,
+        "new_v3_training": true,
+        "reused_existing_result": false,
+        "source_run_directory": "/home/p16/Documents/Codex/2026-11-20/kan/work/runs/roost_all_tasks_v3/matbench_steels",
+        "protocol_version": 5,
+        "numerical_repair": {
+          "fix_id": "aviary_grouped_extrema_native_v1",
+          "changed_reductions": [
+            "amax",
+            "max",
+            "amin",
+            "min"
+          ],
+          "unchanged_reductions": "delegated to the original segments.scatter_reduce",
+          "implementation": "torch.Tensor.scatter_reduce(include_self=False)",
+          "upstream_inplace_compatibility": "clone extrema input without detach, preserving backward values before upstream gate -= group_max",
+          "torch_version": "2.12.0+cu126",
+          "scope": "process-local aviary.segments.scatter_reduce; restored on context exit",
+          "requires_new_protocol": true,
+          "adapter_sha256": "e9d04df10fae69a44ca46206d5aeb126234ed7260ad9c36f4c9c39182af8aabf",
+          "segments_source_sha256": "68471c0a049dd26364d9f50a97775a74958c562423afbe974fbf759966de26e7",
+          "original_scatter_source_sha256": "470d2681cf1725e0bbe90485a08a21c196f2afc757fb51d3ca75fbb3a0672539"
+        },
+        "numerical_repair_sha256": "b24ad9ffcc313526656d841c8a1ac6460a4d6390e5dd7ed155e210733edea64b",
+        "training_stability": {
+          "policy_id": "roost_all_tasks_sigma_floor_global_clip_v1",
+          "scope": "all 13 Matbench v0.1 tasks; all search and refit trials",
+          "robust_l1": {
+            "sigma_floor_normalized": 0.001,
+            "effective_log_std": "clamp_min(raw_log_std, log(sigma_floor_normalized))",
+            "formula": "mean(sqrt(2)*abs(mean-target)*exp(-effective_log_std)+effective_log_std)",
+            "below_floor_log_std_gradient": "zero; torch.clamp_min boundary convention",
+            "applies_to": "all robust regression candidates; ordinary L1 and classification CE objectives unchanged"
+          },
+          "gradient_clipping": {
+            "applies_to": "all candidates, including ordinary L1 and classification CE",
+            "norm_type": 2.0,
+            "max_norm": 1.0,
+            "norm_dtype": "float64",
+            "coefficient": "min(1, max_norm/(global_norm+epsilon))",
+            "epsilon": 1e-06,
+            "timing": "after backward and finite raw-gradient check; before optimizer.step"
+          },
+          "finite_guards": [
+            "output",
+            "loss",
+            "raw_gradients",
+            "parameters_before_step",
+            "optimizer_state_before_step",
+            "parameters_after_step",
+            "optimizer_state_after_step"
+          ],
+          "failure_policy": "stop trial; never skip batch or sanitize non-finite values",
+          "changes_objective_and_optimization": true,
+          "requires_fresh_five_fold_training": true,
+          "torch_version": "2.12.0+cu126",
+          "source_sha256": "909b91ce676ca2fb411bee122e3e221c46029600ffab81d74b7a4f52acf0fa4f"
+        },
+        "training_stability_sha256": "db7c64fc48520cbc6892dea83123e6beeda5599eec74f57c7467a2e8f66679ba",
+        "results_sha256": "6e526fe73a6e2d5bbeb4ecf42b4ca93cfcfae2ef2fbc5605e2df423d2dcc32e9",
+        "verification_sha256": "6f607f230773829d9b18cdda76bb7e0836435b2edab02c29eeef77f112712e43",
+        "protocol_sha256": "c4483eec6f6ab7b7375deead755801dca4141aed110405790ae5a96217ca2d36",
+        "runner_sha256": "b34735bdeada6da7a06d6226e46809aac2c132fd5ff92c7a3decf56b74e9a3d5",
+        "plan_file_sha256": "bafe079f4414727ce48f3162088a3c80c4da0718447d70a7eb3c3412f97a0db5",
+        "declared_plan_sha256": "5cc34db2f7537c21d32a4c3229172954ec25d579b458cf0ec1996ad1b7756627",
+        "test_samples": 312,
+        "input_type": "composition",
+        "task_type": "regression",
+        "unit": "MPa",
+        "scores": {
+          "mae": {
+            "mean": 106.26918045192392,
+            "max": 142.6104914183258,
+            "min": 69.46687102141203,
+            "std": 23.978586294264996
+          },
+          "rmse": {
+            "mean": 157.2205923308763,
+            "max": 221.58506231724095,
+            "min": 94.95893573586822,
+            "std": 41.92817629299103
+          },
+          "mape": {
+            "mean": 0.07573927092882343,
+            "max": 0.09853383388600978,
+            "min": 0.04967535727655124,
+            "std": 0.016551834109953943
+          },
+          "max_error": {
+            "mean": 620.1544384765624,
+            "max": 1024.042635091146,
+            "min": 350.28168131510415,
+            "std": 244.41607577389888
+          }
+        },
+        "raw_dataset_sha256": "473bc4957b2ea5e6465aef84bc29bb48ac34db27d69ea4ec5f508745c6fae252"
+      },
+      "matbench_jdft2d": {
+        "checks_passed": true,
+        "new_v3_training": true,
+        "reused_existing_result": false,
+        "source_run_directory": "/home/p16/Documents/Codex/2026-11-20/kan/work/runs/roost_all_tasks_v3/matbench_jdft2d",
+        "protocol_version": 5,
+        "numerical_repair": {
+          "fix_id": "aviary_grouped_extrema_native_v1",
+          "changed_reductions": [
+            "amax",
+            "max",
+            "amin",
+            "min"
+          ],
+          "unchanged_reductions": "delegated to the original segments.scatter_reduce",
+          "implementation": "torch.Tensor.scatter_reduce(include_self=False)",
+          "upstream_inplace_compatibility": "clone extrema input without detach, preserving backward values before upstream gate -= group_max",
+          "torch_version": "2.12.0+cu126",
+          "scope": "process-local aviary.segments.scatter_reduce; restored on context exit",
+          "requires_new_protocol": true,
+          "adapter_sha256": "e9d04df10fae69a44ca46206d5aeb126234ed7260ad9c36f4c9c39182af8aabf",
+          "segments_source_sha256": "68471c0a049dd26364d9f50a97775a74958c562423afbe974fbf759966de26e7",
+          "original_scatter_source_sha256": "470d2681cf1725e0bbe90485a08a21c196f2afc757fb51d3ca75fbb3a0672539"
+        },
+        "numerical_repair_sha256": "b24ad9ffcc313526656d841c8a1ac6460a4d6390e5dd7ed155e210733edea64b",
+        "training_stability": {
+          "policy_id": "roost_all_tasks_sigma_floor_global_clip_v1",
+          "scope": "all 13 Matbench v0.1 tasks; all search and refit trials",
+          "robust_l1": {
+            "sigma_floor_normalized": 0.001,
+            "effective_log_std": "clamp_min(raw_log_std, log(sigma_floor_normalized))",
+            "formula": "mean(sqrt(2)*abs(mean-target)*exp(-effective_log_std)+effective_log_std)",
+            "below_floor_log_std_gradient": "zero; torch.clamp_min boundary convention",
+            "applies_to": "all robust regression candidates; ordinary L1 and classification CE objectives unchanged"
+          },
+          "gradient_clipping": {
+            "applies_to": "all candidates, including ordinary L1 and classification CE",
+            "norm_type": 2.0,
+            "max_norm": 1.0,
+            "norm_dtype": "float64",
+            "coefficient": "min(1, max_norm/(global_norm+epsilon))",
+            "epsilon": 1e-06,
+            "timing": "after backward and finite raw-gradient check; before optimizer.step"
+          },
+          "finite_guards": [
+            "output",
+            "loss",
+            "raw_gradients",
+            "parameters_before_step",
+            "optimizer_state_before_step",
+            "parameters_after_step",
+            "optimizer_state_after_step"
+          ],
+          "failure_policy": "stop trial; never skip batch or sanitize non-finite values",
+          "changes_objective_and_optimization": true,
+          "requires_fresh_five_fold_training": true,
+          "torch_version": "2.12.0+cu126",
+          "source_sha256": "909b91ce676ca2fb411bee122e3e221c46029600ffab81d74b7a4f52acf0fa4f"
+        },
+        "training_stability_sha256": "db7c64fc48520cbc6892dea83123e6beeda5599eec74f57c7467a2e8f66679ba",
+        "results_sha256": "e36fe92bae3e950ade80445aedcb9ce48a261c6503bf215391ed8722d2b04e5f",
+        "verification_sha256": "db3d43fb1f58b66646ca5680f5adeb7b4240b35f82224e46b0313103281c7570",
+        "protocol_sha256": "a887644f748957319848fd798353eb964edbca35e2fa41df214b522a6f43d967",
+        "runner_sha256": "b34735bdeada6da7a06d6226e46809aac2c132fd5ff92c7a3decf56b74e9a3d5",
+        "plan_file_sha256": "71c224082a46a11f355d8fed3a4a24c72b2c4f1746becc7d156546f7b11a1958",
+        "declared_plan_sha256": "6253cf503a1a06541ea26af279bb05ca2c2c31194f8237e64a8c84d1eb899e5e",
+        "test_samples": 636,
+        "input_type": "structure",
+        "task_type": "regression",
+        "unit": "meV/atom",
+        "scores": {
+          "mae": {
+            "mean": 50.45036517017363,
+            "max": 63.71684830151418,
+            "min": 35.18405869502467,
+            "std": 12.5306814298369
+          },
+          "rmse": {
+            "mean": 126.16181836896342,
+            "max": 176.3806311044121,
+            "min": 63.48776487439603,
+            "std": 51.31245441032509
+          },
+          "mape": {
+            "mean": 4.45696797658631,
+            "max": 20.147200194344794,
+            "min": 0.3078055696492277,
+            "std": 7.846565198434754
+          },
+          "max_error": {
+            "mean": 853.4603609042503,
+            "max": 1550.202195626395,
+            "min": 259.59273570963546,
+            "std": 486.1178245746238
+          }
+        },
+        "raw_dataset_sha256": "26057dc4524e193e32abffb296ce819b58b6e11d1278cae329a2f97817a4eddf"
+      },
+      "matbench_phonons": {
+        "checks_passed": true,
+        "new_v3_training": true,
+        "reused_existing_result": false,
+        "source_run_directory": "/home/p16/Documents/Codex/2026-11-20/kan/work/runs/roost_all_tasks_v3/matbench_phonons",
+        "protocol_version": 5,
+        "numerical_repair": {
+          "fix_id": "aviary_grouped_extrema_native_v1",
+          "changed_reductions": [
+            "amax",
+            "max",
+            "amin",
+            "min"
+          ],
+          "unchanged_reductions": "delegated to the original segments.scatter_reduce",
+          "implementation": "torch.Tensor.scatter_reduce(include_self=False)",
+          "upstream_inplace_compatibility": "clone extrema input without detach, preserving backward values before upstream gate -= group_max",
+          "torch_version": "2.12.0+cu126",
+          "scope": "process-local aviary.segments.scatter_reduce; restored on context exit",
+          "requires_new_protocol": true,
+          "adapter_sha256": "e9d04df10fae69a44ca46206d5aeb126234ed7260ad9c36f4c9c39182af8aabf",
+          "segments_source_sha256": "68471c0a049dd26364d9f50a97775a74958c562423afbe974fbf759966de26e7",
+          "original_scatter_source_sha256": "470d2681cf1725e0bbe90485a08a21c196f2afc757fb51d3ca75fbb3a0672539"
+        },
+        "numerical_repair_sha256": "b24ad9ffcc313526656d841c8a1ac6460a4d6390e5dd7ed155e210733edea64b",
+        "training_stability": {
+          "policy_id": "roost_all_tasks_sigma_floor_global_clip_v1",
+          "scope": "all 13 Matbench v0.1 tasks; all search and refit trials",
+          "robust_l1": {
+            "sigma_floor_normalized": 0.001,
+            "effective_log_std": "clamp_min(raw_log_std, log(sigma_floor_normalized))",
+            "formula": "mean(sqrt(2)*abs(mean-target)*exp(-effective_log_std)+effective_log_std)",
+            "below_floor_log_std_gradient": "zero; torch.clamp_min boundary convention",
+            "applies_to": "all robust regression candidates; ordinary L1 and classification CE objectives unchanged"
+          },
+          "gradient_clipping": {
+            "applies_to": "all candidates, including ordinary L1 and classification CE",
+            "norm_type": 2.0,
+            "max_norm": 1.0,
+            "norm_dtype": "float64",
+            "coefficient": "min(1, max_norm/(global_norm+epsilon))",
+            "epsilon": 1e-06,
+            "timing": "after backward and finite raw-gradient check; before optimizer.step"
+          },
+          "finite_guards": [
+            "output",
+            "loss",
+            "raw_gradients",
+            "parameters_before_step",
+            "optimizer_state_before_step",
+            "parameters_after_step",
+            "optimizer_state_after_step"
+          ],
+          "failure_policy": "stop trial; never skip batch or sanitize non-finite values",
+          "changes_objective_and_optimization": true,
+          "requires_fresh_five_fold_training": true,
+          "torch_version": "2.12.0+cu126",
+          "source_sha256": "909b91ce676ca2fb411bee122e3e221c46029600ffab81d74b7a4f52acf0fa4f"
+        },
+        "training_stability_sha256": "db7c64fc48520cbc6892dea83123e6beeda5599eec74f57c7467a2e8f66679ba",
+        "results_sha256": "53c91f96373d59161fa2146b67becd3a6ca1b3502398bc091b32e264a96e19df",
+        "verification_sha256": "0be2b4786d050090b9cf5aa0dd31b840fa0816587297a5bef609eb6ad25593ca",
+        "protocol_sha256": "8e3b5fde806ef1cedc242519151216e40ef870b91e36a80dcc761cef5f254970",
+        "runner_sha256": "b34735bdeada6da7a06d6226e46809aac2c132fd5ff92c7a3decf56b74e9a3d5",
+        "plan_file_sha256": "d615e92056283ce5d6c6c2dd6158232fa2a47b50414dfd7c1937a764a781cf5b",
+        "declared_plan_sha256": "ba4ee10ba8f403a21fda641ee28871faff40d3876fd89383053095805129ed7e",
+        "test_samples": 1265,
+        "input_type": "structure",
+        "task_type": "regression",
+        "unit": "cm^-1",
+        "scores": {
+          "mae": {
+            "mean": 53.43251526769543,
+            "max": 75.98371621802231,
+            "min": 39.93347637349208,
+            "std": 12.084732309701522
+          },
+          "rmse": {
+            "mean": 116.85991435070821,
+            "max": 183.4150705967865,
+            "min": 71.7901298488094,
+            "std": 36.49431248696642
+          },
+          "mape": {
+            "mean": 0.09629104116723676,
+            "max": 0.11284104731397276,
+            "min": 0.08357232188572541,
+            "std": 0.011196382120915721
+          },
+          "max_error": {
+            "mean": 1078.7802628289464,
+            "max": 1376.8005112498872,
+            "min": 723.6092738596335,
+            "std": 223.47685010149542
+          }
+        },
+        "raw_dataset_sha256": "4db551f21ec5f577e6202725f10e34dfc509aa7df3a6bdaac497da7f6dbbb9b3"
+      },
+      "matbench_expt_is_metal": {
+        "checks_passed": true,
+        "new_v3_training": true,
+        "reused_existing_result": false,
+        "source_run_directory": "/home/p16/Documents/Codex/2026-11-20/kan/work/runs/roost_all_tasks_v3/matbench_expt_is_metal",
+        "protocol_version": 5,
+        "numerical_repair": {
+          "fix_id": "aviary_grouped_extrema_native_v1",
+          "changed_reductions": [
+            "amax",
+            "max",
+            "amin",
+            "min"
+          ],
+          "unchanged_reductions": "delegated to the original segments.scatter_reduce",
+          "implementation": "torch.Tensor.scatter_reduce(include_self=False)",
+          "upstream_inplace_compatibility": "clone extrema input without detach, preserving backward values before upstream gate -= group_max",
+          "torch_version": "2.12.0+cu126",
+          "scope": "process-local aviary.segments.scatter_reduce; restored on context exit",
+          "requires_new_protocol": true,
+          "adapter_sha256": "e9d04df10fae69a44ca46206d5aeb126234ed7260ad9c36f4c9c39182af8aabf",
+          "segments_source_sha256": "68471c0a049dd26364d9f50a97775a74958c562423afbe974fbf759966de26e7",
+          "original_scatter_source_sha256": "470d2681cf1725e0bbe90485a08a21c196f2afc757fb51d3ca75fbb3a0672539"
+        },
+        "numerical_repair_sha256": "b24ad9ffcc313526656d841c8a1ac6460a4d6390e5dd7ed155e210733edea64b",
+        "training_stability": {
+          "policy_id": "roost_all_tasks_sigma_floor_global_clip_v1",
+          "scope": "all 13 Matbench v0.1 tasks; all search and refit trials",
+          "robust_l1": {
+            "sigma_floor_normalized": 0.001,
+            "effective_log_std": "clamp_min(raw_log_std, log(sigma_floor_normalized))",
+            "formula": "mean(sqrt(2)*abs(mean-target)*exp(-effective_log_std)+effective_log_std)",
+            "below_floor_log_std_gradient": "zero; torch.clamp_min boundary convention",
+            "applies_to": "all robust regression candidates; ordinary L1 and classification CE objectives unchanged"
+          },
+          "gradient_clipping": {
+            "applies_to": "all candidates, including ordinary L1 and classification CE",
+            "norm_type": 2.0,
+            "max_norm": 1.0,
+            "norm_dtype": "float64",
+            "coefficient": "min(1, max_norm/(global_norm+epsilon))",
+            "epsilon": 1e-06,
+            "timing": "after backward and finite raw-gradient check; before optimizer.step"
+          },
+          "finite_guards": [
+            "output",
+            "loss",
+            "raw_gradients",
+            "parameters_before_step",
+            "optimizer_state_before_step",
+            "parameters_after_step",
+            "optimizer_state_after_step"
+          ],
+          "failure_policy": "stop trial; never skip batch or sanitize non-finite values",
+          "changes_objective_and_optimization": true,
+          "requires_fresh_five_fold_training": true,
+          "torch_version": "2.12.0+cu126",
+          "source_sha256": "909b91ce676ca2fb411bee122e3e221c46029600ffab81d74b7a4f52acf0fa4f"
+        },
+        "training_stability_sha256": "db7c64fc48520cbc6892dea83123e6beeda5599eec74f57c7467a2e8f66679ba",
+        "results_sha256": "cbe9799cfba5ddce3c3008b5dc6197e16a4a75877e3946b4fe13c6d21a6a72b5",
+        "verification_sha256": "b9f796f46a9be500bec993ddc5758b6d5ddbceff14a23c4ad6b31b50f57e8fc5",
+        "protocol_sha256": "cf69c3e0f72873fd5246a0754977a7392d0945f4731eeb71ec9c10088f4c02a0",
+        "runner_sha256": "b34735bdeada6da7a06d6226e46809aac2c132fd5ff92c7a3decf56b74e9a3d5",
+        "plan_file_sha256": "d720f6d872f968806bb9bfcbc47abdccc84b0dcb198e077223f36196982d3c06",
+        "declared_plan_sha256": "a821feefbca92a8463b7263e5e1449c428ac9f36f426670ed94a78624e48fafe",
+        "test_samples": 4921,
+        "input_type": "composition",
+        "task_type": "classification",
+        "unit": null,
+        "scores": {
+          "accuracy": {
+            "mean": 0.9063193842598324,
+            "max": 0.9126016260162602,
+            "min": 0.9014227642276422,
+            "std": 0.00394143135556244
+          },
+          "balanced_accuracy": {
+            "mean": 0.9062605625543009,
+            "max": 0.9124927703875072,
+            "min": 0.9013756919771958,
+            "std": 0.003926471033240194
+          },
+          "f1": {
+            "mean": 0.9045436857046052,
+            "max": 0.909853249475891,
+            "min": 0.8998968008255934,
+            "std": 0.0037189067565455885
+          },
+          "rocauc": {
+            "mean": 0.9634147582200505,
+            "max": 0.9678504580423328,
+            "min": 0.9585929108485499,
+            "std": 0.0037525140155869807
+          }
+        },
+        "raw_dataset_sha256": "8f2a4f9bacdcbc5c2c73615629ee7986f09d39bed40ba7db52b61b2889730887"
+      },
+      "matbench_glass": {
+        "checks_passed": true,
+        "new_v3_training": true,
+        "reused_existing_result": false,
+        "source_run_directory": "/home/p16/Documents/Codex/2026-11-20/kan/work/runs/roost_all_tasks_v3/matbench_glass",
+        "protocol_version": 5,
+        "numerical_repair": {
+          "fix_id": "aviary_grouped_extrema_native_v1",
+          "changed_reductions": [
+            "amax",
+            "max",
+            "amin",
+            "min"
+          ],
+          "unchanged_reductions": "delegated to the original segments.scatter_reduce",
+          "implementation": "torch.Tensor.scatter_reduce(include_self=False)",
+          "upstream_inplace_compatibility": "clone extrema input without detach, preserving backward values before upstream gate -= group_max",
+          "torch_version": "2.12.0+cu126",
+          "scope": "process-local aviary.segments.scatter_reduce; restored on context exit",
+          "requires_new_protocol": true,
+          "adapter_sha256": "e9d04df10fae69a44ca46206d5aeb126234ed7260ad9c36f4c9c39182af8aabf",
+          "segments_source_sha256": "68471c0a049dd26364d9f50a97775a74958c562423afbe974fbf759966de26e7",
+          "original_scatter_source_sha256": "470d2681cf1725e0bbe90485a08a21c196f2afc757fb51d3ca75fbb3a0672539"
+        },
+        "numerical_repair_sha256": "b24ad9ffcc313526656d841c8a1ac6460a4d6390e5dd7ed155e210733edea64b",
+        "training_stability": {
+          "policy_id": "roost_all_tasks_sigma_floor_global_clip_v1",
+          "scope": "all 13 Matbench v0.1 tasks; all search and refit trials",
+          "robust_l1": {
+            "sigma_floor_normalized": 0.001,
+            "effective_log_std": "clamp_min(raw_log_std, log(sigma_floor_normalized))",
+            "formula": "mean(sqrt(2)*abs(mean-target)*exp(-effective_log_std)+effective_log_std)",
+            "below_floor_log_std_gradient": "zero; torch.clamp_min boundary convention",
+            "applies_to": "all robust regression candidates; ordinary L1 and classification CE objectives unchanged"
+          },
+          "gradient_clipping": {
+            "applies_to": "all candidates, including ordinary L1 and classification CE",
+            "norm_type": 2.0,
+            "max_norm": 1.0,
+            "norm_dtype": "float64",
+            "coefficient": "min(1, max_norm/(global_norm+epsilon))",
+            "epsilon": 1e-06,
+            "timing": "after backward and finite raw-gradient check; before optimizer.step"
+          },
+          "finite_guards": [
+            "output",
+            "loss",
+            "raw_gradients",
+            "parameters_before_step",
+            "optimizer_state_before_step",
+            "parameters_after_step",
+            "optimizer_state_after_step"
+          ],
+          "failure_policy": "stop trial; never skip batch or sanitize non-finite values",
+          "changes_objective_and_optimization": true,
+          "requires_fresh_five_fold_training": true,
+          "torch_version": "2.12.0+cu126",
+          "source_sha256": "909b91ce676ca2fb411bee122e3e221c46029600ffab81d74b7a4f52acf0fa4f"
+        },
+        "training_stability_sha256": "db7c64fc48520cbc6892dea83123e6beeda5599eec74f57c7467a2e8f66679ba",
+        "results_sha256": "befea4293c278f4e0660b3df5376548aa4d4c1a33f7b3dd1faa77355d6422370",
+        "verification_sha256": "ba20e30fcdde2d6399b58a716634b41da6b471461ed47ba390b25e2e189a3c5e",
+        "protocol_sha256": "d3e53d1b2e98bb244d3b4e243bcbd0e8318e407be24a1fa3003b8e8785838d6a",
+        "runner_sha256": "b34735bdeada6da7a06d6226e46809aac2c132fd5ff92c7a3decf56b74e9a3d5",
+        "plan_file_sha256": "246120d32dc180f95d4c34eebd8599f9e8c142496a87becb9e97ca7d44d1366f",
+        "declared_plan_sha256": "8a68a9c7aa834777e040ac67f2400d8ec09007870c7424dfe04e241a078c711c",
+        "test_samples": 5680,
+        "input_type": "composition",
+        "task_type": "classification",
+        "unit": null,
+        "scores": {
+          "accuracy": {
+            "mean": 0.8783450704225352,
+            "max": 0.8926056338028169,
+            "min": 0.8644366197183099,
+            "std": 0.01125108824554258
+          },
+          "balanced_accuracy": {
+            "mean": 0.8356986550057816,
+            "max": 0.8541975043596495,
+            "min": 0.8208683141056787,
+            "std": 0.011916792713040079
+          },
+          "f1": {
+            "mean": 0.9162495846088905,
+            "max": 0.9259708737864077,
+            "min": 0.9064398541919806,
+            "std": 0.00799327159481306
+          },
+          "rocauc": {
+            "mean": 0.9337016907530234,
+            "max": 0.9541963744289141,
+            "min": 0.9130876110627751,
+            "std": 0.014275817039488228
+          }
+        },
+        "raw_dataset_sha256": "36beb654e2a463ee2a6572105bea0ca2961eee7c7b26a25377bff2c3b338e53a"
+      },
+      "matbench_dielectric": {
+        "checks_passed": true,
+        "new_v3_training": true,
+        "reused_existing_result": false,
+        "source_run_directory": "/home/p16/Documents/Codex/2026-11-20/kan/work/runs/roost_all_tasks_v3/matbench_dielectric",
+        "protocol_version": 5,
+        "numerical_repair": {
+          "fix_id": "aviary_grouped_extrema_native_v1",
+          "changed_reductions": [
+            "amax",
+            "max",
+            "amin",
+            "min"
+          ],
+          "unchanged_reductions": "delegated to the original segments.scatter_reduce",
+          "implementation": "torch.Tensor.scatter_reduce(include_self=False)",
+          "upstream_inplace_compatibility": "clone extrema input without detach, preserving backward values before upstream gate -= group_max",
+          "torch_version": "2.12.0+cu126",
+          "scope": "process-local aviary.segments.scatter_reduce; restored on context exit",
+          "requires_new_protocol": true,
+          "adapter_sha256": "e9d04df10fae69a44ca46206d5aeb126234ed7260ad9c36f4c9c39182af8aabf",
+          "segments_source_sha256": "68471c0a049dd26364d9f50a97775a74958c562423afbe974fbf759966de26e7",
+          "original_scatter_source_sha256": "470d2681cf1725e0bbe90485a08a21c196f2afc757fb51d3ca75fbb3a0672539"
+        },
+        "numerical_repair_sha256": "b24ad9ffcc313526656d841c8a1ac6460a4d6390e5dd7ed155e210733edea64b",
+        "training_stability": {
+          "policy_id": "roost_all_tasks_sigma_floor_global_clip_v1",
+          "scope": "all 13 Matbench v0.1 tasks; all search and refit trials",
+          "robust_l1": {
+            "sigma_floor_normalized": 0.001,
+            "effective_log_std": "clamp_min(raw_log_std, log(sigma_floor_normalized))",
+            "formula": "mean(sqrt(2)*abs(mean-target)*exp(-effective_log_std)+effective_log_std)",
+            "below_floor_log_std_gradient": "zero; torch.clamp_min boundary convention",
+            "applies_to": "all robust regression candidates; ordinary L1 and classification CE objectives unchanged"
+          },
+          "gradient_clipping": {
+            "applies_to": "all candidates, including ordinary L1 and classification CE",
+            "norm_type": 2.0,
+            "max_norm": 1.0,
+            "norm_dtype": "float64",
+            "coefficient": "min(1, max_norm/(global_norm+epsilon))",
+            "epsilon": 1e-06,
+            "timing": "after backward and finite raw-gradient check; before optimizer.step"
+          },
+          "finite_guards": [
+            "output",
+            "loss",
+            "raw_gradients",
+            "parameters_before_step",
+            "optimizer_state_before_step",
+            "parameters_after_step",
+            "optimizer_state_after_step"
+          ],
+          "failure_policy": "stop trial; never skip batch or sanitize non-finite values",
+          "changes_objective_and_optimization": true,
+          "requires_fresh_five_fold_training": true,
+          "torch_version": "2.12.0+cu126",
+          "source_sha256": "909b91ce676ca2fb411bee122e3e221c46029600ffab81d74b7a4f52acf0fa4f"
+        },
+        "training_stability_sha256": "db7c64fc48520cbc6892dea83123e6beeda5599eec74f57c7467a2e8f66679ba",
+        "results_sha256": "20904cd8269f721c506209f2a300b05ac06dd573beb2e2816ca46d3bba6311bd",
+        "verification_sha256": "a2efd7f405dd2bb1e3e8d5d239ac18d721f4731e7d3565b468426b737dcf1c11",
+        "protocol_sha256": "2627f721552a5ce262c8f85a89319d91dbd627119dffacf20738b1063e2fad9d",
+        "runner_sha256": "b34735bdeada6da7a06d6226e46809aac2c132fd5ff92c7a3decf56b74e9a3d5",
+        "plan_file_sha256": "c857d784b722c453db7f5a5c629898d23ac0c22ad41534a1eec59b167fba8487",
+        "declared_plan_sha256": "73fbb406a849e2ebaae1706fece8932a13423a3c0dbed8866efbcc8b9cc4197f",
+        "test_samples": 4764,
+        "input_type": "structure",
+        "task_type": "regression",
+        "unit": "unitless",
+        "scores": {
+          "mae": {
+            "mean": 0.32381988252879157,
+            "max": 0.4268105511024816,
+            "min": 0.21756251761839626,
+            "std": 0.06875722435012309
+          },
+          "rmse": {
+            "mean": 1.7146626791477715,
+            "max": 2.946779467519196,
+            "min": 0.6592874953174616,
+            "std": 0.8211125628549705
+          },
+          "mape": {
+            "mean": 0.09187749855491334,
+            "max": 0.10046192806627866,
+            "min": 0.08008776403448771,
+            "std": 0.007467721966324595
+          },
+          "max_error": {
+            "mean": 34.50837043375717,
+            "max": 59.19538567923225,
+            "min": 13.313273214147028,
+            "std": 18.212987387850482
+          }
+        },
+        "raw_dataset_sha256": "83befa09bc2ec2f4b6143afc413157827a90e5e2e42c1eb507ccfa01bf26a1d6"
+      },
+      "matbench_log_gvrh": {
+        "checks_passed": true,
+        "new_v3_training": true,
+        "reused_existing_result": false,
+        "source_run_directory": "/home/p16/Documents/Codex/2026-11-20/kan/work/runs/roost_all_tasks_v3/matbench_log_gvrh",
+        "protocol_version": 5,
+        "numerical_repair": {
+          "fix_id": "aviary_grouped_extrema_native_v1",
+          "changed_reductions": [
+            "amax",
+            "max",
+            "amin",
+            "min"
+          ],
+          "unchanged_reductions": "delegated to the original segments.scatter_reduce",
+          "implementation": "torch.Tensor.scatter_reduce(include_self=False)",
+          "upstream_inplace_compatibility": "clone extrema input without detach, preserving backward values before upstream gate -= group_max",
+          "torch_version": "2.12.0+cu126",
+          "scope": "process-local aviary.segments.scatter_reduce; restored on context exit",
+          "requires_new_protocol": true,
+          "adapter_sha256": "e9d04df10fae69a44ca46206d5aeb126234ed7260ad9c36f4c9c39182af8aabf",
+          "segments_source_sha256": "68471c0a049dd26364d9f50a97775a74958c562423afbe974fbf759966de26e7",
+          "original_scatter_source_sha256": "470d2681cf1725e0bbe90485a08a21c196f2afc757fb51d3ca75fbb3a0672539"
+        },
+        "numerical_repair_sha256": "b24ad9ffcc313526656d841c8a1ac6460a4d6390e5dd7ed155e210733edea64b",
+        "training_stability": {
+          "policy_id": "roost_all_tasks_sigma_floor_global_clip_v1",
+          "scope": "all 13 Matbench v0.1 tasks; all search and refit trials",
+          "robust_l1": {
+            "sigma_floor_normalized": 0.001,
+            "effective_log_std": "clamp_min(raw_log_std, log(sigma_floor_normalized))",
+            "formula": "mean(sqrt(2)*abs(mean-target)*exp(-effective_log_std)+effective_log_std)",
+            "below_floor_log_std_gradient": "zero; torch.clamp_min boundary convention",
+            "applies_to": "all robust regression candidates; ordinary L1 and classification CE objectives unchanged"
+          },
+          "gradient_clipping": {
+            "applies_to": "all candidates, including ordinary L1 and classification CE",
+            "norm_type": 2.0,
+            "max_norm": 1.0,
+            "norm_dtype": "float64",
+            "coefficient": "min(1, max_norm/(global_norm+epsilon))",
+            "epsilon": 1e-06,
+            "timing": "after backward and finite raw-gradient check; before optimizer.step"
+          },
+          "finite_guards": [
+            "output",
+            "loss",
+            "raw_gradients",
+            "parameters_before_step",
+            "optimizer_state_before_step",
+            "parameters_after_step",
+            "optimizer_state_after_step"
+          ],
+          "failure_policy": "stop trial; never skip batch or sanitize non-finite values",
+          "changes_objective_and_optimization": true,
+          "requires_fresh_five_fold_training": true,
+          "torch_version": "2.12.0+cu126",
+          "source_sha256": "909b91ce676ca2fb411bee122e3e221c46029600ffab81d74b7a4f52acf0fa4f"
+        },
+        "training_stability_sha256": "db7c64fc48520cbc6892dea83123e6beeda5599eec74f57c7467a2e8f66679ba",
+        "results_sha256": "a19dfd928cdf1f358eb6331598f6191e8a345d467177474de2d43b248b85e66a",
+        "verification_sha256": "46ae4f5f4533f246c3014b39235730fac1dd15b0d899079fe18c8bc181767cfd",
+        "protocol_sha256": "9593c4d39a764396db1db573759c9f1c04f0bdec632a2eaf4f07b1dfbf191937",
+        "runner_sha256": "b34735bdeada6da7a06d6226e46809aac2c132fd5ff92c7a3decf56b74e9a3d5",
+        "plan_file_sha256": "fa04af6196e119d9dbe44edc8d926f19c743d47760aecab2009dcc421e6d50fa",
+        "declared_plan_sha256": "0519dd460cddf08a1e11fe7b4ed3f68122579081aabcd08a5bc07a7520918e2d",
+        "test_samples": 10987,
+        "input_type": "structure",
+        "task_type": "regression",
+        "unit": "log10(GPa)",
+        "scores": {
+          "mae": {
+            "mean": 0.10059379789591147,
+            "max": 0.10441844502609823,
+            "min": 0.0975773975470387,
+            "std": 0.0027451412146766076
+          },
+          "rmse": {
+            "mean": 0.15489812344414466,
+            "max": 0.16349328269781574,
+            "min": 0.14796447724956424,
+            "std": 0.0067335649163786145
+          },
+          "mape": {
+            "mean": 0.07782882088408716,
+            "max": 0.08037921721663534,
+            "min": 0.07417227198335417,
+            "std": 0.002208405415842043
+          },
+          "max_error": {
+            "mean": 1.393758982387423,
+            "max": 2.4281680448229968,
+            "min": 0.9383685235341186,
+            "std": 0.5318141826589219
+          }
+        },
+        "raw_dataset_sha256": "098af941f4c663270f1fe21abf20ffad6fb85ecbfcba5786ceac03983ac29da7"
+      },
+      "matbench_log_kvrh": {
+        "checks_passed": true,
+        "new_v3_training": true,
+        "reused_existing_result": false,
+        "source_run_directory": "/home/p16/Documents/Codex/2026-11-20/kan/work/runs/roost_all_tasks_v3/matbench_log_kvrh",
+        "protocol_version": 5,
+        "numerical_repair": {
+          "fix_id": "aviary_grouped_extrema_native_v1",
+          "changed_reductions": [
+            "amax",
+            "max",
+            "amin",
+            "min"
+          ],
+          "unchanged_reductions": "delegated to the original segments.scatter_reduce",
+          "implementation": "torch.Tensor.scatter_reduce(include_self=False)",
+          "upstream_inplace_compatibility": "clone extrema input without detach, preserving backward values before upstream gate -= group_max",
+          "torch_version": "2.12.0+cu126",
+          "scope": "process-local aviary.segments.scatter_reduce; restored on context exit",
+          "requires_new_protocol": true,
+          "adapter_sha256": "e9d04df10fae69a44ca46206d5aeb126234ed7260ad9c36f4c9c39182af8aabf",
+          "segments_source_sha256": "68471c0a049dd26364d9f50a97775a74958c562423afbe974fbf759966de26e7",
+          "original_scatter_source_sha256": "470d2681cf1725e0bbe90485a08a21c196f2afc757fb51d3ca75fbb3a0672539"
+        },
+        "numerical_repair_sha256": "b24ad9ffcc313526656d841c8a1ac6460a4d6390e5dd7ed155e210733edea64b",
+        "training_stability": {
+          "policy_id": "roost_all_tasks_sigma_floor_global_clip_v1",
+          "scope": "all 13 Matbench v0.1 tasks; all search and refit trials",
+          "robust_l1": {
+            "sigma_floor_normalized": 0.001,
+            "effective_log_std": "clamp_min(raw_log_std, log(sigma_floor_normalized))",
+            "formula": "mean(sqrt(2)*abs(mean-target)*exp(-effective_log_std)+effective_log_std)",
+            "below_floor_log_std_gradient": "zero; torch.clamp_min boundary convention",
+            "applies_to": "all robust regression candidates; ordinary L1 and classification CE objectives unchanged"
+          },
+          "gradient_clipping": {
+            "applies_to": "all candidates, including ordinary L1 and classification CE",
+            "norm_type": 2.0,
+            "max_norm": 1.0,
+            "norm_dtype": "float64",
+            "coefficient": "min(1, max_norm/(global_norm+epsilon))",
+            "epsilon": 1e-06,
+            "timing": "after backward and finite raw-gradient check; before optimizer.step"
+          },
+          "finite_guards": [
+            "output",
+            "loss",
+            "raw_gradients",
+            "parameters_before_step",
+            "optimizer_state_before_step",
+            "parameters_after_step",
+            "optimizer_state_after_step"
+          ],
+          "failure_policy": "stop trial; never skip batch or sanitize non-finite values",
+          "changes_objective_and_optimization": true,
+          "requires_fresh_five_fold_training": true,
+          "torch_version": "2.12.0+cu126",
+          "source_sha256": "909b91ce676ca2fb411bee122e3e221c46029600ffab81d74b7a4f52acf0fa4f"
+        },
+        "training_stability_sha256": "db7c64fc48520cbc6892dea83123e6beeda5599eec74f57c7467a2e8f66679ba",
+        "results_sha256": "f332a345a474948aa7d9ee5cbe97fd08a5041135e4acfcdbec780357bc556466",
+        "verification_sha256": "d9dbb03dcda68c964657a031d9b15df1f84fea0cf669311783bd295e31309b5f",
+        "protocol_sha256": "5e285629b8653d13a1433c5a2ef2355a73bb69153a16c060ddce0b213fff47fa",
+        "runner_sha256": "b34735bdeada6da7a06d6226e46809aac2c132fd5ff92c7a3decf56b74e9a3d5",
+        "plan_file_sha256": "8178173f61481f401ba9cc41c550ce91410023e77622055b632c49ab6d1fbf4e",
+        "declared_plan_sha256": "4ba089f9a38d6e7e2f6d0bba66e915f5295fa009aa7d095330d62af68be6eeac",
+        "test_samples": 10987,
+        "input_type": "structure",
+        "task_type": "regression",
+        "unit": "log10(GPa)",
+        "scores": {
+          "mae": {
+            "mean": 0.07468641561696684,
+            "max": 0.07977667372475188,
+            "min": 0.06876133313450698,
+            "std": 0.00361919754273474
+          },
+          "rmse": {
+            "mean": 0.14483232411738362,
+            "max": 0.15458342135486006,
+            "min": 0.12982728442981287,
+            "std": 0.008772855427334683
+          },
+          "mape": {
+            "mean": 0.05053003194086626,
+            "max": 0.05719405672170666,
+            "min": 0.04471053977797921,
+            "std": 0.004083714246521695
+          },
+          "max_error": {
+            "mean": 1.5676360698756338,
+            "max": 2.2464645846388667,
+            "min": 1.0854207718531086,
+            "std": 0.40878812785643376
+          }
+        },
+        "raw_dataset_sha256": "44b113ddb7e23aa18731a62c74afa7e5aa654199e0db5f951c8248a00955c9cd"
+      },
+      "matbench_perovskites": {
+        "checks_passed": true,
+        "new_v3_training": true,
+        "reused_existing_result": false,
+        "source_run_directory": "/home/p16/Documents/Codex/2026-11-20/kan/work/runs/roost_all_tasks_v3/matbench_perovskites",
+        "protocol_version": 5,
+        "numerical_repair": {
+          "fix_id": "aviary_grouped_extrema_native_v1",
+          "changed_reductions": [
+            "amax",
+            "max",
+            "amin",
+            "min"
+          ],
+          "unchanged_reductions": "delegated to the original segments.scatter_reduce",
+          "implementation": "torch.Tensor.scatter_reduce(include_self=False)",
+          "upstream_inplace_compatibility": "clone extrema input without detach, preserving backward values before upstream gate -= group_max",
+          "torch_version": "2.12.0+cu126",
+          "scope": "process-local aviary.segments.scatter_reduce; restored on context exit",
+          "requires_new_protocol": true,
+          "adapter_sha256": "e9d04df10fae69a44ca46206d5aeb126234ed7260ad9c36f4c9c39182af8aabf",
+          "segments_source_sha256": "68471c0a049dd26364d9f50a97775a74958c562423afbe974fbf759966de26e7",
+          "original_scatter_source_sha256": "470d2681cf1725e0bbe90485a08a21c196f2afc757fb51d3ca75fbb3a0672539"
+        },
+        "numerical_repair_sha256": "b24ad9ffcc313526656d841c8a1ac6460a4d6390e5dd7ed155e210733edea64b",
+        "training_stability": {
+          "policy_id": "roost_all_tasks_sigma_floor_global_clip_v1",
+          "scope": "all 13 Matbench v0.1 tasks; all search and refit trials",
+          "robust_l1": {
+            "sigma_floor_normalized": 0.001,
+            "effective_log_std": "clamp_min(raw_log_std, log(sigma_floor_normalized))",
+            "formula": "mean(sqrt(2)*abs(mean-target)*exp(-effective_log_std)+effective_log_std)",
+            "below_floor_log_std_gradient": "zero; torch.clamp_min boundary convention",
+            "applies_to": "all robust regression candidates; ordinary L1 and classification CE objectives unchanged"
+          },
+          "gradient_clipping": {
+            "applies_to": "all candidates, including ordinary L1 and classification CE",
+            "norm_type": 2.0,
+            "max_norm": 1.0,
+            "norm_dtype": "float64",
+            "coefficient": "min(1, max_norm/(global_norm+epsilon))",
+            "epsilon": 1e-06,
+            "timing": "after backward and finite raw-gradient check; before optimizer.step"
+          },
+          "finite_guards": [
+            "output",
+            "loss",
+            "raw_gradients",
+            "parameters_before_step",
+            "optimizer_state_before_step",
+            "parameters_after_step",
+            "optimizer_state_after_step"
+          ],
+          "failure_policy": "stop trial; never skip batch or sanitize non-finite values",
+          "changes_objective_and_optimization": true,
+          "requires_fresh_five_fold_training": true,
+          "torch_version": "2.12.0+cu126",
+          "source_sha256": "909b91ce676ca2fb411bee122e3e221c46029600ffab81d74b7a4f52acf0fa4f"
+        },
+        "training_stability_sha256": "db7c64fc48520cbc6892dea83123e6beeda5599eec74f57c7467a2e8f66679ba",
+        "results_sha256": "e8bcd189c427a0076873e9956a8075baf6583735e27b8bd9ba8bc63ec17d3128",
+        "verification_sha256": "4ee861f13fbbe61eb58f430f0cfa97893445ff836e983577e0db8c16b03c3558",
+        "protocol_sha256": "c508a774d0e31e1610797c38ebcca2fefcec0f3fce35726c4e514db97d9e2a6f",
+        "runner_sha256": "b34735bdeada6da7a06d6226e46809aac2c132fd5ff92c7a3decf56b74e9a3d5",
+        "plan_file_sha256": "af51c8265bb6d4bc0ac508ddaf1a963d38070e7bff78082301120389c1c8a31e",
+        "declared_plan_sha256": "b76df2ced0490bfe2c8f4f4f604f684d242f1a514268a3a447bbf81cd736757d",
+        "test_samples": 18928,
+        "input_type": "structure",
+        "task_type": "regression",
+        "unit": "eV/unit cell",
+        "scores": {
+          "mae": {
+            "mean": 0.40200707016030524,
+            "max": 0.4132919610096632,
+            "min": 0.3929972584032372,
+            "std": 0.00673763957027558
+          },
+          "rmse": {
+            "mean": 0.5685613012915249,
+            "max": 0.5852996383539338,
+            "min": 0.5545815059536152,
+            "std": 0.010249006976814906
+          },
+          "mape": {
+            "mean": 0.4515888936330045,
+            "max": 0.50517243012361,
+            "min": 0.3869949830749115,
+            "std": 0.0396690519562629
+          },
+          "max_error": {
+            "mean": 2.5995849873224897,
+            "max": 2.7822897815704346,
+            "min": 2.278066075642904,
+            "std": 0.1718918263503425
+          }
+        },
+        "raw_dataset_sha256": "4641e2417f8ec8b50096d2230864468dfa08278dc9d257c327f65d0305278483"
+      },
+      "matbench_mp_gap": {
+        "checks_passed": true,
+        "new_v3_training": true,
+        "reused_existing_result": false,
+        "source_run_directory": "/home/p16/Documents/Codex/2026-11-20/kan/work/runs/roost_all_tasks_v3/matbench_mp_gap",
+        "protocol_version": 5,
+        "numerical_repair": {
+          "fix_id": "aviary_grouped_extrema_native_v1",
+          "changed_reductions": [
+            "amax",
+            "max",
+            "amin",
+            "min"
+          ],
+          "unchanged_reductions": "delegated to the original segments.scatter_reduce",
+          "implementation": "torch.Tensor.scatter_reduce(include_self=False)",
+          "upstream_inplace_compatibility": "clone extrema input without detach, preserving backward values before upstream gate -= group_max",
+          "torch_version": "2.12.0+cu126",
+          "scope": "process-local aviary.segments.scatter_reduce; restored on context exit",
+          "requires_new_protocol": true,
+          "adapter_sha256": "e9d04df10fae69a44ca46206d5aeb126234ed7260ad9c36f4c9c39182af8aabf",
+          "segments_source_sha256": "68471c0a049dd26364d9f50a97775a74958c562423afbe974fbf759966de26e7",
+          "original_scatter_source_sha256": "470d2681cf1725e0bbe90485a08a21c196f2afc757fb51d3ca75fbb3a0672539"
+        },
+        "numerical_repair_sha256": "b24ad9ffcc313526656d841c8a1ac6460a4d6390e5dd7ed155e210733edea64b",
+        "training_stability": {
+          "policy_id": "roost_all_tasks_sigma_floor_global_clip_v1",
+          "scope": "all 13 Matbench v0.1 tasks; all search and refit trials",
+          "robust_l1": {
+            "sigma_floor_normalized": 0.001,
+            "effective_log_std": "clamp_min(raw_log_std, log(sigma_floor_normalized))",
+            "formula": "mean(sqrt(2)*abs(mean-target)*exp(-effective_log_std)+effective_log_std)",
+            "below_floor_log_std_gradient": "zero; torch.clamp_min boundary convention",
+            "applies_to": "all robust regression candidates; ordinary L1 and classification CE objectives unchanged"
+          },
+          "gradient_clipping": {
+            "applies_to": "all candidates, including ordinary L1 and classification CE",
+            "norm_type": 2.0,
+            "max_norm": 1.0,
+            "norm_dtype": "float64",
+            "coefficient": "min(1, max_norm/(global_norm+epsilon))",
+            "epsilon": 1e-06,
+            "timing": "after backward and finite raw-gradient check; before optimizer.step"
+          },
+          "finite_guards": [
+            "output",
+            "loss",
+            "raw_gradients",
+            "parameters_before_step",
+            "optimizer_state_before_step",
+            "parameters_after_step",
+            "optimizer_state_after_step"
+          ],
+          "failure_policy": "stop trial; never skip batch or sanitize non-finite values",
+          "changes_objective_and_optimization": true,
+          "requires_fresh_five_fold_training": true,
+          "torch_version": "2.12.0+cu126",
+          "source_sha256": "909b91ce676ca2fb411bee122e3e221c46029600ffab81d74b7a4f52acf0fa4f"
+        },
+        "training_stability_sha256": "db7c64fc48520cbc6892dea83123e6beeda5599eec74f57c7467a2e8f66679ba",
+        "results_sha256": "31fffa469c0753b001d125876d566cc65be4452a578d51b209fd977706c20773",
+        "verification_sha256": "4d926555296e4a379c4bc036de8947b148f94639b7b2b1294a31b395aac8f1e7",
+        "protocol_sha256": "6f0bc1404fc4353945a08541160081055638341e2c5bbfef15db4d55f3f5806d",
+        "runner_sha256": "b34735bdeada6da7a06d6226e46809aac2c132fd5ff92c7a3decf56b74e9a3d5",
+        "plan_file_sha256": "c11d6ca70ab6dd00e747d3a5c57b0b44d9e65f8610fef7235c835e11258df4a8",
+        "declared_plan_sha256": "d04b9069f9cc95856d0a5f61f277c47ed108b062253b549762558f8152e565f5",
+        "test_samples": 106113,
+        "input_type": "structure",
+        "task_type": "regression",
+        "unit": "eV",
+        "scores": {
+          "mae": {
+            "mean": 0.23942434599066048,
+            "max": 0.2503792420602401,
+            "min": 0.23515762146539038,
+            "std": 0.005535735653107108
+          },
+          "rmse": {
+            "mean": 0.5067111245210153,
+            "max": 0.5283929062881576,
+            "min": 0.4993871135378955,
+            "std": 0.011112604803633968
+          },
+          "mape": {
+            "mean": 4.283426564516267,
+            "max": 6.175548856432493,
+            "min": 2.5095210641398067,
+            "std": 1.2791336595346294
+          },
+          "max_error": {
+            "mean": 6.93011640101115,
+            "max": 8.167483488718668,
+            "min": 5.853652089945476,
+            "std": 0.9380733920160633
+          }
+        },
+        "raw_dataset_sha256": "58b65746bd88329986ed66031a2ac1369c7c522f7bc9f9081528e07097c2c057"
+      },
+      "matbench_mp_is_metal": {
+        "checks_passed": true,
+        "new_v3_training": true,
+        "reused_existing_result": false,
+        "source_run_directory": "/home/p16/Documents/Codex/2026-11-20/kan/work/runs/roost_all_tasks_v3/matbench_mp_is_metal",
+        "protocol_version": 5,
+        "numerical_repair": {
+          "fix_id": "aviary_grouped_extrema_native_v1",
+          "changed_reductions": [
+            "amax",
+            "max",
+            "amin",
+            "min"
+          ],
+          "unchanged_reductions": "delegated to the original segments.scatter_reduce",
+          "implementation": "torch.Tensor.scatter_reduce(include_self=False)",
+          "upstream_inplace_compatibility": "clone extrema input without detach, preserving backward values before upstream gate -= group_max",
+          "torch_version": "2.12.0+cu126",
+          "scope": "process-local aviary.segments.scatter_reduce; restored on context exit",
+          "requires_new_protocol": true,
+          "adapter_sha256": "e9d04df10fae69a44ca46206d5aeb126234ed7260ad9c36f4c9c39182af8aabf",
+          "segments_source_sha256": "68471c0a049dd26364d9f50a97775a74958c562423afbe974fbf759966de26e7",
+          "original_scatter_source_sha256": "470d2681cf1725e0bbe90485a08a21c196f2afc757fb51d3ca75fbb3a0672539"
+        },
+        "numerical_repair_sha256": "b24ad9ffcc313526656d841c8a1ac6460a4d6390e5dd7ed155e210733edea64b",
+        "training_stability": {
+          "policy_id": "roost_all_tasks_sigma_floor_global_clip_v1",
+          "scope": "all 13 Matbench v0.1 tasks; all search and refit trials",
+          "robust_l1": {
+            "sigma_floor_normalized": 0.001,
+            "effective_log_std": "clamp_min(raw_log_std, log(sigma_floor_normalized))",
+            "formula": "mean(sqrt(2)*abs(mean-target)*exp(-effective_log_std)+effective_log_std)",
+            "below_floor_log_std_gradient": "zero; torch.clamp_min boundary convention",
+            "applies_to": "all robust regression candidates; ordinary L1 and classification CE objectives unchanged"
+          },
+          "gradient_clipping": {
+            "applies_to": "all candidates, including ordinary L1 and classification CE",
+            "norm_type": 2.0,
+            "max_norm": 1.0,
+            "norm_dtype": "float64",
+            "coefficient": "min(1, max_norm/(global_norm+epsilon))",
+            "epsilon": 1e-06,
+            "timing": "after backward and finite raw-gradient check; before optimizer.step"
+          },
+          "finite_guards": [
+            "output",
+            "loss",
+            "raw_gradients",
+            "parameters_before_step",
+            "optimizer_state_before_step",
+            "parameters_after_step",
+            "optimizer_state_after_step"
+          ],
+          "failure_policy": "stop trial; never skip batch or sanitize non-finite values",
+          "changes_objective_and_optimization": true,
+          "requires_fresh_five_fold_training": true,
+          "torch_version": "2.12.0+cu126",
+          "source_sha256": "909b91ce676ca2fb411bee122e3e221c46029600ffab81d74b7a4f52acf0fa4f"
+        },
+        "training_stability_sha256": "db7c64fc48520cbc6892dea83123e6beeda5599eec74f57c7467a2e8f66679ba",
+        "results_sha256": "3226c845aeecd53fdd61e3f487bac47aff55440513070533975e6dde978769da",
+        "verification_sha256": "76f965d920724c31178dabf063e8d9ee9b3892252c716889bc271c8e94b0d468",
+        "protocol_sha256": "028b9670b8282eb2808727d8c0df41ba20e607982dec271a4a7dc86df1b1b2d4",
+        "runner_sha256": "b34735bdeada6da7a06d6226e46809aac2c132fd5ff92c7a3decf56b74e9a3d5",
+        "plan_file_sha256": "b3ccef364e49cebea223af53c68d10dfda38106657132502da2095606a0c159e",
+        "declared_plan_sha256": "5dd027d372de31ad8d0f025e51bd72e65a314959acdabf8f5cfda3308828cdff",
+        "test_samples": 106113,
+        "input_type": "structure",
+        "task_type": "classification",
+        "unit": null,
+        "scores": {
+          "accuracy": {
+            "mean": 0.8972416044524308,
+            "max": 0.8994487113037742,
+            "min": 0.8945905192724531,
+            "std": 0.001637159318607627
+          },
+          "balanced_accuracy": {
+            "mean": 0.8913360526347833,
+            "max": 0.8934999100158503,
+            "min": 0.889256305072867,
+            "std": 0.0016256925474708672
+          },
+          "f1": {
+            "mean": 0.8774621286976982,
+            "max": 0.879902097124103,
+            "min": 0.8750924714049964,
+            "std": 0.0018869721103644036
+          },
+          "rocauc": {
+            "mean": 0.958283395192087,
+            "max": 0.959669431581568,
+            "min": 0.9569626862111758,
+            "std": 0.0009136916126240003
+          }
+        },
+        "raw_dataset_sha256": "9a028ed5750a4c76ca36e9f3c8d48fe0bf3fb21b76ec2289e58ae7048d527919"
+      },
+      "matbench_mp_e_form": {
+        "checks_passed": true,
+        "new_v3_training": true,
+        "reused_existing_result": false,
+        "source_run_directory": "/home/p16/Documents/Codex/2026-11-20/kan/work/runs/roost_all_tasks_v3/matbench_mp_e_form",
+        "protocol_version": 5,
+        "numerical_repair": {
+          "fix_id": "aviary_grouped_extrema_native_v1",
+          "changed_reductions": [
+            "amax",
+            "max",
+            "amin",
+            "min"
+          ],
+          "unchanged_reductions": "delegated to the original segments.scatter_reduce",
+          "implementation": "torch.Tensor.scatter_reduce(include_self=False)",
+          "upstream_inplace_compatibility": "clone extrema input without detach, preserving backward values before upstream gate -= group_max",
+          "torch_version": "2.12.0+cu126",
+          "scope": "process-local aviary.segments.scatter_reduce; restored on context exit",
+          "requires_new_protocol": true,
+          "adapter_sha256": "e9d04df10fae69a44ca46206d5aeb126234ed7260ad9c36f4c9c39182af8aabf",
+          "segments_source_sha256": "68471c0a049dd26364d9f50a97775a74958c562423afbe974fbf759966de26e7",
+          "original_scatter_source_sha256": "470d2681cf1725e0bbe90485a08a21c196f2afc757fb51d3ca75fbb3a0672539"
+        },
+        "numerical_repair_sha256": "b24ad9ffcc313526656d841c8a1ac6460a4d6390e5dd7ed155e210733edea64b",
+        "training_stability": {
+          "policy_id": "roost_all_tasks_sigma_floor_global_clip_v1",
+          "scope": "all 13 Matbench v0.1 tasks; all search and refit trials",
+          "robust_l1": {
+            "sigma_floor_normalized": 0.001,
+            "effective_log_std": "clamp_min(raw_log_std, log(sigma_floor_normalized))",
+            "formula": "mean(sqrt(2)*abs(mean-target)*exp(-effective_log_std)+effective_log_std)",
+            "below_floor_log_std_gradient": "zero; torch.clamp_min boundary convention",
+            "applies_to": "all robust regression candidates; ordinary L1 and classification CE objectives unchanged"
+          },
+          "gradient_clipping": {
+            "applies_to": "all candidates, including ordinary L1 and classification CE",
+            "norm_type": 2.0,
+            "max_norm": 1.0,
+            "norm_dtype": "float64",
+            "coefficient": "min(1, max_norm/(global_norm+epsilon))",
+            "epsilon": 1e-06,
+            "timing": "after backward and finite raw-gradient check; before optimizer.step"
+          },
+          "finite_guards": [
+            "output",
+            "loss",
+            "raw_gradients",
+            "parameters_before_step",
+            "optimizer_state_before_step",
+            "parameters_after_step",
+            "optimizer_state_after_step"
+          ],
+          "failure_policy": "stop trial; never skip batch or sanitize non-finite values",
+          "changes_objective_and_optimization": true,
+          "requires_fresh_five_fold_training": true,
+          "torch_version": "2.12.0+cu126",
+          "source_sha256": "909b91ce676ca2fb411bee122e3e221c46029600ffab81d74b7a4f52acf0fa4f"
+        },
+        "training_stability_sha256": "db7c64fc48520cbc6892dea83123e6beeda5599eec74f57c7467a2e8f66679ba",
+        "results_sha256": "b0505af469a2da0194e91b12f7bbbba460750da0ada56a401cb52ef50a344867",
+        "verification_sha256": "a91f183c3f46b9fe2f58d691a28a69df6bf42474b523acc72cd5e3fb28b3293a",
+        "protocol_sha256": "8d07c5c2f72da60bb6cb86fe177291bacb2aeec98fa6c13d94d02d008aae4191",
+        "runner_sha256": "b34735bdeada6da7a06d6226e46809aac2c132fd5ff92c7a3decf56b74e9a3d5",
+        "plan_file_sha256": "3c906c6e13696d38098160fe8731bab372eddbd2fc84e3cc0edcfba1915a8e6b",
+        "declared_plan_sha256": "a4f72c822b106f7ad9c1b964c2dec1df8a1a6b5737751ab70d997736348399c6",
+        "test_samples": 132752,
+        "input_type": "structure",
+        "task_type": "regression",
+        "unit": "eV/atom",
+        "scores": {
+          "mae": {
+            "mean": 0.0825089569125432,
+            "max": 0.08586708611997033,
+            "min": 0.0806210206455775,
+            "std": 0.0019770060669220524
+          },
+          "rmse": {
+            "mean": 0.2413210376571504,
+            "max": 0.2489617474255403,
+            "min": 0.2268349634142064,
+            "std": 0.007583512772123658
+          },
+          "mape": {
+            "mean": 0.544113212542374,
+            "max": 0.655448928059666,
+            "min": 0.38370144678155116,
+            "std": 0.1027592053120503
+          },
+          "max_error": {
+            "mean": 4.928997262026305,
+            "max": 6.31425461759847,
+            "min": 3.92108439207684,
+            "std": 1.0699547403688257
+          }
+        },
+        "raw_dataset_sha256": "dedcb1d4ba2e3e50dbdd45ba5bc647a00e9c2bcf8f8bf556dc8e92caa39eb21f"
+      }
+    },
+    "rerun_provenance": {
+      "new_v3_task_count": 13,
+      "reused_prior_task_count": 0,
+      "numerical_repair": {
+        "fix_id": "aviary_grouped_extrema_native_v1",
+        "changed_reductions": [
+          "amax",
+          "max",
+          "amin",
+          "min"
+        ],
+        "unchanged_reductions": "delegated to the original segments.scatter_reduce",
+        "implementation": "torch.Tensor.scatter_reduce(include_self=False)",
+        "upstream_inplace_compatibility": "clone extrema input without detach, preserving backward values before upstream gate -= group_max",
+        "torch_version": "2.12.0+cu126",
+        "scope": "process-local aviary.segments.scatter_reduce; restored on context exit",
+        "requires_new_protocol": true,
+        "adapter_sha256": "e9d04df10fae69a44ca46206d5aeb126234ed7260ad9c36f4c9c39182af8aabf",
+        "segments_source_sha256": "68471c0a049dd26364d9f50a97775a74958c562423afbe974fbf759966de26e7",
+        "original_scatter_source_sha256": "470d2681cf1725e0bbe90485a08a21c196f2afc757fb51d3ca75fbb3a0672539"
+      },
+      "numerical_repair_sha256": "b24ad9ffcc313526656d841c8a1ac6460a4d6390e5dd7ed155e210733edea64b",
+      "training_stability": {
+        "policy_id": "roost_all_tasks_sigma_floor_global_clip_v1",
+        "scope": "all 13 Matbench v0.1 tasks; all search and refit trials",
+        "robust_l1": {
+          "sigma_floor_normalized": 0.001,
+          "effective_log_std": "clamp_min(raw_log_std, log(sigma_floor_normalized))",
+          "formula": "mean(sqrt(2)*abs(mean-target)*exp(-effective_log_std)+effective_log_std)",
+          "below_floor_log_std_gradient": "zero; torch.clamp_min boundary convention",
+          "applies_to": "all robust regression candidates; ordinary L1 and classification CE objectives unchanged"
+        },
+        "gradient_clipping": {
+          "applies_to": "all candidates, including ordinary L1 and classification CE",
+          "norm_type": 2.0,
+          "max_norm": 1.0,
+          "norm_dtype": "float64",
+          "coefficient": "min(1, max_norm/(global_norm+epsilon))",
+          "epsilon": 1e-06,
+          "timing": "after backward and finite raw-gradient check; before optimizer.step"
+        },
+        "finite_guards": [
+          "output",
+          "loss",
+          "raw_gradients",
+          "parameters_before_step",
+          "optimizer_state_before_step",
+          "parameters_after_step",
+          "optimizer_state_after_step"
+        ],
+        "failure_policy": "stop trial; never skip batch or sanitize non-finite values",
+        "changes_objective_and_optimization": true,
+        "requires_fresh_five_fold_training": true,
+        "torch_version": "2.12.0+cu126",
+        "source_sha256": "909b91ce676ca2fb411bee122e3e221c46029600ffab81d74b7a4f52acf0fa4f"
+      },
+      "training_stability_sha256": "db7c64fc48520cbc6892dea83123e6beeda5599eec74f57c7467a2e8f66679ba",
+      "uniform_training_stability": true,
+      "prior_test_exposure": "Earlier expt_gap baseline/tuned and v1 results, all 12 successful v2 task results, and the complete dielectric-only recovery result were known before this v3 rerun. The v2 dielectric full refit failed numerically; its fresh recovery used a normalized sigma floor and global gradient clipping chosen from training-only overflow diagnostics. v3 applies that same stability policy to all 13 tasks, with the floor applying only to robust regression losses and clipping/finite guards applying to every candidate including ordinary L1 and cross-entropy. This changes the objective/optimization and is not an algebraically equivalent repair. Candidate grids, seeds, splits, budgets and ensemble size are unchanged. All v3 searches and refits start afresh; report every v3 result regardless of improvement, never choose the better old/new score. This is an explicitly disclosed follow-up benchmark, not an untouched-test experiment.",
+      "current_score_policy": "Every task, including experimental gap, is a v3 rerun. No best-of-old-and-new score selection."
+    },
+    "runtime_policy": "runtime.json and later checks are mutable postprocessing metadata and are excluded from the scientific artifact fingerprint map."
+  }
+}

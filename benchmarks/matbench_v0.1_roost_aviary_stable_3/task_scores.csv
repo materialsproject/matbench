@@ -1,0 +1,14 @@
+task,samples,official_input_type,model_input,task_type,metric,unit,mean,fold_population_std,new_v3_training
+matbench_steels,312,composition,composition,regression,mae,MPa,106.26918045192393,23.978586294265,True
+matbench_jdft2d,636,structure,composition,regression,mae,meV/atom,50.45036517017363,12.530681429836898,True
+matbench_phonons,1265,structure,composition,regression,mae,cm^-1,53.43251526769544,12.084732309701524,True
+matbench_expt_gap,4604,composition,composition,regression,mae,eV,0.3901246118413441,0.033223771854184396,True
+matbench_dielectric,4764,structure,composition,regression,mae,unitless,0.32381988252879157,0.06875722435012309,True
+matbench_expt_is_metal,4921,composition,composition,classification,rocauc,unitless,0.9634147582200505,0.0037525140155869807,True
+matbench_glass,5680,composition,composition,classification,rocauc,unitless,0.9337016907530234,0.014275817039488228,True
+matbench_log_gvrh,10987,structure,composition,regression,mae,log10(GPa),0.10059379789591145,0.002745141214676607,True
+matbench_log_kvrh,10987,structure,composition,regression,mae,log10(GPa),0.07468641561696684,0.00361919754273474,True
+matbench_perovskites,18928,structure,composition,regression,mae,eV/unit cell,0.40200707016030524,0.006737639570275582,True
+matbench_mp_gap,106113,structure,composition,regression,mae,eV,0.23942434599066045,0.005535735653107108,True
+matbench_mp_is_metal,106113,structure,composition,classification,rocauc,unitless,0.9582833951920869,0.0009136916126240003,True
+matbench_mp_e_form,132752,structure,composition,regression,mae,eV/atom,0.0825089569125432,0.001977006066922052,True
