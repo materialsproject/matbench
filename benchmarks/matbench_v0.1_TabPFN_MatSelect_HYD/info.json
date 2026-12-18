@@ -1,0 +1,21 @@
+{
+  "authors": "HYD (donkeey11)",
+  "algorithm": "TabPFN-MatSelect-HYD",
+  "algorithm_long": "Materials property prediction with TabPFN and fold-specific selection using only training data. Seven regression and two binary classification tasks. Built with PriorLabs-TabPFN",
+  "bibtex_refs": "@article{dunn2020matbench,\n title={Benchmarking materials property prediction methods: the Matbench test set and Automatminer reference algorithm},\n author={Dunn, Alexander and Wang, Qi and Ganose, Alex and Dopp, Daniel and Jain, Anubhav},\n journal={npj Computational Materials}, volume={6}, pages={138}, year={2020}, doi={10.1038/s41524-020-00406-3}}\n@article{hollmann2025tabpfn,\n title={Accurate predictions on small data with a tabular foundation model},\n author={Hollmann, Noah and Muller, Samuel and Purucker, Lennart and Krishnakumar, Arjun and Korfer, Max and Hoo, Shi Bin and Schirrmeister, Robin Tibor and Hutter, Frank},\n journal={Nature}, volume={637}, pages={319--326}, year={2025}, doi={10.1038/s41586-024-08328-6}}\n@article{ward2018matminer,\n title={Matminer: An open source toolkit for materials data mining}, author={Ward, Logan and others},\n journal={Computational Materials Science}, volume={152}, pages={60--69}, year={2018}, doi={10.1016/j.commatsci.2018.05.018}}\n@article{pedregosa2011scikit,\n title={Scikit-learn: Machine Learning in Python}, author={Pedregosa, Fabian and others},\n journal={Journal of Machine Learning Research}, volume={12}, pages={2825--2830}, year={2011}}\n",
+  "notes": "Extends #437 under a proposed new display name. All three original task records are unchanged. The steels result is the uncalibrated unified model, distinct from #407. Corrected JDFT2D from #435 is the original implementation of the regression protocol. Historical fold 0 exposure remains disclosed. Classification outputs are probabilities. One glass inner fit used a different PyTorch environment. Partial benchmark coverage.",
+  "requirements": {
+    "python": [
+      "numpy==2.5.4",
+      "scikit-learn==1.9.1",
+      "scipy==1.18.1",
+      "joblib==1.6.0",
+      "threadpoolctl==3.7.0",
+      "tabpfn==9.2.0",
+      "torch==2.13.0",
+      "matminer==0.10.1",
+      "pymatgen==2026.10.24",
+      "matbench @ git+https://github.com/materialsproject/matbench.git@35f88110a51adf817a53515780d99fc34f614bf8"
+    ]
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "frozen_at_utc": "2026-12-01T03:38:43.825688+00:00",
+  "scope": "Prospective scientific probability/training/selection contract; entire classification execution pipeline NOT ready",
+  "full_GPU_execution_protocol_ready": false,
+  "method": "TabPFN-HYD-Universal-FT",
+  "tasks": {
+    "matbench_expt_is_metal": {
+      "input_type": "composition",
+      "n_samples": 4921,
+      "target": "is_metal",
+      "task_type": "classification",
+      "unit": null
+    },
+    "matbench_glass": {
+      "input_type": "composition",
+      "n_samples": 5680,
+      "target": "gfa",
+      "task_type": "classification",
+      "unit": null
+    }
+  },
+  "foundation": {
+    "repository": "Prior-Labs/TabPFN-v2-clf",
+    "revision": "275f19d2add9c2c0de38f9ebaded3856599fa2e7",
+    "filename": "tabpfn-v2-classifier-v2_default.ckpt",
+    "sha256": "cf8c519c01eaf1613ee91239006d57b1c806ff5f23ac1aeb1315ba1015210e49",
+    "no_regressor_substitute": true,
+    "original_checkpoint_reset_every_fit": true
+  },
+  "tabpfn": "9.2.0",
+  "official_splits_sha256": "94c17bc3dac32c67d33d69289927a5fec174497e74bbc47293e23d3d147e9a6d",
+  "official_native_revision": "35f88110a51adf817a53515780d99fc34f614bf8",
+  "feature_options": [
+    "composition260",
+    "all370"
+  ],
+  "composition_only_geometry_110_columns": "NaN, no looked-up structures or targets",
+  "same_fixed_feature_functions_sha256": "f6844b5e505763ef79f1c1f4cbaabe7f361c7f67f0b604cde65a40e8bfd4d617",
+  "schedules": [
+    {
+      "family": "finetuned_tabpfn_v2",
+      "learning_rate": 5e-06,
+      "epochs": 20,
+      "features": "selected",
+      "trainable_scope": "full"
+    },
+    {
+      "family": "finetuned_tabpfn_v2",
+      "learning_rate": 2e-05,
+      "epochs": 20,
+      "features": "selected",
+      "trainable_scope": "full"
+    },
+    {
+      "family": "finetuned_tabpfn_v2",
+      "learning_rate": 1e-06,
+      "epochs": 5,
+      "features": "selected",
+      "trainable_scope": "full"
+    },
+    {
+      "family": "finetuned_tabpfn_v2",
+      "learning_rate": 1e-06,
+      "epochs": 10,
+      "features": "selected",
+      "trainable_scope": "full"
+    },
+    {
+      "family": "finetuned_tabpfn_v2",
+      "learning_rate": 5e-06,
+      "epochs": 5,
+      "features": "selected",
+      "trainable_scope": "full"
+    },
+    {
+      "family": "finetuned_tabpfn_v2",
+      "learning_rate": 5e-05,
+      "epochs": 10,
+      "features": "selected",
+      "trainable_scope": "readout"
+    }
+  ],
+  "mlp_configurations": [
+    {
+      "family": "mlp",
+      "features": "all370",
+      "width": 64,
+      "decay": 0.001,
+      "steps": 600
+    },
+    {
+      "family": "mlp",
+      "features": "all370",
+      "width": 128,
+      "decay": 0.001,
+      "steps": 600
+    },
+    {
+      "family": "mlp",
+      "features": "all370",
+      "width": 128,
+      "decay": 0.01,
+      "steps": 600
+    },
+    {
+      "family": "mlp",
+      "features": "all370",
+      "width": 64,
+      "decay": 0.01,
+      "steps": 600
+    },
+    {
+      "family": "mlp",
+      "features": "composition260",
+      "width": 128,
+      "decay": 0.001,
+      "steps": 600
+    },
+    {
+      "family": "mlp",
+      "features": "composition260",
+      "width": 128,
+      "decay": 0.01,
+      "steps": 600
+    }
+  ],
+  "losses": {
+    "tabpfn": "unweighted cross entropy",
+    "mlp": "unweighted binary cross entropy with logits, sigmoid probabilities at inference"
+  },
+  "selection": "Own outer TRAIN composition GroupKFold3; maximize mean inner validation AUROC; exact index tie-break; stop if either class absent, never regroup using TEST",
+  "candidate_count": 318,
+  "candidate_difference_from_regression": "Binary predict_proba has one probability output per e4/e8 model, without regression mean/median duplicate outputs. 24FT positive recipes*(1+4frozen comparators*3positive blend weights)+6MLP.",
+  "probability_contract": "P(y=True) in native ordered IDs; class index taken from underlying inference classifier.classes_; reject invalid/logit/unnormalized inputs; never use hard-label predictions for AUROC",
+  "threshold": "Native strict probability > 0.5 for label metrics; no fitted threshold or calibration",
+  "finetuning": {
+    "epochs_complete_required": true,
+    "fit_time_limit_seconds": 900,
+    "validation_split_ratio": 0,
+    "early_stopping": false,
+    "n_finetune_ctx_plus_query_samples": 128,
+    "finetune_ctx_query_split_ratio": 0.25,
+    "n_estimators_finetune": 2,
+    "n_estimators_final_inference": 8,
+    "use_lr_scheduler": true,
+    "lr_warmup_only": true,
+    "use_activation_checkpointing": true,
+    "random_seed": 3042
+  },
+  "finalization": "All5 full final checkpoints/optimizers and selection freezes before any TEST probability inference or one native record/score; 80 TRAIN witness replay plus saved checkpoint reload required",
+  "retain_all_tasks_results_and_failures": true,
+  "no_new_task_row_targets_loaded_for_design": true,
+  "historical_TEST_scores_and_aggregate_metadata_not_claimed_pristine": true,
+  "missing_readiness": [
+    "full candidate/final/inference task adapter and controller",
+    "real5fold CPU boundary preparation",
+    "private original classifier model registration/full download SHA",
+    "exact private inputs Ready/prewarm and fresh resource gate"
+  ],
+  "source_sha256": {
+    "hyd_binary_training.py": "afae4d86ae2a357f2c37c76113ea1690c6500d40a35ecfd0d66a28d372cde27a",
+    "hyd_binary_contract.py": "0188e5c9b04a2761ccb2c1cb94b81ad76bd1d264a89cef15ef3ba28cc512dca1"
+  }
+}
