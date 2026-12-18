@@ -47,6 +47,8 @@ while IFS=$'\t' read -r n t; do
   [[ "$(lower "$t")" != "$(lower "$title")" ]] || fail "issue #$n already has this title"
 done <<<"$existing"
 
+refuse_secrets "$title
+$body"
 gh label create "$label" --color 5319e7 --description "Opened by the mergatron scan bot" >/dev/null 2>&1 || true
 url=$(gh issue create --title "$title" --body "$body" --label "$label")
 echo $((count + 1)) >"$count_file"

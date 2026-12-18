@@ -1,6 +1,6 @@
 # Mergatron preferences for materialsproject/matbench
 
-Made by `setup.sh` in mergatron at commit `d9c4f45`.
+Made by `setup.sh` in mergatron at commit `670c3d7`.
 
 Keep this file in the repository's `.github/`, with the other mergatron
 files. When mergatron changes, it makes new files from these
@@ -36,7 +36,7 @@ ci-workflow = rebuild-docs
 scan = on
 scan-cron = 0 16 1 * *
 max-issues = 3
-annoyance = cron,revisit
+revisit = on
 edit-github = yes
 ```
 
@@ -49,6 +49,7 @@ over these doesn't remove the ones an update no longer makes, so
 - `mergatron_rules.md`
 - `mergatron.conf`
 - `mergatron_lib.sh`
+- `mergatron_git.sh`
 - `mergatron_comment.sh`
 - `mergatron_label.sh`
 - `workflows/mergatron.yml`
@@ -129,7 +130,7 @@ over.
   - Until more are listed, treat any change to formulas, constants, units,
     default parameters, or data files as a domain risk area.
   ```
-- `mergatron_rules.md`: a new section before "When a maintainer tags you".
+- `mergatron_rules.md`: a new section before "Commands and actions" (was "When a maintainer tags you").
   It is the text in use until 2026-12-14, except two sentences (agent
   wording, not confirmed yet), changed because the bot now acts only
   through mergatron's scripts: "The labeler workflow adds it. If it is
@@ -298,7 +299,7 @@ over.
     silently. If they change, every leaderboard result for that task is
     affected; say so.
   ```
-- `mergatron_rules.md`, "When a maintainer tags you": one more bullet after
+- `mergatron_rules.md`, "claude_answer" (was "When a maintainer tags you"): one more bullet after
   "On an issue":
 
   ```markdown
