@@ -154,6 +154,33 @@ class HomepageTableParser(HTMLParser):
     docs is None, "Install requirements-docs.txt for documentation integration tests"
 )
 class TestClassificationLeaderboardDocs(unittest.TestCase):
+    def test_leaderboard_replacement_requires_matching_task_and_keeps_pages(self):
+        old = packet("TabPFN-HYD", regression=True)
+        old["dir_name_short"] = "matbench_v0.1_TabPFN_HYD"
+        other = packet("Other", regression=True)
+        new = packet("TabPFN-MatSelect-HYD", regression=True)
+        new["dir_name_short"] = "matbench_v0.1_TabPFN_MatSelect_HYD"
+        data = {"old": old, "other": other}
+
+        def check_rows(expected):
+            _, entries, _, graph, _ = docs.organize_task_data(data)
+            rows = entries[MBV01_KEY]["matbench_steels"]
+            self.assertCountEqual([row["algorithm"] for row in rows], expected)
+            self.assertCountEqual(graph[MBV01_KEY]["matbench_steels"], expected)
+
+        check_rows(["TabPFN-HYD", "Other"])
+        data["new"] = new
+        new["results"].tasks[0].dataset_name = "matbench_phonons"
+        check_rows(["TabPFN-HYD", "Other"])
+        new["results"].tasks[0].dataset_name = "matbench_steels"
+        check_rows(["TabPFN-MatSelect-HYD", "Other"])
+
+        with tempfile.TemporaryDirectory() as tmp, patch.object(docs, "FULL_DATA_DIR", tmp):
+            docs.generate_info_pages(data)
+            for item in data.values():
+                page = Path(tmp) / (item["dir_name_short"] + ".md")
+                self.assertIn(item["info"]["algorithm"], page.read_text())
+
     def setUp(self):
         self.float_packet = packet("Probability model")
         self.bool_packet = packet("Boolean model", boolean=True)
