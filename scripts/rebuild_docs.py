@@ -724,6 +724,15 @@ def generate_per_task_leaderboards(task_leaderboard_data_by_bmark):
                 f.write(task_leaderboard_page)
 
 
+# Maintainer-defined display replacements, scoped to exact submission directories.
+# Keep both submissions in all_data for the full benchmark pages and audit.
+LEADERBOARD_REPLACEMENTS = {
+    "matbench_v0.1_TabPFN_HYD": "matbench_v0.1_TabPFN_MatSelect_HYD",
+    "matbench_v0.1_TabPFN_HYD_FT_JDFT2D": "matbench_v0.1_TabPFN_MatSelect_HYD",
+    "matbench_v0.1_TabPFN_HYD_Universal_FT": "matbench_v0.1_TabPFN_MatSelect_HYD",
+}
+
+
 def organize_task_data(all_data):
     """
     Preprocessing step for organizing all benchmark data in specific formats,
@@ -781,6 +790,12 @@ def organize_task_data(all_data):
         gp_graph_data = {t: {} for t in metadata.keys()}
         non_gp_graph_data = copy.deepcopy(gp_graph_data)
 
+        # Only retire a row when its successor covers that task in this benchmark.
+        tasks_by_submission = {
+            packet["dir_name_short"]: {task.dataset_name for task in packet["results"].tasks}
+            for packet in bmarks
+        }
+
         # A deterministic tie policy shared by the homepage and per-task tables.
         for bmark_data in sorted(bmarks, key=lambda packet: packet["info"]["algorithm"]):
             n_algos += 1
@@ -788,9 +803,13 @@ def organize_task_data(all_data):
             info = bmark_data["info"]
             dir_name_short = bmark_data["dir_name_short"]
 
+            replacement = LEADERBOARD_REPLACEMENTS.get(dir_name_short)
+            replaced_tasks = tasks_by_submission.get(replacement, set())
             for task in mb.tasks:
-                n_tasks += 1
                 task_name = task.dataset_name
+                if task_name in replaced_tasks:
+                    continue
+                n_tasks += 1
 
                 eligible = True
                 ba_available = True
@@ -850,8 +869,7 @@ def organize_task_data(all_data):
                 if ba_available:
                     non_gp_graph_data[task_name][info["algorithm"]] = score
 
-                # Add it to the task-specific leaderboard, as all entries will be included
-                # there
+                # Add the active entry to the task-specific leaderboard.
                 task_leaderboards[task_name].append({
                     "scores": scores,
                     "stored_scores": task.scores,
