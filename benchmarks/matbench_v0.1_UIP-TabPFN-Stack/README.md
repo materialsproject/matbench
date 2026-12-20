@@ -7,7 +7,7 @@ Two pipelines on the same features, averaged 50/50 with weights fixed in advance
 
 The fixed protocol, every variant scored on the official folds, and the paired statistics are in PROTOCOL.md.
 
-Result: MAE 27.77 meV/atom (pipeline 1 alone 27.93, pipeline 2 alone 27.94). Paired vs previous best: +2.22, 95% CI [+0.65, +3.87], better on 5/5 folds.
+Result: MAE 27.77 meV/atom (pipeline 1 alone 27.93, pipeline 2 alone 27.94), against 29.99 for the previous best, lower on 5/5 folds. This is an exploratory result: some choices were informed by official-fold scores, so the paired statistics in PROTOCOL.md (+2.22, 95% CI [+0.65, +3.87]) are descriptive, not confirmatory.
 
 Reproduce:
 1. `python s1_baseline.py matbench_jdft2d` (matminer features)

@@ -56,3 +56,6 @@ The seed study is capped at SEED in {0,1,2,3}, to free compute. The seed-ensembl
 - By the registered rule it is better than 27.93, so it becomes the submission. Both pipelines' code is part of the submission.
 
 In this folder, h1 is s5_stack.py (with s5_folds.py writing its inputs, using real ids instead of anonymised ones), and the blend is s6_blend.py.
+
+## Interpretation
+This result is exploratory. Several jdft2d choices were informed by scores on the official outer folds: the mean versus median output, the rules that accepted the seed ensemble and the 50/50 blend only if they scored better, and the cap of the seed study at 4 seeds. The paired bootstrap intervals and sign-flip p-values above are therefore descriptive. They do not account for this adaptive selection or for the dependence between folds, so they should not be read as confirmatory tests. The facts that stand are these: on the official folds the submission scores 27.77 meV/atom against 29.99 for the previous best, lower on 5 of 5 folds, a 7.4% reduction. The embedding screen in Addendum 3 was not run for this submission; if it is run, it will be reported separately.
