@@ -1,0 +1,47 @@
+{
+ "0": {
+  "inner": {
+   "lin": 15.541,
+   "tpf": 12.332,
+   "res": 10.701
+  },
+  "choice": "res",
+  "test_mae": 11.28
+ },
+ "1": {
+  "inner": {
+   "lin": 16.471,
+   "tpf": 12.932,
+   "res": 10.969
+  },
+  "choice": "res",
+  "test_mae": 9.704
+ },
+ "2": {
+  "inner": {
+   "lin": 15.527,
+   "tpf": 12.067,
+   "res": 10.893
+  },
+  "choice": "res",
+  "test_mae": 11.108
+ },
+ "3": {
+  "inner": {
+   "lin": 16.462,
+   "tpf": 12.435,
+   "res": 11.061
+  },
+  "choice": "res",
+  "test_mae": 9.577
+ },
+ "4": {
+  "inner": {
+   "lin": 16.594,
+   "tpf": 12.975,
+   "res": 11.254
+  },
+  "choice": "res",
+  "test_mae": 9.572
+ }
+}

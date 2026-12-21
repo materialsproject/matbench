@@ -1,0 +1,25 @@
+{
+  "authors": "Majdi Shadi Khaleel",
+  "algorithm": "ORB-Phonon-TabPFN",
+  "algorithm_long": "A frozen pretrained universal interatomic potential (ORB-v3 conservative-inf-omat, no training or fine-tuning) is used as a physics engine: each structure is relaxed briefly at fixed cell, finite-displacement force constants are built with phonopy, and three simple proxies are read off the resulting phonon density of states (last DOS peak, maximum mesh frequency, 99th percentile frequency). A TabPFN v2 regressor (pretrained, no fine-tuning) is then applied to the three proxies plus 153 matminer composition/structure descriptors. For each official fold, the model is chosen among a linear calibration of the proxies, direct TabPFN, and TabPFN on the residual of a single-proxy linear calibration, by 5-fold inner CV on the outer training split only; the winner is refit on the full training split and predicts the test split once (seed 0). Built with PriorLabs-TabPFN.",
+  "bibtex_refs": "@article{Dunn2020,\n  doi = {10.1038/s41524-020-00406-3}, year = {2020}, journal = {npj Computational Materials}, volume = {6}, number = {1},\n  author = {Alexander Dunn and Qi Wang and Alex Ganose and Daniel Dopp and Anubhav Jain},\n  title = {Benchmarking materials property prediction methods: the Matbench test set and Automatminer reference algorithm}}\n@article{Rhodes2025ORBv3,\n  author = {Benjamin Rhodes and others}, year = {2025}, journal = {arXiv preprint arXiv:2504.06231},\n  title = {Orb-v3: atomistic simulation at scale}}\n@article{Hollmann2025,\n  doi = {10.1038/s41586-024-08328-6}, year = {2025}, journal = {Nature}, volume = {637},\n  author = {Noah Hollmann and Samuel M{\\\"u}ller and Lennart Purucker and Arjun Krishnakumar and Max K{\\\"o}rfer and Shi Bin Hoo and Robin Tibor Schirrmeister and Frank Hutter},\n  title = {Accurate predictions on small data with a tabular foundation model}}\n@article{Togo2023phonopy,\n  doi = {10.1088/1361-648X/acd831}, year = {2023}, journal = {Journal of Physics: Condensed Matter}, volume = {35}, number = {35}, pages = {353001},\n  author = {Atsushi Togo and Laurent Chaput and Terumasa Tadano and Isao Tanaka},\n  title = {Implementation strategies in phonopy and phono3py}}\n@article{Ward2018matminer,\n  doi = {10.1016/j.commatsci.2018.05.018}, year = {2018}, journal = {Computational Materials Science}, volume = {152},\n  author = {Logan Ward and others}, title = {Matminer: An open source toolkit for materials data mining}}",
+  "notes": "Hardware: 1x NVIDIA RTX 3060 12 GB (single consumer GPU). Proxy calculation for all 1265 structures: mean 1.79 s per structure (about 37 min total, 0 failures); fitting and prediction about 15 min. Raw unfitted q99 proxy used directly as the prediction scores 16.86 (folds 18.42/16.48/17.19/16.23/15.98); the fitted rule scores 10.25 (folds 11.28/9.70/11.11/9.58/9.57) against 24.92 for the previous best (TabPFN-HYD-Universal-FT), lower on 5/5 folds, exact sign-flip p = 1/32 (one-sided), exploratory. Disclosure: before the fitted rule was written, the target was compared with four proxies on all 1265 rows including test rows (MAE as unchanged predictions: last_peak 24.73, wmax_mesh 19.65, q99 16.86, wmax_gamma 41.16); three were kept, wmax_gamma was excluded. The ORB-v3 -omat checkpoint was trained on OMat24 AIMD data (energies, forces, stresses; no phonon labels); an overlap check could not separate seen from unseen crystals, and implicit supervision of force constants through forces is acknowledged. The statistics are exploratory, not confirmatory. See PROTOCOL.md. TabPFN v2 weights are used under the Prior Labs License (see LICENSE-TabPFN.txt).",
+  "requirements": {
+    "python": [
+      "matbench==0.6",
+      "matminer==0.10.1",
+      "pymatgen==2026.10.24",
+      "scikit-learn==1.10.0",
+      "numpy==2.5.5",
+      "pandas==2.3.3",
+      "scipy==1.18.1",
+      "torch==2.11.0",
+      "orb-models==0.7.0",
+      "tabpfn==10.5.0",
+      "phonopy==4.14.0",
+      "ase==3.30.0",
+      "spglib==2.8.0",
+      "lightgbm==4.7.0"
+    ]
+  }
+}
