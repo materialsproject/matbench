@@ -1,0 +1,34 @@
+{
+  "policy_id": "roost_all_tasks_sigma_floor_global_clip_v1",
+  "scope": "all 13 Matbench v0.1 tasks; all search and refit trials",
+  "robust_l1": {
+    "sigma_floor_normalized": 0.001,
+    "effective_log_std": "clamp_min(raw_log_std, log(sigma_floor_normalized))",
+    "formula": "mean(sqrt(2)*abs(mean-target)*exp(-effective_log_std)+effective_log_std)",
+    "below_floor_log_std_gradient": "zero; torch.clamp_min boundary convention",
+    "applies_to": "all robust regression candidates; ordinary L1 and classification CE objectives unchanged"
+  },
+  "gradient_clipping": {
+    "applies_to": "all candidates, including ordinary L1 and classification CE",
+    "norm_type": 2.0,
+    "max_norm": 1.0,
+    "norm_dtype": "float64",
+    "coefficient": "min(1, max_norm/(global_norm+epsilon))",
+    "epsilon": 1e-06,
+    "timing": "after backward and finite raw-gradient check; before optimizer.step"
+  },
+  "finite_guards": [
+    "output",
+    "loss",
+    "raw_gradients",
+    "parameters_before_step",
+    "optimizer_state_before_step",
+    "parameters_after_step",
+    "optimizer_state_after_step"
+  ],
+  "failure_policy": "stop trial; never skip batch or sanitize non-finite values",
+  "changes_objective_and_optimization": true,
+  "requires_fresh_five_fold_training": true,
+  "torch_version": "2.12.0+cu126",
+  "source_sha256": "909b91ce676ca2fb411bee122e3e221c46029600ffab81d74b7a4f52acf0fa4f"
+}

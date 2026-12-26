@@ -1,0 +1,15 @@
+{
+  "scope": "Historical records only; no earlier prediction, checkpoint, selection or score is reused for current v3 tasks.",
+  "records": {
+    "baseline_gap": {
+      "scope": "historical_only_excluded_from_current_scores",
+      "results_sha256": "22ac6cd70ef2c3e54fdc1ed290d6b6a934f2ff81e1674a395669a620e243039e",
+      "prediction_file_included": false
+    },
+    "tuned_gap": {
+      "scope": "historical_only_excluded_from_current_scores",
+      "results_sha256": "eb1e696faac91916d19e0b4bcb9b4d0759d2c65d1b7e12dab010adc73bfa253a",
+      "prediction_file_included": false
+    }
+  }
+}

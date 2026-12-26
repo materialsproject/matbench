@@ -1,0 +1,23 @@
+{
+  "started_utc": "2026-11-25T07:37:20.564340+00:00",
+  "completed_utc": "2026-12-01T14:45:08.077820+00:00",
+  "wall_seconds": 544115.377650516,
+  "recorded_invocation_wall_seconds": 544115.377650516,
+  "unaccounted_interrupted_invocations": 0,
+  "worker_configuration": {
+    "gpu_workers": 3,
+    "cpu_workers": 1,
+    "gpu_threads": 2,
+    "cpu_threads": 4,
+    "cpu_tasks": [
+      "matbench_steels",
+      "matbench_jdft2d",
+      "matbench_phonons",
+      "matbench_dielectric"
+    ],
+    "gpu_policy": "Independent processes on the same CUDA GPU; preflight concurrent smoke before formal training; no silent CPU fallback or dynamic scientific-budget changes.",
+    "assignment_rationale": "CPU runs the three smallest datasets and dielectric (whose recovered optimizer policy has completed a full CPU run); three independent GPU workers run the other tasks. Devices are resource assignments, with identical mathematical policy and candidate/seed/budget rules. No task-specific loss or clipping settings."
+  },
+  "timing_scope": "Active v3 suite invocation wall time through final validation, across concurrent CPU/GPU tasks. Excludes all historical baseline/v1/v2/recovery training and final archive serialization; not summed GPU-hours.",
+  "state": "completed"
+}

@@ -1,0 +1,601 @@
+{
+  "checked_utc": "2026-11-25T07:29:40.761900+00:00",
+  "usage": "Historical evidence only; all v3 tasks are retrained from initialization.",
+  "decision": "Earlier expt_gap baseline/tuned and v1 results, all 12 successful v2 task results, and the complete dielectric-only recovery result were known before this v3 rerun. The v2 dielectric full refit failed numerically; its fresh recovery used a normalized sigma floor and global gradient clipping chosen from training-only overflow diagnostics. v3 applies that same stability policy to all 13 tasks, with the floor applying only to robust regression losses and clipping/finite guards applying to every candidate including ordinary L1 and cross-entropy. This changes the objective/optimization and is not an algebraically equivalent repair. Candidate grids, seeds, splits, budgets and ensemble size are unchanged. All v3 searches and refits start afresh; report every v3 result regardless of improvement, never choose the better old/new score. This is an explicitly disclosed follow-up benchmark, not an untouched-test experiment.",
+  "completed_tasks": [
+    {
+      "task": "matbench_steels",
+      "profile": "v2",
+      "verification": "passed",
+      "results_sha256": "7322fd5926f1c5e92c2775445dd94530cc5d685fecef5d63f46ac0beb374e582",
+      "scores": {
+        "mae": {
+          "mean": 113.8111912374892,
+          "max": 139.67829235446067,
+          "min": 84.52515811011907,
+          "std": 19.844999478877984
+        },
+        "rmse": {
+          "mean": 173.51052239203995,
+          "max": 219.15651800398223,
+          "min": 118.1554027515518,
+          "std": 34.89896107238898
+        },
+        "mape": {
+          "mean": 0.0811507758486087,
+          "max": 0.09678062262236636,
+          "min": 0.06258869249772298,
+          "std": 0.012762422899159761
+        },
+        "max_error": {
+          "mean": 686.9543229166668,
+          "max": 1022.9100260416669,
+          "min": 369.76255696614567,
+          "std": 217.95134422154527
+        }
+      }
+    },
+    {
+      "task": "matbench_jdft2d",
+      "profile": "v2",
+      "verification": "passed",
+      "results_sha256": "74017a9d04cd67a32ddef240a6552eeb31eb5d90dd0d630fca8ebc006c178e6d",
+      "scores": {
+        "mae": {
+          "mean": 47.16736431927123,
+          "max": 64.60788036202591,
+          "min": 34.995999382567945,
+          "std": 10.953297601765032
+        },
+        "rmse": {
+          "mean": 120.47903322435938,
+          "max": 177.96570648900183,
+          "min": 67.62622192538574,
+          "std": 45.11499777182954
+        },
+        "mape": {
+          "mean": 4.340292121504458,
+          "max": 19.597798574549927,
+          "min": 0.34255299645732,
+          "std": 7.630218260811077
+        },
+        "max_error": {
+          "mean": 822.0431292432802,
+          "max": 1556.0424767950149,
+          "min": 405.2538772583008,
+          "std": 406.3281427733567
+        }
+      }
+    },
+    {
+      "task": "matbench_expt_is_metal",
+      "profile": "v2",
+      "verification": "passed",
+      "results_sha256": "b55f1c9969787c117ddd3c0f9fc782f76579ee21a8ed10a6396061e1eb8d1720",
+      "scores": {
+        "accuracy": {
+          "mean": 0.9063185588708679,
+          "max": 0.9166666666666666,
+          "min": 0.8902439024390244,
+          "std": 0.009156371397272448
+        },
+        "balanced_accuracy": {
+          "mean": 0.9062506173672583,
+          "max": 0.9166074526976783,
+          "min": 0.8900437907956704,
+          "std": 0.00920293762209134
+        },
+        "f1": {
+          "mean": 0.9042291173018538,
+          "max": 0.9151138716356108,
+          "min": 0.8841201716738197,
+          "std": 0.0109497495746239
+        },
+        "rocauc": {
+          "mean": 0.9619278896531857,
+          "max": 0.9679658962540301,
+          "min": 0.9562711724365861,
+          "std": 0.003870570621899933
+        }
+      }
+    },
+    {
+      "task": "matbench_expt_gap",
+      "profile": "v2",
+      "verification": "passed",
+      "results_sha256": "fcd710860b63578adff9f19ab0df0751b8b8b0fbee9f664fb48fb0ad7daa37d1",
+      "scores": {
+        "mae": {
+          "mean": 0.3669321184126174,
+          "max": 0.3979207193087806,
+          "min": 0.3389767735396181,
+          "std": 0.020110601411816448
+        },
+        "rmse": {
+          "mean": 0.8426870958421325,
+          "max": 0.9435316964825979,
+          "min": 0.7476961066052279,
+          "std": 0.06292685454435566
+        },
+        "mape": {
+          "mean": 0.35647029212497494,
+          "max": 0.37833850043497463,
+          "min": 0.31083985456612856,
+          "std": 0.024192103310285498
+        },
+        "max_error": {
+          "mean": 6.637936599731445,
+          "max": 9.897725228468577,
+          "min": 4.597548610369365,
+          "std": 1.8494822483613238
+        }
+      }
+    },
+    {
+      "task": "matbench_glass",
+      "profile": "v2",
+      "verification": "passed",
+      "results_sha256": "79c84462c1853eb6ffceac6b13ffe72c0ef8021dbc505e168e3ef74d278d98b0",
+      "scores": {
+        "accuracy": {
+          "mean": 0.878169014084507,
+          "max": 0.8987676056338029,
+          "min": 0.8565140845070423,
+          "std": 0.014124064169106762
+        },
+        "balanced_accuracy": {
+          "mean": 0.8451166276840564,
+          "max": 0.866636158536815,
+          "min": 0.8224935311465407,
+          "std": 0.015814969016272194
+        },
+        "f1": {
+          "mean": 0.915026445806274,
+          "max": 0.9297495418448382,
+          "min": 0.8994447871684146,
+          "std": 0.010048749693485123
+        },
+        "rocauc": {
+          "mean": 0.9323996339024416,
+          "max": 0.9572245887993732,
+          "min": 0.9122382797934485,
+          "std": 0.015675800776248628
+        }
+      }
+    },
+    {
+      "task": "matbench_phonons",
+      "profile": "v2",
+      "verification": "passed",
+      "results_sha256": "17b8c1723ba4d8ae6db1ef1c1f17138bf6060b7e8a668db5d72379e9eac45b31",
+      "scores": {
+        "mae": {
+          "mean": 49.524444034873206,
+          "max": 60.497779983792704,
+          "min": 42.10829199569026,
+          "std": 6.76140410563847
+        },
+        "rmse": {
+          "mean": 118.94677710894408,
+          "max": 184.03239171094273,
+          "min": 89.91348475186744,
+          "std": 33.23171693174022
+        },
+        "mape": {
+          "mean": 0.08495936803844846,
+          "max": 0.10994696999839279,
+          "min": 0.06902312690637159,
+          "std": 0.014217753961323633
+        },
+        "max_error": {
+          "mean": 1234.8775791626224,
+          "max": 2019.541548484673,
+          "min": 860.5945847320294,
+          "std": 408.694205438415
+        }
+      }
+    },
+    {
+      "task": "matbench_log_gvrh",
+      "profile": "v2",
+      "verification": "passed",
+      "results_sha256": "6a686e552cad5e7544a87249b45c89682761e09e03bc4bc0853fc43942534e4d",
+      "scores": {
+        "mae": {
+          "mean": 0.09946150150466153,
+          "max": 0.10375212295956358,
+          "min": 0.09686112494186776,
+          "std": 0.0023761875571809785
+        },
+        "rmse": {
+          "mean": 0.15398380027992498,
+          "max": 0.16317794252051326,
+          "min": 0.14825012905285737,
+          "std": 0.005588290955471164
+        },
+        "mape": {
+          "mean": 0.07757593220592669,
+          "max": 0.08004577840813651,
+          "min": 0.07418787837620093,
+          "std": 0.0022097976201197866
+        },
+        "max_error": {
+          "mean": 1.3480721811128054,
+          "max": 2.1898107392962634,
+          "min": 0.9074066921233925,
+          "std": 0.4473985132893593
+        }
+      }
+    },
+    {
+      "task": "matbench_log_kvrh",
+      "profile": "v2",
+      "verification": "passed",
+      "results_sha256": "bc4b6a358537e898ada08bdca5d65f0f0000f6cb79b007a369e3446afea01605",
+      "scores": {
+        "mae": {
+          "mean": 0.07535675702924594,
+          "max": 0.08010565981872302,
+          "min": 0.07177764751486695,
+          "std": 0.0028196338091410885
+        },
+        "rmse": {
+          "mean": 0.145516668287364,
+          "max": 0.15622259599312974,
+          "min": 0.1304460343078768,
+          "std": 0.008891698529919922
+        },
+        "mape": {
+          "mean": 0.050894824450169275,
+          "max": 0.057508286335474966,
+          "min": 0.04574620329318324,
+          "std": 0.0038316686740769526
+        },
+        "max_error": {
+          "mean": 1.5888493152674796,
+          "max": 2.411614829669588,
+          "min": 1.066592657979309,
+          "std": 0.4662001729437505
+        }
+      }
+    },
+    {
+      "task": "matbench_perovskites",
+      "profile": "v2",
+      "verification": "passed",
+      "results_sha256": "047827096a306a8522b8c2a8ea50d0f471ed7b7b4e3dc4259c40a6695ec7e9b4",
+      "scores": {
+        "mae": {
+          "mean": 0.40178063985782053,
+          "max": 0.4128205420370988,
+          "min": 0.39124866470645986,
+          "std": 0.0071607434852521395
+        },
+        "rmse": {
+          "mean": 0.5654519739341115,
+          "max": 0.5751897174536028,
+          "min": 0.5476971048118969,
+          "std": 0.009589535173329672
+        },
+        "mape": {
+          "mean": 0.4657098870364037,
+          "max": 0.5254753187521112,
+          "min": 0.38734901828007556,
+          "std": 0.04586132401510977
+        },
+        "max_error": {
+          "mean": 2.5699440654118857,
+          "max": 2.7698541021347047,
+          "min": 2.186355940500895,
+          "std": 0.1997660421001857
+        }
+      }
+    },
+    {
+      "task": "matbench_mp_is_metal",
+      "profile": "v2",
+      "verification": "passed",
+      "results_sha256": "8e2fd1dca9fd36d13f085c1d6d91e7dcad0aefa120e56c5ae84a16ad77103356",
+      "scores": {
+        "accuracy": {
+          "mean": 0.897392395368162,
+          "max": 0.8999670169156104,
+          "min": 0.895066672949159,
+          "std": 0.0016222099904006104
+        },
+        "balanced_accuracy": {
+          "mean": 0.8926524862013128,
+          "max": 0.8957150699771689,
+          "min": 0.8883902732179305,
+          "std": 0.0023692802075554833
+        },
+        "f1": {
+          "mean": 0.878894662935535,
+          "max": 0.8824148435336472,
+          "min": 0.8740455856569198,
+          "std": 0.002704582892631275
+        },
+        "rocauc": {
+          "mean": 0.9583467461338971,
+          "max": 0.9603766697059382,
+          "min": 0.9574650622893868,
+          "std": 0.0010775283845435378
+        }
+      }
+    },
+    {
+      "task": "matbench_mp_gap",
+      "profile": "v2",
+      "verification": "passed",
+      "results_sha256": "c8675b76c18e10ac077cbc6fbc5c640f2d70fd234d4a7ab743533d443c8c8fee",
+      "scores": {
+        "mae": {
+          "mean": 0.2529557231174966,
+          "max": 0.2631313558204041,
+          "min": 0.24732985741559244,
+          "std": 0.005602797893128174
+        },
+        "rmse": {
+          "mean": 0.5235890022151863,
+          "max": 0.5421249623392622,
+          "min": 0.5106942604715347,
+          "std": 0.010823546639548232
+        },
+        "mape": {
+          "mean": 4.6336614044493185,
+          "max": 6.381953578076284,
+          "min": 2.627772371581482,
+          "std": 1.3883634855514848
+        },
+        "max_error": {
+          "mean": 6.807373062006633,
+          "max": 7.627084096272786,
+          "min": 5.856201579284669,
+          "std": 0.6640727349289737
+        }
+      }
+    },
+    {
+      "task": "matbench_mp_e_form",
+      "profile": "v2",
+      "verification": "passed",
+      "results_sha256": "c81f1c10f5a6a57ff29e908ff2ba7d7947934c00c59e56f00cfb7678ac159f1d",
+      "scores": {
+        "mae": {
+          "mean": 0.08135694511973775,
+          "max": 0.08282727171983106,
+          "min": 0.08003117363762888,
+          "std": 0.0011283094489242737
+        },
+        "rmse": {
+          "mean": 0.24356296079419146,
+          "max": 0.24622010628503344,
+          "min": 0.2394833629040434,
+          "std": 0.0025946569167513193
+        },
+        "mape": {
+          "mean": 0.4755472151407966,
+          "max": 0.5637256826002617,
+          "min": 0.41259791923113587,
+          "std": 0.05535763457351026
+        },
+        "max_error": {
+          "mean": 4.895984855995015,
+          "max": 6.340813175744628,
+          "min": 3.9265817682009043,
+          "std": 0.9978117129994457
+        }
+      }
+    },
+    {
+      "task": "matbench_dielectric",
+      "profile": "dielectric_recovery",
+      "verification": "passed",
+      "results_sha256": "3756c19a9276d13da3244c5ca821c8b83a3d6da275b0d4e10e96c954bc370142",
+      "scores": {
+        "mae": {
+          "mean": 0.32381988252879157,
+          "max": 0.4268105511024816,
+          "min": 0.21756251761839626,
+          "std": 0.06875722435012309
+        },
+        "rmse": {
+          "mean": 1.7146626791477715,
+          "max": 2.946779467519196,
+          "min": 0.6592874953174616,
+          "std": 0.8211125628549705
+        },
+        "mape": {
+          "mean": 0.09187749855491334,
+          "max": 0.10046192806627866,
+          "min": 0.08008776403448771,
+          "std": 0.007467721966324595
+        },
+        "max_error": {
+          "mean": 34.50837043375717,
+          "max": 59.19538567923225,
+          "min": 13.313273214147028,
+          "std": 18.212987387850482
+        }
+      }
+    }
+  ],
+  "earlier_v1_snapshot": {
+    "checked_utc": "2026-11-22T01:36:00.265Z",
+    "completed_tasks": [
+      {
+        "task": "matbench_expt_gap",
+        "metric": "mae",
+        "unit": "eV",
+        "mean": 0.35846218819679737,
+        "max": 0.38188497171037833,
+        "min": 0.3381452461135504,
+        "std": 0.017590203979574406,
+        "verification": "passed",
+        "results_sha256": "eb1e696faac91916d19e0b4bcb9b4d0759d2c65d1b7e12dab010adc73bfa253a"
+      },
+      {
+        "task": "matbench_steels",
+        "metric": "mae",
+        "unit": "MPa",
+        "mean": 129.54647677784712,
+        "max": 165.38108645203297,
+        "min": 98.41815424520502,
+        "std": 26.8085228996264,
+        "verification": "passed",
+        "results_sha256": "26b28bacc5673a6a21d8200c5278d14cdf68a2a7f784d9db87aa434047a9536e"
+      },
+      {
+        "task": "matbench_jdft2d",
+        "metric": "mae",
+        "unit": "meV/atom",
+        "mean": 49.79427525047741,
+        "max": 63.9378531186269,
+        "min": 33.8250707484692,
+        "std": 12.296557426995786,
+        "verification": "passed",
+        "results_sha256": "7a32d285ea66f54f89f6bc039d670ad457be2292995f4c4bbd8da5a949615daf"
+      },
+      {
+        "task": "matbench_phonons",
+        "metric": "mae",
+        "unit": "cm^-1",
+        "mean": 49.42525784003597,
+        "max": 58.86734689369919,
+        "min": 37.75435542807296,
+        "std": 6.831843147128834,
+        "verification": "passed",
+        "results_sha256": "a4f8490072475fa502cdb469da7e2c4def42fa59555be819429ea783e2e00698"
+      },
+      {
+        "task": "matbench_expt_is_metal",
+        "metric": "rocauc",
+        "unit": null,
+        "mean": 0.9643168842856452,
+        "max": 0.9724655044203917,
+        "min": 0.9563785838221929,
+        "std": 0.006079124038802343,
+        "verification": "passed",
+        "results_sha256": "f81e2e2a0ee43cc89b44183d8b9b5d8b9f37ee9e2f41c975fb013dff6fcd2b3d"
+      },
+      {
+        "task": "matbench_glass",
+        "metric": "rocauc",
+        "unit": null,
+        "mean": 0.9350018643857132,
+        "max": 0.9544675578053732,
+        "min": 0.9201873425159037,
+        "std": 0.013039548893470226,
+        "verification": "passed",
+        "results_sha256": "6555c5914b8192da46ecea3781e3f762b8e66cf3191438917f0cc765c7fef4f0"
+      },
+      {
+        "task": "matbench_dielectric",
+        "metric": "mae",
+        "unit": "unitless",
+        "mean": 0.3339767854509431,
+        "max": 0.4425704614166136,
+        "min": 0.2147998579760528,
+        "std": 0.07861739968841383,
+        "verification": "passed",
+        "results_sha256": "f6ffdc410129600c673e721909e722a3ff2c7a7b14de0e0be3a70669f16e8aad"
+      },
+      {
+        "task": "matbench_log_gvrh",
+        "metric": "mae",
+        "unit": "log10(GPa)",
+        "mean": 0.10005370231189951,
+        "max": 0.10408965404839947,
+        "min": 0.09588927736230117,
+        "std": 0.0027048111613680787,
+        "verification": "passed",
+        "results_sha256": "ae62cbfa9cda013c6d39519cf765b4199a0288786873085157155a7cbea7f923"
+      },
+      {
+        "task": "matbench_log_kvrh",
+        "metric": "mae",
+        "unit": "log10(GPa)",
+        "mean": 0.07479332032289672,
+        "max": 0.0798787572476408,
+        "min": 0.06899555467526565,
+        "std": 0.0037360460337309475,
+        "verification": "passed",
+        "results_sha256": "57cea8a915c460c06225d679c45eba5a210dcb0c60b451e063e54a8e471c0865"
+      },
+      {
+        "task": "matbench_perovskites",
+        "metric": "mae",
+        "unit": "eV/unit cell",
+        "mean": 0.4011652888991956,
+        "max": 0.411653640651854,
+        "min": 0.39158275977466034,
+        "std": 0.006721903505504222,
+        "verification": "passed",
+        "results_sha256": "b71cec701ba40594cd5e62f0f38797329ccc420ae9b50e67090e56b36bc9ef99"
+      },
+      {
+        "task": "matbench_mp_is_metal",
+        "metric": "rocauc",
+        "unit": null,
+        "mean": 0.9581449584445778,
+        "max": 0.959603593248102,
+        "min": 0.9562804148233168,
+        "std": 0.0012433220805433433,
+        "verification": "passed",
+        "results_sha256": "eba8093dd2ac462ff51cbf94be04f9648f28f2f18fd5cd061cc49cf0dd185e00"
+      }
+    ],
+    "pending_tasks": [
+      {
+        "task": "matbench_mp_gap",
+        "state": "failed",
+        "phase": "refit",
+        "fold": 1,
+        "epoch": 142,
+        "target_epoch": 188,
+        "error": "Training metrics became non-finite",
+        "updated_utc": "2026-11-21T04:42:55.063201+00:00"
+      },
+      {
+        "task": "matbench_mp_e_form",
+        "state": "running",
+        "phase": "search_stage_one",
+        "fold": 3,
+        "epoch": 70,
+        "target_epoch": 100,
+        "error": null,
+        "updated_utc": "2026-11-22T01:35:54.310793+00:00"
+      }
+    ],
+    "pr_status": "not_ready_all_13_required",
+    "known_issue": "Confirmed upstream amax implementation bug; original CUDA non-finite failure has not yet been reproduced in CPU replay.",
+    "usage": "Historical v1 snapshot only. These predictions, selections and weights are excluded from the unified corrected v2 benchmark.",
+    "v1_code_manifest_sha256": "bd4ffd2fc06dcacd2c8560fad4219c3b964f7f90f98de9fc4db99c6e60872e98",
+    "fold_numbering": "pending_tasks.fold uses one-based human-readable fold numbers; underlying run artifacts use zero-based fold indices."
+  },
+  "old_v2_failure": {
+    "task": "matbench_dielectric",
+    "fold": 0,
+    "member": 1,
+    "seed": 10102,
+    "epoch": 201,
+    "target_epoch": 243,
+    "diagnosis": "CPU replay of the last finite checkpoint first overflowed exp(-log_std); minimum log_std approximately -309.32. FP64 loss alone did not prevent FP32 backward overflow. Original CUDA first failing operator was not logged.",
+    "preserved": true
+  },
+  "dielectric_recovery": {
+    "full_five_fold_training": "completed",
+    "refit_members": 15,
+    "completed_utc": "2026-11-22T13:38:32+00:00",
+    "independent_recheck_utc_date": "2026-11-25",
+    "replayed_predictions_max_absolute_difference": 0.0,
+    "mae": 0.32381988252879157,
+    "reason_not_combined_with_v2_for_general_purpose": "Only dielectric had a separate human-chosen objective/optimization policy."
+  },
+  "source_evidence_sha256": {
+    "v2_plan": "f39f24a6f4c6ec1cc2ecbb764d2d4839a6c08e6bf8351c00a3a936c74a930445",
+    "v2_code_manifest": "25034a08f969a8ef582413ff3e65e04e2884af5e4aa8f7691715b86b775f5bb6",
+    "recovery_code_manifest": "5d32b86a9ba4892c5539b1833e8d66b1dc83444f73504ddb30de272eeac89c60",
+    "mixed_unpublished_result": "956b8ee3f085d9fd7ae86b94ba91a46397d863fa4df4a2a02710fd5f9310e964"
+  }
+}

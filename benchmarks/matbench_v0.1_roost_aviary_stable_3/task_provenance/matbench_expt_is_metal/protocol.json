@@ -1,0 +1,647 @@
+{
+  "protocol_version": 5,
+  "task": "matbench_expt_is_metal",
+  "smoke": false,
+  "numerical_repair": {
+    "fix_id": "aviary_grouped_extrema_native_v1",
+    "changed_reductions": [
+      "amax",
+      "max",
+      "amin",
+      "min"
+    ],
+    "unchanged_reductions": "delegated to the original segments.scatter_reduce",
+    "implementation": "torch.Tensor.scatter_reduce(include_self=False)",
+    "upstream_inplace_compatibility": "clone extrema input without detach, preserving backward values before upstream gate -= group_max",
+    "torch_version": "2.12.0+cu126",
+    "scope": "process-local aviary.segments.scatter_reduce; restored on context exit",
+    "requires_new_protocol": true,
+    "adapter_sha256": "e9d04df10fae69a44ca46206d5aeb126234ed7260ad9c36f4c9c39182af8aabf",
+    "segments_source_sha256": "68471c0a049dd26364d9f50a97775a74958c562423afbe974fbf759966de26e7",
+    "original_scatter_source_sha256": "470d2681cf1725e0bbe90485a08a21c196f2afc757fb51d3ca75fbb3a0672539"
+  },
+  "numerical_repair_sha256": "b24ad9ffcc313526656d841c8a1ac6460a4d6390e5dd7ed155e210733edea64b",
+  "training_stability": {
+    "policy_id": "roost_all_tasks_sigma_floor_global_clip_v1",
+    "scope": "all 13 Matbench v0.1 tasks; all search and refit trials",
+    "robust_l1": {
+      "sigma_floor_normalized": 0.001,
+      "effective_log_std": "clamp_min(raw_log_std, log(sigma_floor_normalized))",
+      "formula": "mean(sqrt(2)*abs(mean-target)*exp(-effective_log_std)+effective_log_std)",
+      "below_floor_log_std_gradient": "zero; torch.clamp_min boundary convention",
+      "applies_to": "all robust regression candidates; ordinary L1 and classification CE objectives unchanged"
+    },
+    "gradient_clipping": {
+      "applies_to": "all candidates, including ordinary L1 and classification CE",
+      "norm_type": 2.0,
+      "max_norm": 1.0,
+      "norm_dtype": "float64",
+      "coefficient": "min(1, max_norm/(global_norm+epsilon))",
+      "epsilon": 1e-06,
+      "timing": "after backward and finite raw-gradient check; before optimizer.step"
+    },
+    "finite_guards": [
+      "output",
+      "loss",
+      "raw_gradients",
+      "parameters_before_step",
+      "optimizer_state_before_step",
+      "parameters_after_step",
+      "optimizer_state_after_step"
+    ],
+    "failure_policy": "stop trial; never skip batch or sanitize non-finite values",
+    "changes_objective_and_optimization": true,
+    "requires_fresh_five_fold_training": true,
+    "torch_version": "2.12.0+cu126",
+    "source_sha256": "909b91ce676ca2fb411bee122e3e221c46029600ffab81d74b7a4f52acf0fa4f"
+  },
+  "training_stability_sha256": "db7c64fc48520cbc6892dea83123e6beeda5599eec74f57c7467a2e8f66679ba",
+  "task_metadata": {
+    "input_type": "composition",
+    "task_type": "classification",
+    "target": "is_metal",
+    "unit": null,
+    "n_samples": 4921
+  },
+  "selection_metric": {
+    "name": "rocauc",
+    "direction": "max"
+  },
+  "input_transform": "element_composition_atomic_fraction_graph_v1",
+  "feature_cache": {
+    "schema": "element_graph_v1",
+    "input_sha256": "c67a4d1fe272eac8c268aefa02f8975ea7e584cb5e6995a7212b974a8600e786",
+    "n_samples": 4921,
+    "n_unique_compositions": 4917,
+    "elements": [
+      1,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      90,
+      92
+    ],
+    "npz_sha256": "1d20679f7be4c122ed0637a8ee73fbc986da6f1573a4e8df4e4d71f419bd041e"
+  },
+  "classification_output": {
+    "positive_label": true,
+    "class_indices": {
+      "False": 0,
+      "True": 1
+    },
+    "head": "two_logits",
+    "loss": "cross_entropy",
+    "prediction": "softmax_positive_probability",
+    "ensemble": "arithmetic_mean_of_probabilities"
+  },
+  "declared_plan_sha256": "a821feefbca92a8463b7263e5e1449c428ac9f36f426670ed94a78624e48fafe",
+  "declared_plan": {
+    "status": "frozen_before_uniform_stability_rerun",
+    "task": "matbench_expt_is_metal",
+    "objective": "Evaluate one uniform stable RooSt procedure on all 13 Matbench tasks using only composition; fold-local automatic selection.",
+    "prior_run": {
+      "known_results": "Earlier expt_gap baseline/tuned and v1 results, all 12 successful v2 task results, and the complete dielectric-only recovery result were known before this v3 rerun. The v2 dielectric full refit failed numerically; its fresh recovery used a normalized sigma floor and global gradient clipping chosen from training-only overflow diagnostics. v3 applies that same stability policy to all 13 tasks, with the floor applying only to robust regression losses and clipping/finite guards applying to every candidate including ordinary L1 and cross-entropy. This changes the objective/optimization and is not an algebraically equivalent repair. Candidate grids, seeds, splits, budgets and ensemble size are unchanged. All v3 searches and refits start afresh; report every v3 result regardless of improvement, never choose the better old/new score. This is an explicitly disclosed follow-up benchmark, not an untouched-test experiment.",
+      "reuse_policy": "Every fold starts fresh search and three fresh refits. No historical weights, selections, optimizer states or predictions enter this protocol."
+    },
+    "evidence": {
+      "original_paper": "https://arxiv.org/html/1910.00617v4",
+      "paper_methods": {
+        "epochs": 250,
+        "optimizer": "Adam",
+        "learning_rate": 0.0003,
+        "weight_decay": 1e-06,
+        "batch_size": 128,
+        "ensemble_members": 10,
+        "output_hidden_units_as_current_official_code": [
+          1024,
+          512,
+          256,
+          128,
+          64
+        ],
+        "architecture_rationale": "Authors deliberately overparameterized the model for the OQMD training dataset; these capacities were reused across the paper's tasks, not selected specifically for this Matbench split.",
+        "typographical_note": "The arXiv HTML Methods say 126 for the fourth hidden layer; current official implementation uses 128. Use the actual implementation."
+      },
+      "official_example": "https://github.com/CompRhys/aviary/blob/3f4db21c2b807ebe993f02d8ba13aafbdd7e07a1/examples/roost-example.py",
+      "official_model": "https://github.com/CompRhys/aviary/blob/3f4db21c2b807ebe993f02d8ba13aafbdd7e07a1/aviary/roost/model.py",
+      "official_notebook": "https://github.com/CompRhys/aviary/blob/3f4db21c2b807ebe993f02d8ba13aafbdd7e07a1/examples/notebooks/Roost.ipynb"
+    },
+    "fixed_model_settings": {
+      "elem_embedding": "matscholar200",
+      "elem_fea_len": 64,
+      "n_graph": 3,
+      "elem_heads": 3,
+      "elem_gate": [
+        256
+      ],
+      "elem_msg": [
+        256
+      ],
+      "cry_heads": 3,
+      "cry_gate": [
+        256
+      ],
+      "cry_msg": [
+        256
+      ],
+      "optimizer": "AdamW",
+      "optimizer_note": "Keep the current Aviary/issue optimizer across candidates; this is a tuned Aviary RooSt submission, not a claim of exact paper replication.",
+      "weight_decay": 1e-06,
+      "batch_size": 128,
+      "scheduler": "constant_learning_rate",
+      "no_external_supervised_pretraining": true,
+      "no_target_clipping": true,
+      "loss": "CrossEntropyLoss with two logits and flattened int64 binary targets"
+    },
+    "candidates": [
+      {
+        "id": "small_ce",
+        "trunk_hidden": [
+          128,
+          128
+        ],
+        "out_hidden": [
+          64,
+          64
+        ],
+        "learning_rate": 0.0003,
+        "robust": false,
+        "embedding_trainable": true
+      },
+      {
+        "id": "large_ce",
+        "trunk_hidden": [
+          1024,
+          512
+        ],
+        "out_hidden": [
+          256,
+          128,
+          64
+        ],
+        "learning_rate": 0.0003,
+        "robust": false,
+        "embedding_trainable": true
+      },
+      {
+        "id": "large_low_lr",
+        "trunk_hidden": [
+          1024,
+          512
+        ],
+        "out_hidden": [
+          256,
+          128,
+          64
+        ],
+        "learning_rate": 0.0001,
+        "robust": false,
+        "embedding_trainable": true
+      },
+      {
+        "id": "large_high_lr",
+        "trunk_hidden": [
+          1024,
+          512
+        ],
+        "out_hidden": [
+          256,
+          128,
+          64
+        ],
+        "learning_rate": 0.001,
+        "robust": false,
+        "embedding_trainable": true
+      },
+      {
+        "id": "large_frozen_embedding",
+        "trunk_hidden": [
+          1024,
+          512
+        ],
+        "out_hidden": [
+          256,
+          128,
+          64
+        ],
+        "learning_rate": 0.0003,
+        "robust": false,
+        "embedding_trainable": false
+      }
+    ],
+    "selection": {
+      "outer_folds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "independent_selection_in_each_outer_fold": true,
+      "inner_split": {
+        "validation_fraction": 0.1,
+        "seed_rule": "42 + outer_fold",
+        "source": "official outer-training samples only",
+        "stratify": true
+      },
+      "candidate_model_seed_rule": "1701 + 1000 * outer_fold",
+      "stage_one_epochs": 100,
+      "stage_one_promote": 2,
+      "stage_one_ranking": "highest inner-validation ROC AUC over epochs 1 through 100; deterministic candidate-order ties",
+      "stage_two_total_epochs": 250,
+      "stage_two_rule": "Continue only the two selected candidates, retaining optimizer, RNG, dataloader RNG and normalizer states from epoch 100. No additional candidates.",
+      "final_selection": "highest inner-validation ROC AUC among the two finalists; deterministic candidate-order ties",
+      "selected_epoch": "earliest epoch attaining the selected candidate best ROC AUC",
+      "failed_candidate_policy": "Non-finite loss/predictions fail that candidate and are logged, never silently replaced by a different trial. A fold must have two successful stage-one candidates to proceed.",
+      "outer_test_access": "No outer test targets or scores enter fitting, hyperparameter selection or refitting; final scores only after all five ensembles for the task complete."
+    },
+    "refit": {
+      "training_samples": "all samples from the official outer-training fold, including the former inner-validation samples",
+      "fresh_initialization": true,
+      "normalizer": "none for classification",
+      "epochs": "the selected inner-validation best_epoch, fixed before refit",
+      "checkpoint": "final refit epoch, no validation-based selection during refit",
+      "ensemble_members": 3,
+      "seed_rule": "10001 + 1000 * outer_fold + member_seed_offset",
+      "member_seed_offsets": [
+        0,
+        101,
+        211
+      ],
+      "aggregation": "unweighted arithmetic mean of three P(target=True) probabilities"
+    },
+    "final_evaluation": {
+      "when": "only after all five folds have selection, three full-training refits, and verified prediction IDs",
+      "checks": [
+        "test IDs match official order",
+        "all predictions finite",
+        "4921 official samples appear once across five test folds",
+        "Matbench validate returns no errors",
+        "saved result readback succeeds",
+        "current submission check passes"
+      ],
+      "report": "Report all five folds from the uniform v3 policy and all 13 tasks regardless of performance relative to prior results; disclose previous test-score exposure."
+    },
+    "budget": {
+      "search_epochs_per_outer_fold_upper_bound": 800,
+      "search_epochs_all_folds_upper_bound": 4000,
+      "refit_epochs_all_folds_upper_bound": 3750,
+      "total_epochs_upper_bound": 7750,
+      "timing_required_before_launch": "Run full-fold-0 data smoke with two epochs per candidate, promote two to three, and three short refits, without any outer-test scoring. Measure concurrently using declared CPU/GPU lanes; keep formal budget unchanged.",
+      "device_status": "cuda, 2 threads; fixed before training and matched by checkpoint verification; no automatic fallback or task-specific stability settings.",
+      "fallback": "No automatic budget, seed, ensemble-size, device or hyperparameter changes after launch. Record failures and stop the affected task; preserve other completed results."
+    },
+    "input_type": "composition",
+    "task_type": "classification",
+    "target": "is_metal",
+    "unit": null,
+    "n_samples": 4921,
+    "raw_dataset_sha256": "8f2a4f9bacdcbc5c2c73615629ee7986f09d39bed40ba7db52b61b2889730887",
+    "input_conversion": "Composition strings are parsed as elemental fractions. Structure inputs contribute element_composition only, without lattice, coordinates or structural neighbors. Preserve every official row and polymorph; do not deduplicate.",
+    "numerical_repair": {
+      "fix_id": "aviary_grouped_extrema_native_v1",
+      "changed_reductions": [
+        "amax",
+        "max",
+        "amin",
+        "min"
+      ],
+      "unchanged_reductions": "delegated to the original segments.scatter_reduce",
+      "implementation": "torch.Tensor.scatter_reduce(include_self=False)",
+      "upstream_inplace_compatibility": "clone extrema input without detach, preserving backward values before upstream gate -= group_max",
+      "torch_version": "2.12.0+cu126",
+      "scope": "process-local aviary.segments.scatter_reduce; restored on context exit",
+      "requires_new_protocol": true,
+      "adapter_sha256": "e9d04df10fae69a44ca46206d5aeb126234ed7260ad9c36f4c9c39182af8aabf",
+      "segments_source_sha256": "68471c0a049dd26364d9f50a97775a74958c562423afbe974fbf759966de26e7",
+      "original_scatter_source_sha256": "470d2681cf1725e0bbe90485a08a21c196f2afc757fb51d3ca75fbb3a0672539"
+    },
+    "numerical_repair_sha256": "b24ad9ffcc313526656d841c8a1ac6460a4d6390e5dd7ed155e210733edea64b",
+    "training_stability": {
+      "policy_id": "roost_all_tasks_sigma_floor_global_clip_v1",
+      "scope": "all 13 Matbench v0.1 tasks; all search and refit trials",
+      "robust_l1": {
+        "sigma_floor_normalized": 0.001,
+        "effective_log_std": "clamp_min(raw_log_std, log(sigma_floor_normalized))",
+        "formula": "mean(sqrt(2)*abs(mean-target)*exp(-effective_log_std)+effective_log_std)",
+        "below_floor_log_std_gradient": "zero; torch.clamp_min boundary convention",
+        "applies_to": "all robust regression candidates; ordinary L1 and classification CE objectives unchanged"
+      },
+      "gradient_clipping": {
+        "applies_to": "all candidates, including ordinary L1 and classification CE",
+        "norm_type": 2.0,
+        "max_norm": 1.0,
+        "norm_dtype": "float64",
+        "coefficient": "min(1, max_norm/(global_norm+epsilon))",
+        "epsilon": 1e-06,
+        "timing": "after backward and finite raw-gradient check; before optimizer.step"
+      },
+      "finite_guards": [
+        "output",
+        "loss",
+        "raw_gradients",
+        "parameters_before_step",
+        "optimizer_state_before_step",
+        "parameters_after_step",
+        "optimizer_state_after_step"
+      ],
+      "failure_policy": "stop trial; never skip batch or sanitize non-finite values",
+      "changes_objective_and_optimization": true,
+      "requires_fresh_five_fold_training": true,
+      "torch_version": "2.12.0+cu126",
+      "source_sha256": "909b91ce676ca2fb411bee122e3e221c46029600ffab81d74b7a4f52acf0fa4f"
+    },
+    "training_stability_sha256": "db7c64fc48520cbc6892dea83123e6beeda5599eec74f57c7467a2e8f66679ba",
+    "execution": {
+      "device": "cuda",
+      "threads": 2
+    },
+    "training_stability_disclosure": "The same sigma floor 1e-3 (normalized robust regression only), global L2 gradient clip 1.0 with FP64 norm (all candidates), and per-step finite guards apply to every task. L1 and cross-entropy objectives are unchanged; their optimization is clipped. This is a substantive declared training policy, not a rare-event-only correction."
+  },
+  "runner_sha256": "b34735bdeada6da7a06d6226e46809aac2c132fd5ff92c7a3decf56b74e9a3d5",
+  "dataset_sha256": "b46f349482718c6541fc06097f012dba58313fcddefc02cc0034bf178650ce18",
+  "raw_dataset_sha256": "8f2a4f9bacdcbc5c2c73615629ee7986f09d39bed40ba7db52b61b2889730887",
+  "official_splits_sha256": "efbc6a9b73aada680162717e198fe60eb399196c002758d89635e4bd18c7d067",
+  "data_hash_purpose": "Integrity only; outer test labels are excluded from optimization and selection",
+  "fixed_model_settings": {
+    "elem_embedding": "matscholar200",
+    "elem_fea_len": 64,
+    "n_graph": 3,
+    "elem_heads": 3,
+    "elem_gate": [
+      256
+    ],
+    "elem_msg": [
+      256
+    ],
+    "cry_heads": 3,
+    "cry_gate": [
+      256
+    ],
+    "cry_msg": [
+      256
+    ],
+    "optimizer": "AdamW",
+    "optimizer_note": "Keep the current Aviary/issue optimizer across candidates; this is a tuned Aviary RooSt submission, not a claim of exact paper replication.",
+    "weight_decay": 1e-06,
+    "batch_size": 128,
+    "scheduler": "constant_learning_rate",
+    "no_external_supervised_pretraining": true,
+    "no_target_clipping": true,
+    "loss": "CrossEntropyLoss with two logits and flattened int64 binary targets"
+  },
+  "candidates": [
+    {
+      "id": "small_ce",
+      "trunk_hidden": [
+        128,
+        128
+      ],
+      "out_hidden": [
+        64,
+        64
+      ],
+      "learning_rate": 0.0003,
+      "robust": false,
+      "embedding_trainable": true
+    },
+    {
+      "id": "large_ce",
+      "trunk_hidden": [
+        1024,
+        512
+      ],
+      "out_hidden": [
+        256,
+        128,
+        64
+      ],
+      "learning_rate": 0.0003,
+      "robust": false,
+      "embedding_trainable": true
+    },
+    {
+      "id": "large_low_lr",
+      "trunk_hidden": [
+        1024,
+        512
+      ],
+      "out_hidden": [
+        256,
+        128,
+        64
+      ],
+      "learning_rate": 0.0001,
+      "robust": false,
+      "embedding_trainable": true
+    },
+    {
+      "id": "large_high_lr",
+      "trunk_hidden": [
+        1024,
+        512
+      ],
+      "out_hidden": [
+        256,
+        128,
+        64
+      ],
+      "learning_rate": 0.001,
+      "robust": false,
+      "embedding_trainable": true
+    },
+    {
+      "id": "large_frozen_embedding",
+      "trunk_hidden": [
+        1024,
+        512
+      ],
+      "out_hidden": [
+        256,
+        128,
+        64
+      ],
+      "learning_rate": 0.0003,
+      "robust": false,
+      "embedding_trainable": false
+    }
+  ],
+  "batch_size": 128,
+  "limit_train": 0,
+  "validation_fraction": 0.1,
+  "split_seed_base": 42,
+  "search_seed_base": 1701,
+  "refit_seed_base": 10001,
+  "fold_seed_stride": 1000,
+  "stage_one_epochs": 100,
+  "max_epochs": 250,
+  "promote": 2,
+  "member_seed_offsets": [
+    0,
+    101,
+    211
+  ],
+  "smoke_refit_epoch_cap": null,
+  "epoch_budget_upper_bound_all_five_folds": 7750,
+  "execution": {
+    "device": "cuda",
+    "precision": "float32",
+    "amp": false,
+    "threads": 2,
+    "matmul_precision": "highest",
+    "cuda_matmul_tf32": false,
+    "cudnn_tf32": false,
+    "deterministic_algorithms": "warn_only",
+    "cudnn_deterministic": true,
+    "cublas_workspace_config": ":4096:8",
+    "torch_cuda_version": "12.6",
+    "gpu_name": "NVIDIA RTX 5000 Ada Generation Laptop GPU",
+    "gpu_capability": [
+      8,
+      9
+    ]
+  },
+  "software": {
+    "python": "3.12.7",
+    "distributions": {
+      "aviary-models": "1.2.1",
+      "matbench": "0.6",
+      "matminer": "0.10.1",
+      "torch": "2.12.0+cu126",
+      "numpy": "2.4.4",
+      "pandas": "2.3.3",
+      "pymatgen": "2026.5.4",
+      "scikit-learn": "1.8.0",
+      "monty": "2026.5.18"
+    },
+    "sources": {
+      "aviary": {
+        "commit": "3f4db21c2b807ebe993f02d8ba13aafbdd7e07a1",
+        "source_sha256": "0fc678d8d1327108edc2a658b1dcb671a1e243ad17d21c10aaf5a9b67b25ee19",
+        "files": {
+          "__init__.py": "57d12fb82eebe59686baef25e92c3b261bfdd166af78cb26c53289910372423b",
+          "cgcnn/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "cgcnn/data.py": "c0b6ff86d3f8f04b8287a945159e88af108755377d53bd9250257b9792e2a26a",
+          "cgcnn/model.py": "4e05d7be41c5632413b6a5de8e865efbd032513b643bfae3c37a376cf131470f",
+          "core.py": "05113ac4cebc9faf581804cf981a352a81de563508abce812da838facedbfd9f",
+          "data.py": "a59070bd0fde45dc742c8d8bb6062e9bc1a6f4ad7bd5292dcc424fc9112d6d60",
+          "losses.py": "42c5513c498022caea412930f33597d400e2db56a91e3a5baeb1c898d079f46e",
+          "networks.py": "97b74ad9957bcfb89394f2cf4455123f51b86fe16b72177b6d8e7330e7b0b15a",
+          "predict.py": "30b59e7b7da859f824d06af9d55718de83a6e0bc8425b2d0ab0583babf30c47a",
+          "roost/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "roost/data.py": "7e402ec841fd3027d1f360c0e3926072e275d0387da551d469c7a001fc5c21d9",
+          "roost/model.py": "e88139ff5446a1bb7bb04a9ae15d68d325dcb52236847f6aa89376d35aeb2707",
+          "scatter.py": "470d2681cf1725e0bbe90485a08a21c196f2afc757fb51d3ca75fbb3a0672539",
+          "segments.py": "68471c0a049dd26364d9f50a97775a74958c562423afbe974fbf759966de26e7",
+          "utils.py": "08f9be8e9885b858946386fffa8e851eb49b39b272e932a136cc510f400daf31",
+          "wren/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "wren/data.py": "ec2799775acf8590f24e61471d2d93621aab3627890ad4cc162d50c1dcde3b72",
+          "wren/model.py": "3430cc765f3bae0d296f6ac21a878649eceba7f4de4fad36e5fe9e469add26cf",
+          "wren/utils.py": "a42fc745eaf6bbe5cdb0a3f163db403afd5081fc92dcb0d4fc4a0a358f087a47",
+          "wrenformer/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "wrenformer/data.py": "097c0b69033e2b3f73e0bec7400fd8f80dd723754a509125ac14c6da12b6abfd",
+          "wrenformer/model.py": "39da8270ea19529a24fa669f9f7633ce7ae3fb6822e0c8383d45aea219583a0d",
+          "embeddings/element/matscholar200.json": "ad8e5d8eeae52ca3b46b33454708ca34802c86402ac1305e6d5d1d5e60fbd44e"
+        }
+      },
+      "matbench": {
+        "commit": "2d69448adcdad77c074ffb87619e17ac14366f39",
+        "source_sha256": "8c109b0b883d79b2a0f2af268c8abbb51ac8c76899582c694acaac7173549463",
+        "files": {
+          "__init__.py": "909686a76841447490afeb69478f5ac00ad24b83e7c46d4d152444e7a1590490",
+          "bench.py": "dc38a5eef58375f525f59806852af588a276d91736894acafe0839a0b55c9ad8",
+          "constants.py": "3d03ca889ce2ed7d4d393aeb56d56fb5bb7409fd29e7b43719266f330273bf58",
+          "data_ops.py": "f791263c675c45b6938c78d856676a6821ac6879526bc9aca7d82523303c3414",
+          "leaderboard.py": "6c8c5daa89987e7a8403ae8ddd8612f33f155ba3dcabda840669960606c1e161",
+          "metadata.py": "e4c38a233b8826d6e5842ad0a8f7d78d0412d8cfbb19f9a837fe1b371325fa29",
+          "task.py": "b5e8c3d1b3fe2635351430443e60dfe30dba0875cd704a2b2ef606cf09256929",
+          "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tests/test_bench.py": "01259ee1d3e72f442f2e81f0de9a94b9e3f569bfa43bbb907dc9388cd3535800",
+          "tests/test_data_ops.py": "b7139800b6725eff5c857db3ad6f82e8e2fd6326f1c4ace46df30d52d63caa39",
+          "tests/test_leaderboard.py": "742b07a8ca684d1a5af1cfe0cf92cf4afa8fd4ffba7399b757912a7589feccd2",
+          "tests/test_metadata.py": "10e9e61d9d49670f8cfd8fdcff4c073b487b2c222d455a04a31fde58cef7068e",
+          "tests/test_submission_validation.py": "dd284b2d8172154eeb7ea377d5a398be6a74c55bb7f6b1077bbaad96d496ada4",
+          "tests/test_task.py": "cffdafa01245964e7febca03435e9336ed3e9af6d0cc5d97cd453394f16a35a1",
+          "tests/test_util.py": "03f5281f161cda3244d0f696dffbbfd19c0f50d8bafc4e033f0a9736ebc83530",
+          "tests/util.py": "a46b982b97f558a6ebd26cbd2968afb8807e6242b43320a2b2d14a84f3d93d9f",
+          "util.py": "fa7a2b2cb991be0f6786482fb1759ed0c081bd06e412ba9e7e334e1168538b91"
+        }
+      }
+    }
+  }
+}

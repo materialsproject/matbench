@@ -1,0 +1,24 @@
+{
+  "authors": "Local reproduction; submitting author to be specified before publication",
+  "algorithm": "RooSt-tuned(3)",
+  "algorithm_long": "Composition-only Aviary RooSt with a frozen six-candidate inner-validation search in each official Matbench outer fold. Candidates run 100 epochs; the best two continue to 250. The selected configuration and epoch count are refit from scratch on all outer-training samples with three fixed seeds; predictions are averaged in eV. This is an exploratory follow-up after observing the preserved single-model baseline, not an exact reproduction of the original 10-model RooSt paper result.",
+  "bibtex_refs": "@article{goodall2020predicting, title={Predicting materials properties without crystal structure: Deep representation learning from stoichiometry}, author={Goodall, Rhys E. A. and Lee, Alpha A.}, journal={Nature Communications}, volume={11}, pages={6280}, year={2020}, doi={10.1038/s41467-020-19964-7}}",
+  "notes": "Local, unpublished result. The submitting author remains a placeholder. Execution: cuda, NVIDIA RTX 5000 Ada Generation Laptop GPU. Frozen upper bound 8250 model epochs; 7344 completed. Mean official five-fold MAE 0.3584621882 eV; prior baseline 0.4418407550 eV. The baseline outer-test performance was known before designing this follow-up. New configurations and epochs use only each fold's inner validation; all ensembles finish before new test scoring. Report both outcomes regardless of improvement. See plan.json, protocol.json, compute.json, summary.json, and verification.json for actual settings, timings, selections, provenance and independent checks.",
+  "requirements": {
+    "python": [
+      "torch==2.12.0",
+      "numpy==2.4.4",
+      "pandas==2.3.3",
+      "pymatgen==2026.5.4",
+      "pymatgen-core==2026.5.18",
+      "scikit-learn==1.8.0",
+      "matminer==0.10.1",
+      "monty==2026.5.18",
+      "scipy==1.17.1",
+      "tensorboard==2.21.0",
+      "wandb==0.31.1",
+      "aviary-models @ git+https://github.com/CompRhys/aviary.git@3f4db21c2b807ebe993f02d8ba13aafbdd7e07a1",
+      "matbench @ git+https://github.com/materialsproject/matbench.git@2d69448adcdad77c074ffb87619e17ac14366f39"
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "authors": "Local reproduction; submitting author to be specified before publication",
+  "algorithm": "RooSt 1.2.1",
+  "algorithm_long": "Composition-only RooSt using Aviary 1.2.1 at a pinned revision. Single-model baseline on matbench_expt_gap using official five-fold splits; 10% of each outer training fold is reserved for inner validation. Each model is trained from scratch for 100 epochs with AdamW and robust L1 loss; the checkpoint with lowest exact inner-validation MAE is used. The issue #116 example architecture is adapted to current Aviary. Element embeddings (matscholar200) remain trainable. This is not a complete reproduction of the original paper or a tuned state-of-the-art submission.",
+  "bibtex_refs": "@article{goodall2020predicting, title={Predicting materials properties without crystal structure: Deep representation learning from stoichiometry}, author={Goodall, Rhys E. A. and Lee, Alpha A.}, journal={Nature Communications}, volume={11}, pages={6280}, year={2020}, doi={10.1038/s41467-020-19964-7}}",
+  "notes": "Local, unpublished experiment prepared toward issue #116. Author identity must be finalized before a public submission. CPU training, one model per fold, seeds 42 through 46, batch size 128, learning rate 3e-4, weight decay 1e-6. Inner validation data are not refit into the final model. No test labels are used for model selection. All five models are frozen before test scoring. The standalone config and fold histories record provenance.",
+  "requirements": {
+    "python": [
+      "torch==2.12.0",
+      "numpy==2.4.4",
+      "pandas==2.3.3",
+      "pymatgen==2026.5.4",
+      "pymatgen-core==2026.5.18",
+      "scikit-learn==1.8.0",
+      "matminer==0.10.1",
+      "monty==2026.5.18",
+      "scipy==1.17.1",
+      "tensorboard==2.21.0",
+      "wandb==0.31.1",
+      "aviary-models @ git+https://github.com/CompRhys/aviary.git@3f4db21c2b807ebe993f02d8ba13aafbdd7e07a1",
+      "matbench @ git+https://github.com/materialsproject/matbench.git@2d69448adcdad77c074ffb87619e17ac14366f39"
+    ]
+  }
+}
