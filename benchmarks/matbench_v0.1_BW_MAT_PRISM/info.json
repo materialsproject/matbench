@@ -1,0 +1,31 @@
+{
+  "authors": "Theo Coleman (BespokeWorks AI Ltd)",
+  "algorithm": "BW-MAT-PRISM",
+  "algorithm_long": "BW-MAT-PRISM: Strictly inside-fold composition-only multi-paradigm ensemble combining 422 stateless Matminer + metallurgical physics descriptors across permissive TabICL v2 (BSD-3-Clause), LOO-tuned ARD Matern-3/2 + Laplacian kernel ridge/logistic regression, multi-config ExtraTrees quantile forest (tree-level median/mean), CatBoost, LightGBM, XGBoost, and a Bayes-optimal zero-inflated Hurdle_Prism specialist (for matbench_expt_gap), fused via inner 3-fold OOF simplex gating.",
+  "bibtex_refs": [
+    "@article{dunn2020matbench, author={Alexander Dunn and Qi Wang and Alex Ganose and Daniel Dopp and Anubhav Jain}, title={Benchmarking materials property prediction methods: the Matbench test set and Automatminer reference algorithm}, journal={npj Computational Materials}, volume={6}, year={2020}, doi={10.1038/s41524-020-00406-3}}",
+    "@article{ward2016general, author={Logan Ward and Ankit Agrawal and Alok Choudhary and Christopher Wolverton}, title={A general-purpose machine learning framework for predicting properties of inorganic materials}, journal={npj Computational Materials}, volume={2}, pages={16028}, year={2016}, doi={10.1038/npjcompumats.2016.28}}",
+    "@inproceedings{qu2025tabicl, author={Jingang Qu and David Holzmuller and Gael Varoquaux and Marine Le Morvan}, title={TabICL: A Tabular Foundation Model for In-Context Learning on Large Data}, booktitle={International Conference on Machine Learning (ICML)}, year={2025}}",
+    "@article{geurts2006extremely, author={Pierre Geurts and Damien Ernst and Louis Wehenkel}, title={Extremely randomized trees}, journal={Machine Learning}, volume={63}, pages={3--42}, year={2006}}",
+    "@misc{coleman2026bwmatprism, author={Theo Coleman}, title={BW-MAT-PRISM: Strictly Inside-Fold Composition-Only Multi-Paradigm Ensemble on LBNL Matbench v0.1}, year={2026}, publisher={BespokeWorks AI Ltd}, url={https://github.com/c1theo/BW-MAT-PRISM}}"
+  ],
+  "notes": "Strictly composition-only submission covering all 4 Matbench v0.1 composition tasks (matbench_steels, matbench_expt_gap, matbench_expt_is_metal, matbench_glass). Zero external DFT lookups, zero crystal structure inputs, and zero non-commercial foundation model weights. All 422 features are stateless per-formula composition and physical descriptors; median imputation, Rank-Gaussian scaling, non-linear feature ranking, kernel hyperparameter LOO-CV, and inner 3-fold OOF simplex weights are fit strictly inside each outer training fold. Classification tasks (matbench_expt_is_metal, matbench_glass) record continuous probabilities P(target=True) in [0, 1] verified against the official probability ROC-AUC gate. All 4 tasks were executed in a single clean evaluation run on the official 5-fold splits without test-fold hyperparameter tuning or post-hoc editing. Full verification suite, shuffled-target null controls, and report: https://github.com/c1theo/BW-MAT-PRISM (https://bespokeworks.ai).",
+  "requirements": {
+    "python_version": "3.14.3",
+    "python": [
+      "matbench @ git+https://github.com/materialsproject/matbench.git@b43343d055caacb1c01d0ee30baf1850d09ccdca",
+      "matminer==0.10.1",
+      "pymatgen==2026.10.24",
+      "monty==2026.10.21",
+      "scikit-learn==1.8.0",
+      "scipy==1.17.1",
+      "numpy==2.3.5",
+      "pandas==2.3.3",
+      "lightgbm==4.6.0",
+      "xgboost==3.4.1",
+      "catboost==1.2.10",
+      "tabicl==2.2.1",
+      "torch==2.11.0+cu128"
+    ]
+  }
+}

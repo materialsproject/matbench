@@ -1,0 +1,13 @@
+matbench @ git+https://github.com/materialsproject/matbench.git@b43343d055caacb1c01d0ee30baf1850d09ccdca
+matminer==0.10.1
+pymatgen==2026.10.24
+monty==2026.10.21
+scikit-learn==1.8.0
+scipy==1.17.1
+numpy==2.3.5
+pandas==2.3.3
+lightgbm==4.6.0
+xgboost==3.4.1
+catboost==1.2.10
+tabicl==2.2.1
+torch==2.11.0
