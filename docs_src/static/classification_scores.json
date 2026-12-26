@@ -114,6 +114,105 @@
       }
     },
     {
+      "submission": "matbench_v0.1_TabPFN_MatSelect_HYD",
+      "algorithm": "TabPFN-MatSelect-HYD",
+      "task": "matbench_expt_is_metal",
+      "results_file": "matbench_v0.1_TabPFN_MatSelect_HYD/results.json.gz",
+      "results_sha256": "ac30477687911b9ff28955c24e53fa26802b6d49f837b9b4db5d8aeb20fcfc82",
+      "dataset_expected_sha256": "8f2a4f9bacdcbc5c2c73615629ee7986f09d39bed40ba7db52b61b2889730887",
+      "eligible": true,
+      "ba_available": true,
+      "auc_available": true,
+      "reason": null,
+      "ba_reason": null,
+      "auc_reason": null,
+      "prediction_type": "probabilities",
+      "scores": {
+        "accuracy": {
+          "mean": 0.9256235813627172,
+          "max": 0.9319796954314721,
+          "min": 0.9217479674796748,
+          "std": 0.003625846305640206
+        },
+        "balanced_accuracy": {
+          "mean": 0.9256412516935004,
+          "max": 0.9319697881708815,
+          "min": 0.9218334297281665,
+          "std": 0.003599095891313354
+        },
+        "f1": {
+          "mean": 0.9256830475335669,
+          "max": 0.9315628192032687,
+          "min": 0.9224489795918367,
+          "std": 0.0032201785975505734
+        },
+        "rocauc": {
+          "mean": 0.9784938106776307,
+          "max": 0.9816618155132465,
+          "min": 0.9737957531190614,
+          "std": 0.0029536677179525872
+        }
+      },
+      "fold_scores": {
+        "fold_0": {
+          "accuracy": 0.9319796954314721,
+          "balanced_accuracy": 0.9319697881708815,
+          "f1": 0.9315628192032687,
+          "rocauc": 0.9816618155132465
+        },
+        "fold_1": {
+          "accuracy": 0.926829268292683,
+          "balanced_accuracy": 0.926786747087499,
+          "f1": 0.9257731958762887,
+          "rocauc": 0.9769313393373544
+        },
+        "fold_2": {
+          "accuracy": 0.9227642276422764,
+          "balanced_accuracy": 0.9227629513343799,
+          "f1": 0.9224489795918367,
+          "rocauc": 0.9785755597785675
+        },
+        "fold_3": {
+          "accuracy": 0.9247967479674797,
+          "balanced_accuracy": 0.9248533421465752,
+          "f1": 0.9255533199195171,
+          "rocauc": 0.981504585639924
+        },
+        "fold_4": {
+          "accuracy": 0.9217479674796748,
+          "balanced_accuracy": 0.9218334297281665,
+          "f1": 0.9230769230769231,
+          "rocauc": 0.9737957531190614
+        }
+      },
+      "stored_scores": {
+        "accuracy": {
+          "mean": 0.9256235813627172,
+          "max": 0.9319796954314721,
+          "min": 0.9217479674796748,
+          "std": 0.003625846305640206
+        },
+        "balanced_accuracy": {
+          "mean": 0.9256412516935004,
+          "max": 0.9319697881708815,
+          "min": 0.9218334297281665,
+          "std": 0.003599095891313354
+        },
+        "f1": {
+          "mean": 0.9256830475335669,
+          "max": 0.9315628192032687,
+          "min": 0.9224489795918367,
+          "std": 0.0032201785975505734
+        },
+        "rocauc": {
+          "mean": 0.9784938106776307,
+          "max": 0.9816618155132465,
+          "min": 0.9737957531190614,
+          "std": 0.0029536677179525872
+        }
+      }
+    },
+    {
       "submission": "matbench_v0.1_XStack",
       "algorithm": "XStack",
       "task": "matbench_expt_is_metal",
@@ -976,6 +1075,105 @@
           "max": 0.9011197613586288,
           "min": 0.8659864483640486,
           "std": 0.014559717577147314
+        }
+      }
+    },
+    {
+      "submission": "matbench_v0.1_TabPFN_MatSelect_HYD",
+      "algorithm": "TabPFN-MatSelect-HYD",
+      "task": "matbench_glass",
+      "results_file": "matbench_v0.1_TabPFN_MatSelect_HYD/results.json.gz",
+      "results_sha256": "ac30477687911b9ff28955c24e53fa26802b6d49f837b9b4db5d8aeb20fcfc82",
+      "dataset_expected_sha256": "36beb654e2a463ee2a6572105bea0ca2961eee7c7b26a25377bff2c3b338e53a",
+      "eligible": true,
+      "ba_available": true,
+      "auc_available": true,
+      "reason": null,
+      "ba_reason": null,
+      "auc_reason": null,
+      "prediction_type": "probabilities",
+      "scores": {
+        "accuracy": {
+          "mean": 0.8892605633802816,
+          "max": 0.8987676056338029,
+          "min": 0.8723591549295775,
+          "std": 0.00950378139173646
+        },
+        "balanced_accuracy": {
+          "mean": 0.8466220720669823,
+          "max": 0.8576343770126891,
+          "min": 0.8264445222841172,
+          "std": 0.01161596766533261
+        },
+        "f1": {
+          "mean": 0.9240245132550967,
+          "max": 0.9305974652987327,
+          "min": 0.9123867069486404,
+          "std": 0.0065223585364357845
+        },
+        "rocauc": {
+          "mean": 0.9514061988000135,
+          "max": 0.9620945902682831,
+          "min": 0.9404225187662663,
+          "std": 0.007003193412737834
+        }
+      },
+      "fold_scores": {
+        "fold_0": {
+          "accuracy": 0.8987676056338029,
+          "balanced_accuracy": 0.8576343770126891,
+          "f1": 0.9305974652987327,
+          "rocauc": 0.9620945902682831
+        },
+        "fold_1": {
+          "accuracy": 0.8723591549295775,
+          "balanced_accuracy": 0.8264445222841172,
+          "f1": 0.9123867069486404,
+          "rocauc": 0.9489082985879631
+        },
+        "fold_2": {
+          "accuracy": 0.8855633802816901,
+          "balanced_accuracy": 0.8411392714959907,
+          "f1": 0.9215922798552473,
+          "rocauc": 0.9404225187662663
+        },
+        "fold_3": {
+          "accuracy": 0.8943661971830986,
+          "balanced_accuracy": 0.8518359491229854,
+          "f1": 0.9276236429433052,
+          "rocauc": 0.9531191737946465
+        },
+        "fold_4": {
+          "accuracy": 0.8952464788732394,
+          "balanced_accuracy": 0.856056240419129,
+          "f1": 0.9279224712295578,
+          "rocauc": 0.9524864125829086
+        }
+      },
+      "stored_scores": {
+        "accuracy": {
+          "mean": 0.8892605633802816,
+          "max": 0.8987676056338029,
+          "min": 0.8723591549295775,
+          "std": 0.00950378139173646
+        },
+        "balanced_accuracy": {
+          "mean": 0.8466220720669823,
+          "max": 0.8576343770126891,
+          "min": 0.8264445222841172,
+          "std": 0.01161596766533261
+        },
+        "f1": {
+          "mean": 0.9240245132550967,
+          "max": 0.9305974652987327,
+          "min": 0.9123867069486404,
+          "std": 0.0065223585364357845
+        },
+        "rocauc": {
+          "mean": 0.9514061988000135,
+          "max": 0.9620945902682831,
+          "min": 0.9404225187662663,
+          "std": 0.007003193412737834
         }
       }
     },
