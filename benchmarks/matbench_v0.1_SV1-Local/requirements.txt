@@ -1,0 +1,15 @@
+# Python 3.13. Install the repository at its verified revision.
+matbench @ git+https://github.com/materialsproject/matbench.git@102cff4f2765abf6222348b98e65f65957b6e77e
+numpy==2.5.5
+scipy==1.18.1
+scikit-learn==1.10.0
+pymatgen==2026.10.24
+pymatgen-core==2026.12.3
+matminer==0.10.1
+pandas==3.1.2
+monty==2026.10.21
+torch==2.11.0
+phonopy==4.14.0
+spglib==2.8.0
+symfc==1.9.0
+phonors==0.9.0
