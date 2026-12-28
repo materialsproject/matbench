@@ -1,0 +1,25 @@
+{
+  "algorithm": "SV1-Local",
+  "authors": "SV1 Phonons Team",
+  "algorithm_long": "A frozen harmonic response network generates atomic features and on-site force-constant blocks from the crystal structure. A trainable atomwise head predicts log corrections to local frequency scales. A normalized smooth maximum returns one last-peak frequency per crystal. Each fold fits new feature statistics and a new head with three-fold internal epoch selection. No phonon spectrum or empirical DOS settings are needed.",
+  "bibtex_refs": "@article{Dunn2020,\n title={Benchmarking materials property prediction methods: the Matbench test set and Automatminer reference algorithm},\n author={Dunn, Alexander and Wang, Qi and Ganose, Alex and Dopp, Daniel and Jain, Anubhav},\n year={2020}, journal={npj Computational Materials}, doi={10.1038/s41524-020-00406-3}\n}\n\n@article{Petretto2018,\n title={High-throughput density-functional perturbation theory phonons for inorganic materials},\n author={Petretto, Guido and others}, year={2018}, journal={Scientific Data}, doi={10.1038/sdata.2018.65}\n}\n\n@misc{MatPES,\n title={A Foundational Potential Energy Surface Dataset for Materials},\n year={2025}, eprint={2503.04070}, archivePrefix={arXiv}, url={https://arxiv.org/abs/2503.04070}\n}\n\n@misc{PheasyMP,\n title={Materials Project phonon calculations using Pheasy, v1.2},\n doi={10.5281/zenodo.24510482}, url={https://doi.org/10.5281/zenodo.24510482}\n}\n\n@misc{AlexandriaPhonons,\n title={Alexandria phonon benchmark}, url={https://alexandria.icams.rub.de/data/phonon_benchmark/}\n}\n\n@article{Phonopy,\n title={First principles phonon calculations in materials science},\n author={Togo, Atsushi and Tanaka, Isao}, journal={Scripta Materialia}, year={2015}, doi={10.1016/j.scriptamat.2015.07.021}\n}",
+  "requirements": {
+    "python": [
+      "matbench==0.6",
+      "numpy==2.5.5",
+      "scipy==1.18.1",
+      "scikit-learn==1.10.0",
+      "pymatgen==2026.10.24",
+      "pymatgen-core==2026.12.3",
+      "matminer==0.10.1",
+      "pandas==3.1.2",
+      "monty==2026.10.21",
+      "torch==2.11.0",
+      "phonopy==4.14.0",
+      "spglib==2.8.0",
+      "symfc==1.9.0",
+      "phonors==0.9.0"
+    ]
+  },
+  "notes": "Task-specific, retrospective. External SV1 pretraining used filtered MatPES PBE and paired Pheasy/Alexandria response data. All benchmark material IDs and whole chemical systems were excluded. See BACKBONE.md for overlap checks and upstream limits. Only training-fold scalar targets were used downstream. Earlier, separate DOS methods examined benchmark reference spectra. This local control does not use their readout or predictions. Seed 17. The original 20 head fits used about 103 s in total on A100 excluding feature generation. The supplied numeric weights were replayed from official structures on one CPU thread in 369 s with Matbench 0.6 at 102cff4f2765abf6222348b98e65f65957b6e77e. Small deviations with device or library versions are expected."
+}
