@@ -1,5 +1,7 @@
 # SV1-Local for matbench_phonons
 
+**Retrospective evaluation.** Our upstream checkpoint was selected on separate materials with a peak metric whose settings had been informed by earlier work on public reference spectra. The [selection audit](BACKBONE.md#checkpoint-selection-and-retrospective-risk) covers all 55 candidates. This historical limitation applies even to methods with no DOS calculation downstream. No reported model or prediction was changed in this review.
+
 This is the frozen-backbone local-curvature readout (called Bon in our internal experiment). It asks how much of a material's last phonon DOS peak can be predicted from the stiffest local atomic environments without computing its phonon spectrum.
 
 ## Reproduce
