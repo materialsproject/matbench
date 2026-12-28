@@ -91,10 +91,11 @@ def trial(train, y, valid, epochs):
     predictions = {}
     for e in range(1, max(epochs) + 1):
         head.train()
+        # Warm-up uses the 1-based epoch. The original cosine starts at zero.
         opt.param_groups[0]["lr"] = (
             0.002
             * min(e / 3.0, 1.0)
-            * (0.045 + 0.955 * 0.5 * (1.0 + math.cos(math.pi * e / 100)))
+            * (0.045 + 0.955 * 0.5 * (1.0 + math.cos(math.pi * (e - 1) / 100)))
         )
         order = rng.permutation(len(train))
         for start in range(0, len(train), 64):
