@@ -1,0 +1,22 @@
+{
+  "authors": "Simoje",
+  "algorithm": "SimPhys",
+  "algorithm_long": "SimPhys is a physics-informed in-context learning framework for multi-material property prediction that couples structured domain-physics compositional representations with a pre-trained hierarchical tabular transformer (TabICLv2, BSD-3-Clause). For alloy systems, SimPhys constructs 63 physically grounded compositional descriptors directly from nominal chemical formulas and standard elemental constants—spanning universal alloy parameters (atomic-size mismatch, mixing entropy, valence electron concentration, electronegativity spread), Morinaga d-electron parameters (Md, Bo), Miedema binary liquid mixing enthalpies (Takeuchi & Inoue 2005, Tables 1-3) and solid-solution parameter Omega, Voigt/Reuss shear moduli and Voigt bulk modulus, Labusch solid-solution mismatch, weighted melting-point mixing estimates, classical phase-transformation indices (Schaeffler, Andrews), stoichiometry-limited precipitate proxies, and host-relative c^(2/3) lattice distortion—concatenated with atomic and weight elemental fractions whose vocabulary and variance masks are fitted independently inside each training fold. Fresh TabICLv2 regressors (n_estimators=32) are fitted per fold using conditional median estimation (output_type='median') across raw and log1p-transformed target scales and combined with equal weighting. Source code and reproducible benchmarks: [https://github.com/simoje/SimPhys](https://github.com/simoje/SimPhys).",
+  "bibtex_refs": [
+    "@misc{simoje2026simphys,\n  author = {Simoje},\n  title = {SimPhys: Physics-Informed In-Context Learning Foundation Framework for Multi-Material Systems},\n  year = {2026},\n  howpublished = {\\url{https://github.com/simoje/SimPhys}}\n}",
+    "@article{qu2026tabiclv2,\n  author = {Qu, Jingang and Holzm{\\\"u}ller, David and Varoquaux, Ga{\\\"e}l and Le Morvan, Marine},\n  title = {TabICLv2: A Better, Faster, Scalable, and Open Tabular Foundation Model},\n  journal = {arXiv preprint arXiv:2602.11139},\n  year = {2026}\n}"
+  ],
+  "notes": "Open-source implementation and matched ablation benchmarks: [https://github.com/simoje/SimPhys](https://github.com/simoje/SimPhys). Full 5-fold evaluation completes in ~1.2 minutes on a single NVIDIA RTX 4060 (8 GB VRAM).",
+  "requirements": {
+    "python": [
+      "matbench==0.6",
+      "matminer==0.10.1",
+      "tabicl==2.2.1",
+      "pymatgen==2026.10.24",
+      "torch==2.6.0+cu124",
+      "scikit-learn==1.9.1",
+      "numpy==2.2.6",
+      "pandas==2.3.3"
+    ]
+  }
+}
