@@ -1,0 +1,19 @@
+# Verified reproduction requirements for SimPhys v1.0.0
+#
+# Recommended upstream Matbench reproduction environment: Python >= 3.12
+#   (upstream materialsproject/matbench setup.py requires python_requires=">=3.12").
+# Original local benchmark environment: Python 3.11.18 with CUDA 12.4
+#   (torch==2.6.0+cu124) and upstream Matbench commit 102cff4f2765abf6222348b98e65f65957b6e77e.
+#
+# For GPU (CUDA 12.4), install PyTorch with:
+#   pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cu124
+# For CPU-only reproduction, install standard torch==2.6.0.
+
+matbench @ git+https://github.com/materialsproject/matbench.git@102cff4f2765abf6222348b98e65f65957b6e77e
+tabicl==2.2.1
+pymatgen==2026.10.24
+matminer==0.10.1
+torch==2.6.0
+scikit-learn==1.9.1
+numpy==2.2.6
+pandas==2.3.3
